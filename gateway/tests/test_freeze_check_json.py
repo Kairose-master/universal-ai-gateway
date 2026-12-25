@@ -2,49 +2,15 @@
 
 import json
 import re
-import shutil
 import subprocess
 from pathlib import Path
+
+from .test_freeze_check_script import git, repo
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/freeze_check.sh"
 ITEM = re.compile(r"^(PASS|FAIL|SKIP) \(([^)]+)\) (.*)$")
 TIME_KEYS = {"elapsed", "duration", "timestamp", "started_at", "finished_at", "time"}
-
-
-def git(root, *args):
-    return subprocess.run(
-        ["git", "-C", str(root), *args],
-        check=True,
-        capture_output=True,
-        text=True,
-        timeout=3,
-    ).stdout.strip()
-
-
-def repo(tmp_path):
-    git(tmp_path, "init", "--quiet")
-    git(tmp_path, "config", "user.name", "Freeze Check")
-    git(tmp_path, "config", "user.email", "freeze@example.invalid")
-    git(tmp_path, "config", "commit.gpgsign", "false")
-
-    (tmp_path / "gateway").mkdir()
-    (tmp_path / "gateway/tracked.txt").write_text("gateway\n")
-    (tmp_path / ".github/workflows").mkdir(parents=True)
-    (tmp_path / "handoff").mkdir()
-    (tmp_path / "scripts").mkdir()
-    shutil.copy2(ROOT / "scripts/ci_gate.sh", tmp_path / "scripts/ci_gate.sh")
-    git(tmp_path, "add", "gateway")
-    gateway_tree = git(tmp_path, "write-tree", "--prefix=gateway/")
-    (tmp_path / ".github/workflows/live-p23.yml").write_text(
-        f"steps:\n  - run: |\n      expected_tree={gateway_tree}\n"
-    )
-    (tmp_path / "handoff/security-audit-r22-request.md").write_text(
-        f"```text\nexpected={gateway_tree}\nactual={gateway_tree}\n```\n"
-    )
-    git(tmp_path, "add", ".")
-    git(tmp_path, "commit", "-qm", "동결 점검 시험 기준")
-    return tmp_path
 
 
 def run(root, *args):
@@ -97,8 +63,13 @@ def assert_report(text, first, second):
     assert summary["passed"] + summary["failed"] + summary["skipped"] == len(checks)
 
 
-def test_live_p547_freeze_check_json(tmp_path):
-    root = repo(tmp_path)
+def test_live_p547_freeze_check_json(repo):
+    root, base_kind = repo
+    base = {
+        "base-commit": "716bcf8..HEAD",
+        "empty-tree": "기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지",
+        "public-root": "기준 커밋 716bcf8이 없어 공개본 루트 07b0437..HEAD",
+    }[base_kind]
     text = run(root, "--root", str(root))
     first = run(root, "--json", "--root", str(root))
     second = run(root, "--root", str(root), "--json")
@@ -109,7 +80,7 @@ def test_live_p547_freeze_check_json(tmp_path):
 
     check = json.loads(first.stdout)["checks"][4]
     assert (check["name"], check["status"]) == ("e", "PASS")
-    assert "기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지" in check["detail"]
+    assert base in check["detail"]
 
     (root / "note.txt").write_text("note \n")
     dirty_text = run(root, "--root", str(root))
@@ -137,9 +108,9 @@ def test_live_p547_freeze_check_json(tmp_path):
     assert report["summary"] == {"passed": 4, "failed": 1, "skipped": 1}
     check = report["checks"][4]
     assert (check["name"], check["status"]) == ("e", "FAIL")
-    assert "기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지" in check["detail"]
+    assert base in check["detail"]
 
-    help_result = run(tmp_path, "--help")
+    help_result = run(root, "--help")
     assert help_result.returncode == 0
     help_text = help_result.stdout.decode()
     assert "Usage:" in help_text

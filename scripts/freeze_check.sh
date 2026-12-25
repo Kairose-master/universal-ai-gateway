@@ -98,6 +98,12 @@ fi
 if git rev-parse -q --verify '716bcf8^{commit}' >/dev/null 2>&1; then
     diff_range=(716bcf8..HEAD)
     range_detail='716bcf8..HEAD'
+elif snapshot=$(git rev-list --max-parents=0 HEAD 2>/dev/null) &&
+    [[ "$snapshot" == 07b04378aeabc0a9c67b733390aad21e6d31e2ef ]] &&
+    message=$(git log -1 --format=%B "$snapshot") &&
+    [[ "$message" == *공개본* || "$message" == *"이력 없이"* ]]; then
+    diff_range=("$snapshot..HEAD")
+    range_detail='기준 커밋 716bcf8이 없어 공개본 루트 07b0437..HEAD'
 else
     diff_range=(4b825dc642cb6eb9a060e54bf8d69288fbee4904 HEAD)
     range_detail='기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지'
