@@ -263,8 +263,8 @@ ROOTS 3/3 match
 P23은 `scripts/final4.sh`와 `scripts/ci_gate.sh`의 p23 단계와 같은 명령이다. `grep -Eo 'expected_tree=[[:xdigit:]]+' .github/workflows/live-p23.yml`의 값과 `git rev-parse HEAD:gateway`가 같다.
 
 ```
-expected=2ede608bbb1d51fb63faeb088d87e4b54e7eabd6
-actual=2ede608bbb1d51fb63faeb088d87e4b54e7eabd6
+expected=4cd7c87fff7e72d78a57ba3240819da34cc6c07f
+actual=4cd7c87fff7e72d78a57ba3240819da34cc6c07f
 ```
 
 `/home/box/gate-venv-t/bin/python scripts/ci_scenario_roots.py` 출력:

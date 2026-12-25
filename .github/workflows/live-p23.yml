@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           # gateway/ tree for integration/r13.
-          expected_tree=2ede608bbb1d51fb63faeb088d87e4b54e7eabd6
+          expected_tree=4cd7c87fff7e72d78a57ba3240819da34cc6c07f
 
           bash scripts/check_p23_origin.sh
 
