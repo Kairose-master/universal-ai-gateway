@@ -2,7 +2,7 @@
 
 2026 비 마이 에이전트 공모전 출품작 ‘범용 AI 게이트웨이’다. 사용자가 쓰는 비서형 AI(HQ AI)의 기억 관리와 결제·메시지·브라우저 호출에 정책을 적용한다.
 
-시작은 [심사위원 실행 안내서](gateway/docs/judge-runbook.md)를 본다. 제품 설명과 용어는 [docs/README.md](docs/README.md), [docs/glossary.md](docs/glossary.md)에 있다.
+시작은 [심사위원 실행 안내서](gateway/docs/judge-runbook.md)를 본다. 제품 설명과 용어는 [docs/README.md](docs/README.md), [docs/glossary.md](docs/glossary.md)에 있다. 에이전트 메시징 아키텍처 위키와의 개념–구현 대조표와 수신 메시지 연계 제안은 [docs/agent-messaging-link.md](docs/agent-messaging-link.md)에 정리했다.
 
 공식 시나리오 S1·S2·S3를 seed 42로 다시 계산하려면 저장소 루트에서 아래를 실행한다. 게이트웨이 기동은 `DEMO_MODE`가 `0` 또는 `1`일 때만 이어진다. 공식 시나리오 재현 스크립트는 `DEMO_MODE=1`을 요구한다. `GATEWAY_CONNECTION_TOKEN`은 `{`로 시작하는 토큰 표 JSON 객체 문자열이거나 그 객체를 담은 파일 경로이고, 없는 경로는 거부된다. 토큰 표에는 `owner-A`, `owner-B`, `owner-C`, `orchestrator`마다 서로 다른 비어 있지 않은 토큰이 필요하다. 아래 예시는 임시 디렉터리에 토큰 표를 만들어 파일 경로를 넘긴다.
 
