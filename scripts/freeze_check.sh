@@ -95,10 +95,17 @@ else
     report FAIL d '보안 감사 요청서의 expected와 actual을 대조하지 못했다.'
 fi
 
-if git diff --no-ext-diff --no-textconv --check 716bcf8..HEAD -- >/dev/null 2>&1; then
-    report PASS e '716bcf8..HEAD의 공백 검사를 통과했다.'
+if git rev-parse -q --verify '716bcf8^{commit}' >/dev/null 2>&1; then
+    diff_range=(716bcf8..HEAD)
+    range_detail='716bcf8..HEAD'
 else
-    report FAIL e '716bcf8..HEAD에 공백 오류가 있거나 범위를 읽지 못했다.'
+    diff_range=(4b825dc642cb6eb9a060e54bf8d69288fbee4904 HEAD)
+    range_detail='기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지'
+fi
+if git diff --no-ext-diff --no-textconv --check "${diff_range[@]}" -- >/dev/null 2>&1; then
+    report PASS e "${range_detail}의 공백 검사를 통과했다."
+else
+    report FAIL e "${range_detail}에 공백 오류가 있거나 범위를 읽지 못했다."
 fi
 
 if stages=$(scripts/ci_gate.sh --list 2>/dev/null) &&

@@ -15,15 +15,10 @@ jobs:
       - name: Assert LIVE-P23 gateway source
         shell: bash
         run: |
-          expected_origin=https://github.com/Kairose-master/kakao-ai-gateway
           # gateway/ tree for integration/r13.
           expected_tree=2ede608bbb1d51fb63faeb088d87e4b54e7eabd6
 
-          origin=$(git remote get-url origin)
-          if [[ "$origin" != "$expected_origin" && "$origin" != "${expected_origin}.git" ]]; then
-            echo "::error::LIVE-P23 requires the submission repository as origin"
-            exit 1
-          fi
+          bash scripts/check_p23_origin.sh
 
           if [[ -n "$(git ls-tree HEAD -- core .gitmodules)" ]]; then
             echo "::error::LIVE-P23 requires the tracked gateway directory layout"

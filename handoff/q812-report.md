@@ -16,14 +16,14 @@
 
 - 단계 패널은 본문 중앙에 폭 1040px로 배치했다. 제목은 24px, 단계 줄은 16px, 섹션 간격은 24px이다. 현재 줄은 반전하고 패널 안에서 따라간다. 공용 메모리, 광장 연출, 감사는 단계 패널 아래에서 볼 수 있다.
 - 실행 설정은 기본으로 접힌다. 한 줄 요약에 비서 모드, 시드, 실행 ID, 주인 A/B/C의 어댑터가 나온다. 좁은 화면에서는 요약을 가로로 읽을 수 있다. 버튼의 접힘 상태는 `kg-harness-setup`에 저장한다. 안내가 다음 꽂기를 가리킬 때 접힌 상태에서는 펼치기 버튼을 강조한다.
-- 스크린샷은 실제 `web.harness.server.Server`와 임시 `RunStore`를 루프백에서 띄우고 `scripts/harness_browser_smoke.py`의 Chromium DevTools 파이프에서 찍었다. 변경 전후 모두 실행을 시작하지 않은 상태다. 비교 파일은 왼쪽에 하네스, 오른쪽에 레퍼런스를 둔다.
+- 스크린샷은 실제 `web.harness.server.Server`와 임시 `RunStore`를 루프백에서 띄우고 `scripts/harness_browser_smoke.py`의 Chromium DevTools 파이프에서 찍었다. 변경 전후 모두 실행을 시작하지 않은 상태다. 비교 파일은 왼쪽에 하네스, 오른쪽에 레퍼런스를 둔다. 제3자 화면이 포함된 비교 캡처는 공개본에서 제외했다.
 
 | 해상도 | 다크 | 라이트 |
 | --- | --- | --- |
 | 1440×900 | [화면](ux-refs/after/q812-harness-1440-dark.png) | [화면](ux-refs/after/q812-harness-1440-light.png) |
 | 1440×810 | [화면](ux-refs/after/q812-harness-1440-dark-spec.png) | [화면](ux-refs/after/q812-harness-1440-light-spec.png) |
 | 390×844 | [화면](ux-refs/after/q812-harness-390-dark.png) | [화면](ux-refs/after/q812-harness-390-light.png) |
-| 1440×900 화면 두 칸 | [OMP 비교](ux-refs/after/q812-harness-1440-dark-hero.png) | [ChatGPT 계열 비교](ux-refs/after/q812-harness-1440-light-hero.png) |
+| 1440×900 화면 두 칸 | `q812-harness-1440-dark-hero.png` | `q812-harness-1440-light-hero.png` |
 
 | 레퍼런스 | 같은 점 | 다른 점 |
 | --- | --- | --- |

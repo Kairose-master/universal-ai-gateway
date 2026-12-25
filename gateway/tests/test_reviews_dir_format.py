@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from ._history import skip_if_history_absent
+
 ROOT = Path(__file__).resolve().parents[2]
 REVIEWS = ROOT / "gateway/docs/reviews"
 HEADER_LINES = 20
@@ -193,6 +195,8 @@ def test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves(relative,
     """S1-P19, S2-P15, S3-P16, SEC-S16-P02, LIVE-P13: 머리말 SHA는 git cat-file -e로 저장소에 있다."""
     line = (ROOT / relative).read_text(encoding="utf-8").splitlines()[number - 1]
     assert (sha, repository, kind) in _line_mentions(line), f"{relative}:{number}에 {sha}가 필요하다"
+    if repository is None and (relative, number, sha) not in KNOWN_MISSING:
+        skip_if_history_absent(sha)
     _assert_cited_object_or_skip(sha, repository, kind)
 
 

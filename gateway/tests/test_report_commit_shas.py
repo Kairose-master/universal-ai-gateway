@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from ._history import object_exists, skip_missing_commits
+
 ROOT = Path(__file__).resolve().parents[2]
 SHA = re.compile(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])")
 
@@ -86,6 +88,7 @@ KNOWN_MISSING = {
 def test_live_p623_report_commit_shas():
     """LIVE-P623 누락된 커밋을 보고서의 줄 번호와 함께 출력한다."""
     failures = []
+    missing = []
     exists = {}
 
     for path in sorted((ROOT / "handoff").glob("q*-report.md")):
@@ -96,15 +99,12 @@ def test_live_p623_report_commit_shas():
         ):
             for sha in SHA.findall(line):
                 if sha not in exists:
-                    result = subprocess.run(
-                        ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
-                        cwd=ROOT,
-                        capture_output=True,
-                    )
-                    exists[sha] = result.returncode == 0
+                    exists[sha] = object_exists(sha)
                 if not exists[sha] and path.name not in KNOWN_MISSING:
+                    missing.append(sha)
                     failures.append(f"{path.relative_to(ROOT)}:{line_number} {sha}")
 
+    skip_missing_commits(missing)
     if failures:
         shallow = subprocess.check_output(
             ["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True

@@ -4,6 +4,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from ._history import skip_missing_commits
+
 ROOT = Path(__file__).resolve().parents[2]
 PROPOSAL_FILES = (
     Path("proposal/02_impl_status.md"),
@@ -28,6 +30,7 @@ def test_live_p497_proposal_base_commits():
     ).strip() == "true"
 
     failures = []
+    missing = []
     for path, line_number, sha in references:
         location = f"{path}:{line_number}"
         commit = subprocess.run(
@@ -37,6 +40,7 @@ def test_live_p497_proposal_base_commits():
             text=True,
         )
         if commit.returncode:
+            missing.append(sha)
             hint = " (git fetch --unshallow 필요)" if shallow else ""
             failures.append(f"{location} 기준 커밋 {sha} 확인 실패{hint}\n{commit.stderr.strip()}")
             continue
@@ -52,4 +56,6 @@ def test_live_p497_proposal_base_commits():
         elif ancestor.returncode:
             failures.append(f"{location} 기준 커밋 {sha}의 조상 검사 실패\n{ancestor.stderr.strip()}")
 
+    if len(failures) == len(missing):
+        skip_missing_commits(missing)
     assert not failures, "\n".join(failures)

@@ -15,19 +15,21 @@
 
 각 PNG는 왼쪽에 레퍼런스, 오른쪽에 구현 화면을 싣는다. 출처와 원본 경로는 [비교 이미지 목록](../media/ui-compare/README.md)과 [비교 쌍 명세](../media/ui-compare/pairs.json)에 있다.
 
+제3자 화면이 포함된 비교 캡처는 공개본에서 제외했다.
+
 | 화면 | 레퍼런스 | 비교 이미지 |
 | --- | --- | --- |
-| 하네스 광장 단계 패널(OMP 터미널 톤) | OMP v19.4.1 실행 캡처 | [비교 01](../media/ui-compare/01-하네스-광장-단계-패널-omp-터미널-톤.png) |
-| 하네스 광장 완료 화면(다크) | Oh My Pi README 도구 출력 | [비교 02](../media/ui-compare/02-하네스-광장-완료-화면-다크.png) |
-| 하네스 광장(라이트) | Oh My Pi README 라이트 화면 | [비교 03](../media/ui-compare/03-하네스-광장-라이트.png) |
-| 채팅 넓은 스레드(라이트) | assistant-ui ChatGPT 예제 | [비교 04](../media/ui-compare/04-채팅-넓은-스레드-라이트.png) |
-| 채팅 대화 스레드 | OpenAI Canvas 소개 화면 | [비교 05](../media/ui-compare/05-채팅-대화-스레드.png) |
-| 채팅 도구 호출·확인 대기 카드 | Open WebUI 도구 호출 | [비교 06](../media/ui-compare/06-채팅-도구-호출-확인-대기-카드.png) |
-| 채팅 입력창 | assistant-ui ChatGPT 예제 | [비교 07](../media/ui-compare/07-채팅-입력창.png) |
-| 광장 메모리 지도 | Open WebUI 오른쪽 패널 | [비교 08](../media/ui-compare/08-광장-메모리-지도.png) |
-| 아바타 광장(게임 시각화) | Oh My Pi IRC 포스터 | [비교 09](../media/ui-compare/09-아바타-광장-게임-시각화.png) |
-| 감사 화면(다크) | Oh My Pi README 도구 출력 프레임 | [비교 10](../media/ui-compare/10-감사-화면-다크.png) |
-| 아바타 광장 실제 AI 말풍선(다크) | Oh My Pi IRC 포스터 | [비교 11](../media/ui-compare/11-아바타-광장-실제-ai-말풍선-다크.png) |
+| 하네스 광장 단계 패널(OMP 터미널 톤) | OMP v19.4.1 실행 캡처 | `01-하네스-광장-단계-패널-omp-터미널-톤.png` |
+| 하네스 광장 완료 화면(다크) | Oh My Pi README 도구 출력 | `02-하네스-광장-완료-화면-다크.png` |
+| 하네스 광장(라이트) | Oh My Pi README 라이트 화면 | `03-하네스-광장-라이트.png` |
+| 채팅 넓은 스레드(라이트) | assistant-ui ChatGPT 예제 | `04-채팅-넓은-스레드-라이트.png` |
+| 채팅 대화 스레드 | OpenAI Canvas 소개 화면 | `05-채팅-대화-스레드.png` |
+| 채팅 도구 호출·확인 대기 카드 | Open WebUI 도구 호출 | `06-채팅-도구-호출-확인-대기-카드.png` |
+| 채팅 입력창 | assistant-ui ChatGPT 예제 | `07-채팅-입력창.png` |
+| 광장 메모리 지도 | Open WebUI 오른쪽 패널 | `08-광장-메모리-지도.png` |
+| 아바타 광장(게임 시각화) | Oh My Pi IRC 포스터 | `09-아바타-광장-게임-시각화.png` |
+| 감사 화면(다크) | Oh My Pi README 도구 출력 프레임 | `10-감사-화면-다크.png` |
+| 아바타 광장 실제 AI 말풍선(다크) | Oh My Pi IRC 포스터 | `11-아바타-광장-실제-ai-말풍선-다크.png` |
 
 [아바타 광장 연출 영상 MP4](../media/ui-compare/plaza-game-demo/plaza-game-polish.mp4)는 이동 경로, 상태 문구, 말풍선을 보여 주는 18.7초 영상이다.
 

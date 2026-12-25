@@ -28,10 +28,6 @@ def repo(tmp_path):
     git(tmp_path, "config", "user.email", "freeze@example.invalid")
     git(tmp_path, "config", "commit.gpgsign", "false")
 
-    # 실제 기준 커밋은 공유 객체에서 읽고 시험의 커밋은 임시 저장소에 쓴다.
-    objects = git(ROOT, "rev-parse", "--path-format=absolute", "--git-path", "objects")
-    (tmp_path / ".git/objects/info/alternates").write_text(f"{objects}\n")
-
     (tmp_path / "gateway").mkdir()
     (tmp_path / "gateway/tracked.txt").write_text("gateway\n")
     (tmp_path / ".github/workflows").mkdir(parents=True)
@@ -77,7 +73,8 @@ def assert_report(text, first, second):
     assert first.stdout == second.stdout
     assert first.stdout.endswith(b"\n") and first.stdout.count(b"\n") == 1
 
-    items, _overall = text_items(text.stdout)
+    items, overall = text_items(text.stdout)
+    assert overall == ("OVERALL: FAIL" if text.returncode else "OVERALL: PASS")
     report = json.loads(first.stdout)
     checks = report["checks"]
     summary = report["summary"]
@@ -110,7 +107,11 @@ def test_live_p547_freeze_check_json(tmp_path):
     assert json.loads(first.stdout)["summary"]["skipped"] == 1
     assert json.loads(first.stdout)["summary"]["failed"] == 0
 
-    (root / "note.txt").write_text("note\n")
+    check = json.loads(first.stdout)["checks"][4]
+    assert (check["name"], check["status"]) == ("e", "PASS")
+    assert "기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지" in check["detail"]
+
+    (root / "note.txt").write_text("note \n")
     dirty_text = run(root, "--root", str(root))
     dirty_first = run(root, "--json", "--root", str(root))
     dirty_second = run(root, "--root", str(root), "--json")
@@ -124,6 +125,19 @@ def test_live_p547_freeze_check_json(tmp_path):
         "status": "FAIL",
         "detail": "작업 트리에 변경이 있거나 상태를 읽지 못했다.",
     }
+
+    git(root, "add", "note.txt")
+    git(root, "commit", "-qm", "whitespace")
+    whitespace = run(root, "--root", str(root))
+    first = run(root, "--json", "--root", str(root))
+    second = run(root, "--root", str(root), "--json")
+    assert whitespace.returncode == 1
+    assert_report(whitespace, first, second)
+    report = json.loads(first.stdout)
+    assert report["summary"] == {"passed": 4, "failed": 1, "skipped": 1}
+    check = report["checks"][4]
+    assert (check["name"], check["status"]) == ("e", "FAIL")
+    assert "기준 커밋 716bcf8이 없어 빈 트리부터 HEAD까지" in check["detail"]
 
     help_result = run(tmp_path, "--help")
     assert help_result.returncode == 0

@@ -18,6 +18,8 @@ def gate_repo(tmp_path):
     script = Path("scripts/ci_gate.sh")
     (tmp_path / script.parent).mkdir()
     shutil.copyfile(_ROOT / script, tmp_path / script)
+    helper = Path("scripts/check_p23_origin.sh")
+    shutil.copyfile(_ROOT / helper, tmp_path / helper)
     env = {
         "PATH": os.environ["PATH"],
         "LC_ALL": "C",
@@ -98,13 +100,39 @@ def test_live_p503_diffcheck(committed_repo, line, status, code):
         assert "gateway/sample.txt:1: trailing whitespace." in result.stdout
 
 
+_PUBLIC = "https://github.com/Kairose-master/universal-ai-gateway"
+_LEGACY = "https://github.com/Kairose-master/kakao-ai-gateway"
+
+
 @pytest.mark.parametrize(
-    ("matches", "status", "code"),
-    [(True, "PASS", 0), (False, "FAIL", 1)],
-    ids=["matching-tree", "wrong-tree"],
+    ("origin", "matches", "status", "code"),
+    [
+        (_PUBLIC, True, "PASS", 0),
+        (_PUBLIC + ".git", True, "PASS", 0),
+        (_LEGACY, True, "PASS", 0),
+        (_LEGACY + ".git", True, "PASS", 0),
+        (_PUBLIC, False, "FAIL", 1),
+        ("https://github.com/someone/other.git", True, "FAIL", 1),
+        (_PUBLIC + ".git.extra", True, "FAIL", 1),
+        (None, True, "FAIL", 1),
+    ],
 )
-def test_live_p503_p23(committed_repo, matches, status, code):
+def test_live_p503_p23(committed_repo, origin, matches, status, code):
     repo, _ = committed_repo
+    if origin:
+        # 원격 설정을 바꾸지 않고 URL 조회만 대체한다.
+        root, env = repo
+        git = root / "git"
+        git.write_text(
+            '#!/bin/sh\n'
+            'if [ "$*" = "remote get-url origin" ]; then echo "$TEST_ORIGIN"; exit 0; fi\n'
+            'exec "$REAL_GIT" "$@"\n',
+            encoding="utf-8",
+        )
+        git.chmod(0o755)
+        env.update(TEST_ORIGIN=origin, REAL_GIT=shutil.which("git"), PATH=f"{root}:{env['PATH']}")
+    origin_check = _run(repo, "bash", "scripts/check_p23_origin.sh")
+    assert origin_check.returncode == (code if matches else 0), origin_check.stderr
     tree = _git(repo, "rev-parse", "HEAD:gateway")
     expected = tree if matches else "0" * len(tree)
     workflow = repo[0] / ".github/workflows/live-p23.yml"
@@ -113,6 +141,8 @@ def test_live_p503_p23(committed_repo, matches, status, code):
     _commit(repo)
     result = _gate(repo, "--only", "p23")
     _assert_results(repo, result, code=code, p23=status)
+    if matches and code:
+        assert "invalid P23 origin" in result.stdout
     if not matches:
         assert "tree mismatch" in result.stdout
         assert f"expected={expected}\nactual={tree}" in result.stdout

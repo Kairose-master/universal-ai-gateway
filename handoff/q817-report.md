@@ -34,7 +34,8 @@
 - 1440×900 [다크](ux-refs/after/q817-audit-1440-dark.png) · [라이트](ux-refs/after/q817-audit-1440-light.png)
 - 1440×810 [다크 대표](ux-refs/after/q817-audit-1440-dark-hero.png) · [라이트](ux-refs/after/q817-audit-1440-light-810.png)
 - 390×844 [다크](ux-refs/after/q817-audit-390-dark.png) · [라이트](ux-refs/after/q817-audit-390-light.png)
-- 1440×900 화면과 레퍼런스 나란히 보기 [다크](ux-refs/after/q817-audit-1440-dark-comparison.png) · [라이트](ux-refs/after/q817-audit-1440-light-comparison.png)
+- 1440×900 화면과 레퍼런스 나란히 보기 `q817-audit-1440-dark-comparison.png` · `q817-audit-1440-light-comparison.png`
+- 제3자 화면이 포함된 비교 캡처는 공개본에서 제외했다.
 
 ## 브라우저 실측
 

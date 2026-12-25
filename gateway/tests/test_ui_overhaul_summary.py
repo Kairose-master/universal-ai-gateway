@@ -26,32 +26,48 @@ def repo_imports(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT))
 
 
-def local_links():
-    for destination in MARKDOWN_LINK.findall(DOCUMENT.read_text(encoding="utf-8")):
+def local_links(document):
+    for destination in MARKDOWN_LINK.findall(document.read_text(encoding="utf-8")):
         url = urlsplit(destination)
         if not url.scheme and not url.netloc and url.path:
-            yield (DOCUMENT.parent / unquote(url.path)).resolve()
+            yield (document.parent / unquote(url.path)).resolve()
 
 
 def test_live_p663_cited_paths():
-    paths = list(local_links())
-    assert paths
-    assert all(path.is_relative_to(ROOT) and path.is_file() for path in paths)
+    paths = list(local_links(DOCUMENT))
     assert MEDIA / "plaza-game-demo/plaza-game-polish.mp4" in paths
+    for path in paths + list(local_links(MEDIA / "README.md")):
+        assert path.is_relative_to(ROOT) and path.is_file(), path
 
 
-def test_live_p663_comparison_pairs(repo_imports):
-    Image = pytest.importorskip("PIL.Image")
+@pytest.fixture
+def comparison_pairs(repo_imports):
     from scripts.ui_compare import read_pairs
 
-    pairs = [pair for pair in read_pairs(MEDIA / "pairs.json") if not pair.planned]
-    expected = [MEDIA / pair.filename for pair in pairs]
-    images = [path for path in local_links() if path.suffix.lower() == ".png"]
+    return [pair for pair in read_pairs(MEDIA / "pairs.json") if not pair.planned]
+
+
+def test_live_p663_comparison_pairs(comparison_pairs):
+    expected = [pair.filename for pair in comparison_pairs]
     assert expected
-    assert images == expected
-    for pair, path in zip(pairs, images, strict=True):
+    for document in (DOCUMENT, MEDIA / "README.md"):
+        text = document.read_text(encoding="utf-8")
+        names = re.findall(r"`([^`/\n]+\.png)`", text)
+        assert names == expected, document
+
+
+def test_live_p663_png_metadata(comparison_pairs):
+    existing = [pair for pair in comparison_pairs if (MEDIA / pair.filename).exists()]
+    if not existing:
+        pytest.skip("제3자 화면이 포함된 비교 PNG는 공개본에서 제외했다.")
+
+    from PIL import Image
+
+    for pair in existing:
+        path = MEDIA / pair.filename
         with Image.open(path) as image:
             assert image.format == "PNG"
+            image.verify()
             assert image.info["Title"] == pair.title
             assert image.info["Description"] == (
                 f"레퍼런스 · {Path(pair.reference).name} / 우리 화면 · {Path(pair.screen).name}"

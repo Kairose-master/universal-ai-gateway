@@ -216,6 +216,7 @@
 | [보안 판정 r18 (integration/r18 7257f74) · security-verdict-r18.md](security-verdict-r18.md) | &#42;&#42;OK. 차단 0건.&#42;&#42; F-9·F-10 해소, F-8 r17 12형태 모두 닫힘. 새 발견 F-11(낮음), F-12(낮음), F-13(정… |
 | [보안 판정 r19 (integration/r19 39e6118) · security-verdict-r19.md](security-verdict-r19.md) | &#42;&#42;OK. 차단 0건.&#42;&#42; F-11 해소, F-12의 r18 13형태가 모두 막힘, F-13 문서 기록 적절. 새 발견은 F-14(낮음), F… |
 | [r24 보안 판정&#58; ae55e657 (feat/r24-builder-review) — &#42;&#42;최종&#42;&#42; · security-verdict-r24.md](security-verdict-r24.md) | F-16·F-17·F-23 방어는 회귀하지 않았고 숨은 코드 변경도 없다. 조건은 없다. 새 발견은 낮음 2건(F-26, F-27)과 정보 1… |
+| [r25 보안 판정 — 최종 · security-verdict-r25.md](security-verdict-r25.md) | &#42;&#42;판정&#58; OK (안 A 허용). 낮음 발견 2건(F-29, F-30)과 권고 3건(R-1&#126;R-3)을 붙인다. 필수 수정 없음.&#42;&#42; 막는 항목… |
 
 ## 운영 도구
 

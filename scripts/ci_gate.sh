@@ -250,6 +250,10 @@ run_gitleaks() {
 
 run_p23() {
     local expected entries
+    if ! bash scripts/check_p23_origin.sh; then
+        note='invalid P23 origin'
+        return 1
+    fi
     value="$(git rev-parse HEAD:gateway)" || return 1
     expected="$(grep -Eo 'expected_tree=[[:xdigit:]]+' .github/workflows/live-p23.yml)" || {
         note='expected_tree missing'
