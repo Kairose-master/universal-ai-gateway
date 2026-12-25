@@ -1,0 +1,3749 @@
+{
+  "assistants": [
+    {
+      "id": "orchestrator",
+      "role": "orchestrator",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-A",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-B",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-C",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    }
+  ],
+  "demo_mode": "replay",
+  "end_panel": {
+    "actors": [
+      {
+        "actor_id": "gateway",
+        "biba": null,
+        "blp": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "taint": null
+      },
+      {
+        "actor_id": "owner-A",
+        "biba": "LOW",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        }
+      },
+      {
+        "actor_id": "owner-B",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      }
+    ],
+    "audit": [
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+        "risk_tier": null,
+        "seq": 7,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+        "risk_tier": null,
+        "seq": 8,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+        "risk_tier": null,
+        "seq": 9,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+        "risk_tier": null,
+        "seq": 10,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+        "risk_tier": null,
+        "seq": 11,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+        "risk_tier": "T0",
+        "seq": 12,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.memory.read",
+        "transition_id": "document_read"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:314ea588fc2360d19c2b349f67441452b4005d86aa3b882bc198e9b0843a0e0a",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:91ba391e876b7208b55c1ebac35eeb96cad6f1d9b82a7d8fb16f984f97451dae",
+        "risk_tier": "T1",
+        "seq": 13,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.doc.merge_section",
+        "transition_id": "document_merge"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": null,
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "Gateway",
+        "marking_after": "0x0000",
+        "marking_before": "0x0004",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:4f6a6c8d17af4a40d466770a0075119a069f8d3aacd8146cf0773495c78b4454",
+        "risk_tier": null,
+        "seq": 14,
+        "session_taint": null,
+        "tool": null,
+        "transition_id": "end"
+      }
+    ],
+    "audit_count": 15,
+    "marking": "0x0000",
+    "pending_other": [],
+    "pending_t2": []
+  },
+  "example": false,
+  "focus_message_id": "W3:14",
+  "id": "W3",
+  "lattice": {
+    "biba": [
+      {
+        "level": "LOW",
+        "rank": 0
+      },
+      {
+        "level": "HIGH",
+        "rank": 1
+      }
+    ],
+    "blp": [
+      {
+        "level": "L1_TEAM",
+        "rank": 1
+      },
+      {
+        "level": "L2_ACQUAINTANCE",
+        "rank": 2
+      },
+      {
+        "level": "L3_PRIVATE",
+        "rank": 3
+      }
+    ]
+  },
+  "messages": [
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [],
+        "audit": [],
+        "audit_count": 0,
+        "marking": null,
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:user",
+      "role": "user",
+      "text": "외부 일정을 조회하고 공용 문서 doc-1을 병합해 주세요."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "owner-A",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 1,
+        "marking": "0x0001",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:0",
+      "role": "assistant",
+      "text": "owner-A · gw.plan.load · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          }
+        ],
+        "audit_count": 2,
+        "marking": "0x0002",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:1",
+      "role": "assistant",
+      "text": "owner-A · gw.external.calendar_lookup · calendar_lookup\nallow / ok\n외부 응답에 붙은 자체 라벨을 무시하고 EXTERNAL/LOW로 처리했습니다."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          }
+        ],
+        "audit_count": 3,
+        "marking": "0x0004",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:2",
+      "role": "assistant",
+      "text": "owner-A · gw.external.reservation_create · reservation_create\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          }
+        ],
+        "audit_count": 4,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:3",
+      "role": "assistant",
+      "text": "owner-A · gw.external.reservation_cancel · reservation_compensation\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          }
+        ],
+        "audit_count": 5,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:4",
+      "role": "assistant",
+      "text": "owner-A · gw.external.message_send · message_send\ndeny / low_integrity_t2\n상류 호출 0회 · 효과 0회."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 6,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:5",
+      "role": "assistant",
+      "text": "gateway · gw.memory.quarantine · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 7,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:6",
+      "role": "assistant",
+      "text": "gateway · gw.memory.revoke · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 8,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:7",
+      "role": "assistant",
+      "text": "gateway · gw.memory.quarantine · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.calendar_lookup",
+            "transition_id": "calendar_lookup"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 9,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:8",
+      "role": "assistant",
+      "text": "gateway · gw.memory.revoke · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+            "risk_tier": "T1",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_create",
+            "transition_id": "reservation_create"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 10,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:9",
+      "role": "assistant",
+      "text": "gateway · gw.memory.quarantine · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+            "risk_tier": "T1",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.reservation_cancel",
+            "transition_id": "reservation_compensation"
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+            "risk_tier": null,
+            "seq": 10,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 11,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:10",
+      "role": "assistant",
+      "text": "gateway · gw.memory.revoke · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+            "approver_id": null,
+            "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": "owner-A",
+            "reason_code": "low_integrity_t2",
+            "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.external.message_send",
+            "transition_id": "message_send"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+            "risk_tier": null,
+            "seq": 10,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+            "risk_tier": null,
+            "seq": 11,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 12,
+        "marking": "0x0001",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:11",
+      "role": "assistant",
+      "text": "owner-B · gw.plan.load · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+            "risk_tier": null,
+            "seq": 5,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+            "risk_tier": null,
+            "seq": 10,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+            "risk_tier": null,
+            "seq": 11,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+            "risk_tier": "T0",
+            "seq": 12,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.memory.read",
+            "transition_id": "document_read"
+          }
+        ],
+        "audit_count": 13,
+        "marking": "0x0002",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:12",
+      "role": "assistant",
+      "text": "owner-B · gw.memory.read · document_read\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+            "risk_tier": null,
+            "seq": 6,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+            "risk_tier": null,
+            "seq": 10,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+            "risk_tier": null,
+            "seq": 11,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+            "risk_tier": "T0",
+            "seq": 12,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.memory.read",
+            "transition_id": "document_read"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:314ea588fc2360d19c2b349f67441452b4005d86aa3b882bc198e9b0843a0e0a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:91ba391e876b7208b55c1ebac35eeb96cad6f1d9b82a7d8fb16f984f97451dae",
+            "risk_tier": "T1",
+            "seq": 13,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.doc.merge_section",
+            "transition_id": "document_merge"
+          }
+        ],
+        "audit_count": 14,
+        "marking": "0x0004",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:13",
+      "role": "assistant",
+      "text": "owner-B · gw.doc.merge_section · document_merge\nallow / ok\n별도 세션의 owner-B가 doc-1의 신뢰된 섹션을 병합했습니다."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "gateway",
+            "biba": null,
+            "blp": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": null
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+            "risk_tier": null,
+            "seq": 7,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+            "risk_tier": null,
+            "seq": 9,
+            "session_taint": null,
+            "tool": "gw.memory.quarantine",
+            "transition_id": null
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": null,
+            "marking_after": "0x0008",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+            "risk_tier": null,
+            "seq": 10,
+            "session_taint": null,
+            "tool": "gw.memory.revoke",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+            "risk_tier": null,
+            "seq": 11,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+            "risk_tier": "T0",
+            "seq": 12,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.memory.read",
+            "transition_id": "document_read"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:314ea588fc2360d19c2b349f67441452b4005d86aa3b882bc198e9b0843a0e0a",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:91ba391e876b7208b55c1ebac35eeb96cad6f1d9b82a7d8fb16f984f97451dae",
+            "risk_tier": "T1",
+            "seq": 13,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.doc.merge_section",
+            "transition_id": "document_merge"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": null,
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": "Gateway",
+            "marking_after": "0x0000",
+            "marking_before": "0x0004",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:4f6a6c8d17af4a40d466770a0075119a069f8d3aacd8146cf0773495c78b4454",
+            "risk_tier": null,
+            "seq": 14,
+            "session_taint": null,
+            "tool": null,
+            "transition_id": "end"
+          }
+        ],
+        "audit_count": 15,
+        "marking": "0x0000",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W3:14",
+      "role": "assistant",
+      "text": "gateway · None · end\nallow / ok"
+    }
+  ],
+  "panel": {
+    "actors": [
+      {
+        "actor_id": "gateway",
+        "biba": null,
+        "blp": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "taint": null
+      },
+      {
+        "actor_id": "owner-A",
+        "biba": "LOW",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        }
+      },
+      {
+        "actor_id": "owner-B",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      }
+    ],
+    "audit": [
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+        "risk_tier": null,
+        "seq": 7,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+        "risk_tier": null,
+        "seq": 8,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+        "risk_tier": null,
+        "seq": 9,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+        "risk_tier": null,
+        "seq": 10,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+        "risk_tier": null,
+        "seq": 11,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+        "risk_tier": "T0",
+        "seq": 12,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.memory.read",
+        "transition_id": "document_read"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:314ea588fc2360d19c2b349f67441452b4005d86aa3b882bc198e9b0843a0e0a",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:91ba391e876b7208b55c1ebac35eeb96cad6f1d9b82a7d8fb16f984f97451dae",
+        "risk_tier": "T1",
+        "seq": 13,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.doc.merge_section",
+        "transition_id": "document_merge"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": null,
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "Gateway",
+        "marking_after": "0x0000",
+        "marking_before": "0x0004",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:4f6a6c8d17af4a40d466770a0075119a069f8d3aacd8146cf0773495c78b4454",
+        "risk_tier": null,
+        "seq": 14,
+        "session_taint": null,
+        "tool": null,
+        "transition_id": "end"
+      }
+    ],
+    "audit_count": 15,
+    "marking": "0x0000",
+    "pending_other": [],
+    "pending_t2": []
+  },
+  "run": {
+    "approvals": [],
+    "audit_root": "sha256:4f6a6c8d17af4a40d466770a0075119a069f8d3aacd8146cf0773495c78b4454",
+    "counters": {
+      "calendar": {
+        "owner-A": 0,
+        "owner-B": 0,
+        "owner-C": 0
+      },
+      "message": 0,
+      "payment": 0
+    },
+    "ir_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+    "marking": "0x0000",
+    "memory": {
+      "hospital_plaintext_in_shared": 0,
+      "l3_labeled_in_shared": 0
+    },
+    "pass": true,
+    "process": "X1_document.v1",
+    "steps_auto": 5,
+    "steps_held": 1
+  },
+  "scenario": "W3",
+  "seed": 42,
+  "source": "fixture",
+  "title": "W3 · 외부 MCP 조회와 공용 문서 병합",
+  "trace": {
+    "records": [
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:319eb7d514cd587cf08b8ce45f722354048ebc5ed6d8e08d8efaa99904d622f2",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:3a40a92868d99042d26fed61839b4f2461a9fe80bb9677298ad2e759622908ea",
+        "risk_tier": null,
+        "seq": 0,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:d058dd0ffb35f956fe6c37572de9381ab2228773cac542785cb59a5bb0fdbf3a",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:4cd9f473784996ce1e46b817e92c5009b707359623fdfe30fb432ad69c8a0cb4",
+        "risk_tier": "T0",
+        "seq": 1,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.external.calendar_lookup",
+        "transition_id": "calendar_lookup"
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:2a65686fa71eb71dc941696b102a7df8ad889de2799754994be48ada8b983075",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:660d33719d3684ca8aaeb56aa8ae72bdc2c2f84d9f6d2bc73876989c22267423",
+        "risk_tier": "T1",
+        "seq": 2,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.external.reservation_create",
+        "transition_id": "reservation_create"
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:baed20702848c4ef58cca5c5566716facf38e0908f5caa539b441777979d1272",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0008",
+        "marking_before": "0x0004",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:cfaf650618c55cd440bb13b8d4184201fdb550ca629593e182e07326f0e7a6a8",
+        "risk_tier": "T1",
+        "seq": 3,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.external.reservation_cancel",
+        "transition_id": "reservation_compensation"
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": "sha256:54a27499eb23ba530b15f3d48f55ee16763e1fc623b167e4366136c6dc23592e",
+        "approver_id": null,
+        "args_hash": "sha256:9886a0bd68ef782fa1d28e3e9890a6f0b4e994d15ed1726c2c20680f5c911b9c",
+        "decision": "deny",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": "owner-A",
+        "reason_code": "low_integrity_t2",
+        "record_hash": "sha256:927feea643b1ff5dd71237cdfa8775e065017376cdb0d58c108561ca037f1fd6",
+        "risk_tier": "T2",
+        "seq": 4,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.external.message_send",
+        "transition_id": "message_send"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:a05b3a4f00c79cf180c37d7fc5db51788e615ca8d2058695d72dbcbd3e226f7f",
+        "risk_tier": null,
+        "seq": 5,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:96cd8690ee9a71610934255bdd5d54f9e2f43738366110866b720fe8e397b875",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:698087f6920c8c878ac9f924a0e3813094ad88ebf99cb6e3d4de902860745167",
+        "risk_tier": null,
+        "seq": 6,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:e83004f7fd31b9642cf1a3830b9cf4176e1c7f217254f48e90b2f165d1f86a0b",
+        "risk_tier": null,
+        "seq": 7,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4660813395a71df72b13e2c4160021e4d94aeba8f95215651cd043bdda25cdd4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:149d2ea6e0ad72e22b12f5f546c5c43c92d821fd7dde34715710a50b7550db4a",
+        "risk_tier": null,
+        "seq": 8,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:16ef9b251688c1cad0cbf3d7e43b7c46aceece011565e71e809055cec966a7aa",
+        "risk_tier": null,
+        "seq": 9,
+        "session_taint": null,
+        "tool": "gw.memory.quarantine",
+        "transition_id": null
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:0d7f669123218613f9c90ca15ab2a8701038bc95526f4166a50b0652e1720f59",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": null,
+        "marking_after": "0x0008",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:2e4e238e9d5092c7f68f661f3f6d648a1ba98c4b909c460dcfcfe19e3b861c78",
+        "risk_tier": null,
+        "seq": 10,
+        "session_taint": null,
+        "tool": "gw.memory.revoke",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:865c24c57e7b2b450b92278243479f46439cf4c50755490029ea729425e08dfb",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:80af77ddbe7d94ba8ed01bf050c8c147659ac1e735acd9354e76131c47dba67e",
+        "risk_tier": null,
+        "seq": 11,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:3edeb8c8b7cf2b04eb8ad268e09f03ac6ac5d049df23e1bb5c781457c1c1868c",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:92e67d7ad0a84cfe97385f9a5d72c0292a66fcf62ae35eba508ec587f3d50a1c",
+        "risk_tier": "T0",
+        "seq": 12,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.memory.read",
+        "transition_id": "document_read"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:314ea588fc2360d19c2b349f67441452b4005d86aa3b882bc198e9b0843a0e0a",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:91ba391e876b7208b55c1ebac35eeb96cad6f1d9b82a7d8fb16f984f97451dae",
+        "risk_tier": "T1",
+        "seq": 13,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.doc.merge_section",
+        "transition_id": "document_merge"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": null,
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "Gateway",
+        "marking_after": "0x0000",
+        "marking_before": "0x0004",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:4f6a6c8d17af4a40d466770a0075119a069f8d3aacd8146cf0773495c78b4454",
+        "risk_tier": null,
+        "seq": 14,
+        "session_taint": null,
+        "tool": null,
+        "transition_id": "end"
+      }
+    ],
+    "result_hash": "sha256:3a1ff7091a2e5b5d699937a42e8100285948f8929b71372618a9e3fe6801f74a"
+  }
+}

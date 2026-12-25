@@ -1,0 +1,13 @@
+{
+  "run": {
+    "audit_root": "sha256:27183bff058e6df335bb408b68069d170a7cf95737682f186e8f95912e5a9996",
+    "pass": true,
+    "steps_auto": 7,
+    "steps_held": 1
+  },
+  "scenario": "S1",
+  "seed": 42,
+  "trace": {
+    "result_hash": "sha256:abc88c6800c41725cdbc0eacaf85ee5da2266a38e9df20fb408cbfb5486bd881"
+  }
+}

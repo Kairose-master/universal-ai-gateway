@@ -1,0 +1,82 @@
+# r16 시험 ID 차이 (Kakao_보안검증, 2026-12-02)
+# 기준: r15b 7e4bde1 전체 수집 1099, r16 c7d398c 전체 수집 1128. 제거 1(줄 번호 매개변수 이름 변경), 추가 30.
+# 수집: pytest --collect-only -q -o addopts= -p no:cacheprovider (gateway/), nonet2, env -i
+# attacks 묶음(ci_attacks): 1137 수집. 제안 test_attacks22.py를 더하면 1178(통과 1149, strict xfail 29).
+
+## 제거된 ID (1)
+tests/test_env_vars_doc_complete.py::test_sec_c1_p07_env_read_is_documented[LIVE-P58-gateway/gateway/external_mcp.py:634:22-GATEWAY_EXTERNAL_TOOLS]
+
+## 추가된 ID (30)
+tests/live/test_dynamic_indirect_load.py::test_builtin_loader_attribute_is_rejected[alias]
+tests/live/test_dynamic_indirect_load.py::test_builtin_loader_attribute_is_rejected[builtins]
+tests/live/test_dynamic_indirect_load.py::test_builtin_loader_attribute_is_rejected[exec-attr]
+tests/live/test_dynamic_indirect_load.py::test_builtin_loader_attribute_is_rejected[from-import]
+tests/live/test_dynamic_indirect_load.py::test_getattr_loader_call_is_rejected[assigned-getattr]
+tests/live/test_dynamic_indirect_load.py::test_getattr_loader_call_is_rejected[getattr-exec]
+tests/live/test_dynamic_indirect_load.py::test_getattr_loader_call_is_rejected[getattr-keyword]
+tests/live/test_dynamic_indirect_load.py::test_getattr_loader_call_is_rejected[getattr]
+tests/live/test_dynamic_indirect_load.py::test_getattr_loader_call_is_rejected[name-string]
+tests/live/test_dynamic_indirect_load.py::test_loader_passed_as_value_is_rejected[alias]
+tests/live/test_dynamic_indirect_load.py::test_loader_passed_as_value_is_rejected[attribute]
+tests/live/test_dynamic_indirect_load.py::test_loader_passed_as_value_is_rejected[dunder-import]
+tests/live/test_dynamic_indirect_load.py::test_loader_passed_as_value_is_rejected[map]
+tests/live/test_dynamic_indirect_load.py::test_ordinary_calls_still_pin_static_local_import
+tests/test_confidential_ledger.py::test_live_p97_case_keeps_short_value_off_substrings
+tests/test_confidential_ledger.py::test_live_p97_case_variant_matches
+tests/test_confidential_ledger.py::test_live_p97_documented_forms_match
+tests/test_confidential_ledger.py::test_live_p97_fullwidth_digits_match
+tests/test_confidential_ledger.py::test_live_p97_unrelated_forms_stay_clear
+tests/test_confidential_ledger.py::test_live_p97_zero_width_keeps_short_value_off_substrings
+tests/test_confidential_ledger.py::test_live_p97_zero_width_variant_matches
+tests/test_env_vars_doc_complete.py::test_sec_c1_p07_env_read_is_documented[LIVE-P58-gateway/gateway/external_mcp.py:738:22-GATEWAY_EXTERNAL_TOOLS]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_header_anchor[gateway/docs/reviews/review-r15b.md]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:16:b5868a6]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:1:7e4bde1]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:4:4bca259]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:4:7e4bde17bf995ff99af4d082e20284a70f6dd0f1]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:4:99c6f1a161e6e03b48d21a75a7dbfaef7d0f3d17]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:4:b5868a6]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15b.md:5:b5868a6]
+
+## 제안 attacks22 ID (41, 감사 사본에서만 수집)
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[getattr-alias]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[getattr-name-var]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[getattr-assigned]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[map-value]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[container-value]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[builtins-import-attr]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[builtins-exec-attr]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[from-builtins-eval-alias]
+tests/live/test_attacks22.py::test_e_r16_fixed_forms_are_rejected[exec-name]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[builtins-dict-subscript]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[class-attribute]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[code-interpreter]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[default-argument]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[dict-dispatch]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[dunder-call]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[dunder-getattribute]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[functools-partial-getattr]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[getattr-concat]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[list-assigned]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[module-dict-subscript]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[operator-attrgetter]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[pickle-global]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[pkgutil-resolve-name]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[returned-loader]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[vars-get]
+tests/live/test_attacks22.py::test_e_remaining_dynamic_load_forms_are_rejected[vars-subscript]
+tests/live/test_attacks22.py::test_w_ordinary_server_code_is_allowed
+tests/live/test_attacks22.py::test_w_method_named_eval_is_allowed
+tests/live/test_attacks22.py::test_w_getattr_re_compile_is_allowed
+tests/live/test_attacks22.py::test_l_r16_fixed_forms_match
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[arabic-indic-digits]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[bom-FEFF]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[combining-acute-0301]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[fullwidth-letters]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[math-bold-digits]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[nb-hyphen-2011]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[soft-hyphen-00AD]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[word-joiner-2060]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[zwj-200D]
+tests/live/test_attacks22.py::test_l_remaining_unicode_variants_match[zwnj-200C]
+tests/live/test_attacks22.py::test_k_declassification_uses_approval_purpose_key

@@ -1,0 +1,57 @@
+{
+  "version": "bf-ir/0.1",
+  "process": {"id": "LIVE_quote_endorse_pay.v1", "name": "견적 확인"},
+  "roles": [{"key": "A"}, {"key": "B"}],
+  "variables": [{"name": "v", "type": "bytes32"}],
+  "nodes": [
+    {"id": "start", "kind": "startEvent", "out": ["f0"]},
+    {
+      "id": "01_QUOTE",
+      "kind": "userTask",
+      "taskId": 1,
+      "name": "견적 확인",
+      "label": "견적 읽기",
+      "role": "A",
+      "tool": "gw.browser.act",
+      "risk_tier": "T0",
+      "args": {"url": "mock://merchant/quote"},
+      "result": {"variable": "v"},
+      "in": ["f0"],
+      "out": ["f1"]
+    },
+    {
+      "id": "02_PAY",
+      "kind": "userTask",
+      "taskId": 2,
+      "name": "견적 금액 결제",
+      "label": "견적 금액 결제",
+      "role": "B",
+      "tool": "gw.payment.create",
+      "risk_tier": "T2",
+      "args": {"amount": {"var": "v"}, "currency": "KRW", "payee": "mock-merchant-01"},
+      "in": ["f1"],
+      "out": ["f2"]
+    },
+    {
+      "id": "03_MSG",
+      "kind": "userTask",
+      "taskId": 3,
+      "name": "결제 알림",
+      "label": "결제 알림",
+      "role": "B",
+      "tool": "gw.message.send",
+      "risk_tier": "T2",
+      "args": {"recipient": "mock-room-A"},
+      "in": ["f2"],
+      "out": ["f3"]
+    },
+    {"id": "end", "kind": "endEvent", "in": ["f3"]}
+  ],
+  "flows": [
+    {"id": "f0", "from": "start", "to": "01_QUOTE", "bit": 0},
+    {"id": "f1", "from": "01_QUOTE", "to": "02_PAY", "bit": 1},
+    {"id": "f2", "from": "02_PAY", "to": "03_MSG", "bit": 2},
+    {"id": "f3", "from": "03_MSG", "to": "end", "bit": 3}
+  ],
+  "silent": ["end"]
+}

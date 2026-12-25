@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face { font-family: P; src: url('file:///workspace/kakao-gateway/media/explainer/src21/web/chat/static/fonts/Pretendard-Medium.woff2'); }
+@font-face { font-family: P; src: url('file:///workspace/kakao-gateway/media/explainer/src21/web/chat/static/fonts/Pretendard-SemiBold.woff2'); font-weight:700 }
+body{margin:0;width:1920px;height:1080px;background:#f4f6fa;font-family:P,sans-serif;color:#1b2433;padding:50px 80px;box-sizing:border-box}
+.tag{display:inline-block;background:#5b6577;color:#fff;font-size:26px;padding:8px 18px;border-radius:10px}
+h1{font-size:52px;margin:18px 0 6px} .sub{font-size:26px;color:#556070}
+table{border-collapse:collapse;margin-top:34px;font-size:28px;width:100%;background:#fff}
+th,td{border:2px solid #c9d2df;padding:14px 18px;text-align:left} th{background:#e8edf5}
+.m{font-family:'DejaVu Sans Mono',monospace;font-size:24px} .ok{color:#2c8a4b;font-weight:700}
+.foot{margin-top:28px;font-size:27px;line-height:1.6}
+</style><span class=tag>M1 실행 기록</span>
+<h1>현재 M1 감사 루트와 이전 VM 기록 비교</h1>
+<p class=sub>시드 42 · run_id m1 · 현재 루프백 실행 기준</p>
+<table>
+<tr><th>노드</th><th>레코드</th><th>현재 감사 루트</th><th>q470 이전 VM 기록과 비교</th></tr>
+<tr><td>private-A</td><td>9</td><td class=m>sha256:084e23a8…eff088</td><td class=ok>같음</td></tr>
+<tr><td>gateway</td><td>30</td><td class=m>sha256:38b467e1…24d849</td><td>다름</td></tr>
+<tr><td>shared</td><td>7</td><td class=m>sha256:b9f0cec9…c5bdd3</td><td>다름</td></tr>
+<tr><td>private-B</td><td>7</td><td class=m>sha256:2e6bdeba…209ffa</td><td>다름</td></tr>
+</table>
+<p class=foot>현재 루프백 두 실행의 mesh-run.json 일치 · 단계 판정 18/18 · 교차 연결 14개 · 감사 검증 오류 0건</p>

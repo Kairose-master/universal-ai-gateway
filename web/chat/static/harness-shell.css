@@ -1,0 +1,212 @@
+:root {
+  --rail: 248px;
+  --statusbar-h: 28px;
+  --bubble-user: var(--surface-2);
+  --frame: var(--line);
+  --chip: var(--surface-2);
+}
+
+.app {
+  grid-template-columns: var(--rail) minmax(0, 1fr) 340px;
+  grid-template-rows: minmax(0, 1fr) var(--statusbar-h);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.app.panel-collapsed {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+@media (min-width: 861px) {
+  .app.sidebar-collapsed {
+    grid-template-columns: 56px minmax(0, 1fr) 340px;
+  }
+
+  .app.sidebar-collapsed.panel-collapsed {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+}
+
+.sidebar {
+  background: var(--surface-2);
+  color: var(--text);
+  padding: calc(var(--gap, 8px) * 1.5);
+  border-right: 1px solid var(--border);
+  font-family: var(--font-ui);
+}
+
+.sidebar-head #new-chat {
+  min-height: 44px;
+}
+
+.sidebar .conv-list button {
+  min-height: 44px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border-color: var(--surface-2);
+}
+
+.sidebar .conv-list button[aria-current="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.sidebar .conv-list button:hover,
+.thread-bar :is(button, a):hover,
+.thread-details summary:hover {
+  background: var(--chip);
+  text-decoration: underline;
+}
+
+.assistant-list li {
+  align-items: center;
+  padding: 0 4px;
+  margin: 0;
+  border: 0;
+  background: var(--surface-2);
+}
+
+.assistant-list label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.assistant-list .role {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thread .thread-bar {
+  flex: 0 0 48px;
+  padding: 0 12px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.thread-bar :is(button, a) {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.thread-bar .only-narrow {
+  display: none;
+}
+
+.header-assistant {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.thread-title h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread .workflow-tabs {
+  padding: 2px 12px;
+}
+
+.thread-details {
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--border);
+  padding: 0 calc(var(--gap, 8px) * 1.5);
+}
+
+.thread-details summary {
+  width: max-content;
+  min-width: 44px;
+  padding: 3px 4px;
+  cursor: pointer;
+}
+
+.thread-details summary:focus-visible,
+.statusbar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+#thread-meta {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.statusbar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--gap, 8px);
+  min-width: 0;
+  height: var(--statusbar-h);
+  overflow: auto;
+  padding: 0 calc(var(--gap, 8px) * 1.5);
+  border-top: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.statusbar-mark {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.statusbar-separator {
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .app, .app.panel-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .backdrop:not([hidden]) ~ .statusbar {
+    visibility: hidden;
+  }
+
+  .thread-bar #toggle-panel {
+    display: none;
+  }
+
+  .thread-bar #open-panel {
+    display: inline-flex;
+  }
+
+  .assistant-list label {
+    min-width: 44px;
+  }
+
+  .statusbar {
+    position: fixed;
+    z-index: 31;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--statusbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

@@ -1,0 +1,16 @@
+#app[hidden], #mesh-replay[hidden] { display: none; }
+
+#mesh-replay {
+  min-height: calc(100dvh - var(--mesh-bar, 72px));
+  padding: var(--gap-24);
+  display: grid;
+  align-content: start;
+  gap: var(--gap-24);
+}
+
+#mesh-replay .controls { flex-wrap: wrap; }
+#mesh-replay button { width: auto; padding-inline: var(--gap-12); font-size: 1rem; }
+#mesh-replay .replay-speeds { display: flex; gap: 4px; }
+#mesh-replay [aria-pressed="true"] { background: var(--surface-2); border-color: var(--accent); }
+#mesh-replay output { font-weight: 700; font-variant-numeric: tabular-nums; }
+#mesh-replay .timeline { gap: var(--gap-8); }

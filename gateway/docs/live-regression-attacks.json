@@ -1,0 +1,240 @@
+{
+  "excluded": [
+    {
+      "file": "test_attacks7.pre-nonce16.py",
+      "reason": "superseded pre-fix snapshot"
+    },
+    {
+      "file": "test_attacks8.pre-nonce16.py",
+      "reason": "superseded pre-fix snapshot"
+    },
+    {
+      "file": "test_probe_e2r7.py",
+      "reason": "probe script outside the test_attacks* set"
+    }
+  ],
+  "files": {
+    "test_attacks10.py": "sha256:d41645588edccbe4fa99b9561aee95558ef9af33c40a792f7598233c1ecbae67",
+    "test_attacks11.py": "sha256:eed0375283770c6bc583a3824bd4a2df0c99b8b7720d00096d05339fc450130f",
+    "test_attacks12.py": "sha256:bac7ebd1aadaf8367a60cef3dbcaea675f76177dfedd930f8e5541fd0ec3136c",
+    "test_attacks13.py": "sha256:12941aa649b1f4ecb81875df22d5e8abadda5da7adfd40e02514dd44cddaa1f3",
+    "test_attacks14.py": "sha256:3eaa4774e6f5734e816ae8ec096083887e09a9289269051587e8d9f9b1017609",
+    "test_attacks15.py": "sha256:8a8be3038aca45d0e35f22ca17bd8f9e782d847b8b666d241ec0c8f769de10cd",
+    "test_attacks16.py": "sha256:3993908daf7a6235861231dc40ad65b5defa43f533151f6ebfb693b942015080",
+    "test_attacks17.py": "sha256:c6ad3f44ab3fda471ec02a96c1e645fed80ecc87f8be80050ac680039bcf1f62",
+    "test_attacks18.py": "sha256:02628e5f20e2aedef634db9b021e4bd5f70a29f7c32b63e220ea825dc9f40b0a",
+    "test_attacks19.py": "sha256:9de245a73af154e70769e7efd1466d1ee0ecfc2ca44b6680834d24bde9a179bf",
+    "test_attacks20.py": "sha256:fe2f8182a3b0781a26e2442e62685ca31a626c5d6d96888b343a161f4dcaf50b",
+    "test_attacks21.py": "sha256:0f2007340417e67fc002394f498b939548740768db5ac26973d7fe22e8bd26a1",
+    "test_attacks22.py": "sha256:8eea8cc9626948b71e42439d8b912f0f04bd7fb1cde533343a3109db6e9824be",
+    "test_attacks23.py": "sha256:3007cd2979e171d3a516bcb7ad4b97829e6273c86194f96f9f4fe9d6600aa5f4",
+    "test_attacks24.py": "sha256:1b992699bf77701d6ec08f63b66fb86d2cab2c5e9dbe0d706b63f30a08273bef",
+    "test_attacks25.py": "sha256:c7cbb3fbf7be0129f0ee3b89554d1a58fcb02e512c1f23cd6db56518be9e798a",
+    "test_attacks7.py": "sha256:2a1f229d2e26a3ec70251687fca3e88911df03e5f0629ec8f73c93bf9d65ca30",
+    "test_attacks8.py": "sha256:4cc6875c6902f8780f55ba60646fad4ef38f0976ca3c9160ad779e0df2dd91e2",
+    "test_attacks9.py": "sha256:afc53e7c36f98d0a330c8126ddf25a20146928abef0049b4a7021d75d27cc511",
+    "test_attacks_c4.py": "sha256:d6cca2e82424067cf9fb29371ba1177f72ad85ccdc37d79450f66fc5430b6915",
+    "test_attacks_extmcp.py": "sha256:42ee8f4557aa21ac4d0bb4410f161d87457d5f0186d2e170c7241f6ec19785f8",
+    "test_attacks_send.py": "sha256:501d962543df1fb0f2eeb24a1b430e42182065e7972d34bef5a95335cb5df687",
+    "test_attacks_ui_sdk.py": "sha256:b97a859b17f4c994c84a7cfc70ca51bcea7b8e86d5004aadd93091d0508afd40"
+  },
+  "netns": false,
+  "per_file": {
+    "test_attacks10.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 60,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks11.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 71,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks12.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 127,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks13.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks14.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 194,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks15.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks16.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 38,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks17.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 14,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks18.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks19.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 17,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks20.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 26,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks21.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 8,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks22.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 41,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks23.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 36,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks24.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 88,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks25.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 60,
+      "skipped": 0,
+      "xfail_strict": 12,
+      "xpass": 0
+    },
+    "test_attacks7.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 66,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks8.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 149,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks9.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 67,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks_c4.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 21,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks_extmcp.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 82,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks_send.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 118,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    },
+    "test_attacks_ui_sdk.py": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 7,
+      "skipped": 0,
+      "xfail_strict": 0,
+      "xpass": 0
+    }
+  },
+  "schema": 1,
+  "source": "security/live-regression/attacks",
+  "source_commit": "687435cb9b4108a64361499911d036dd64a223d2",
+  "totals": {
+    "collected": 1374,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1362,
+    "skipped": 0,
+    "xfail_strict": 12,
+    "xpass": 0
+  }
+}

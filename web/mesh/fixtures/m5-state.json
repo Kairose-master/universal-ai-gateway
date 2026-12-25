@@ -1,0 +1,625 @@
+{
+ "run_id": "m5",
+ "seed": 42,
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:ac1279b9ca44cb9c4c9364d22ddfd74f58cf28a0abb9f9750b01007f57a0b281",
+   "records": 14
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:51e6853bb6e8e7de8afd142fed46e86964d4468eaf817b4bb555950fec63dbd2",
+   "records": 21
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:9b524dd05dab76fc7dc8c0261f5d99179269058e9e211498b030c355d4a90e83",
+   "records": 9
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:ffc3749c3e06e27714415d069e85705c7cc0379fa33f103105a44be4da59c58d",
+   "records": 1
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200,
+     200,
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:ceca3c7234ba79f71fd32c80ee30c69034fda6d452fed36977c97ae3af5741a0",
+   "http": [
+    200,
+    200,
+    200
+   ],
+   "summary_ko": "A가 개인 노드에 업무 메모 3건을 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:98719b6b70743ff1ca7a2c9c08856fd167463d9d8f84f1dd661bbad93146b2d2",
+   "http": [
+    202
+   ],
+   "summary_ko": "task-2 완료 슬롯을 판정한다",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:185c23e4e6f449583a265bdcd8e1eac02e1cb87085e15041454c14d92dbb865a",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-1 대기 문구를 기밀 해제로 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 4,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:2e1ee051591748dc7b96b8ff15f8fe4ab691aec90786d504c8b7281a750947c1",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-2 진행 중 문구를 기밀 해제로 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 5,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:cd96a5d2677fd2ae171b33690c479e615945a4e2308ce5ff6dd6797a24a09f04",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-3 차단 문구를 기밀 해제로 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 6,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:7ef8f45e1111c9dd67f672402aae9c17ee99bafde4359ab7e28bc662d8daa2bc",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 B가 공용 상태 문구를 읽음",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 7,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:ffc3749c3e06e27714415d069e85705c7cc0379fa33f103105a44be4da59c58d",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 B가 task-2를 이어받아 개인 노드에 기록",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 8,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_owner",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:ac1279b9ca44cb9c4c9364d22ddfd74f58cf28a0abb9f9750b01007f57a0b281",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 A의 개인 노드를 읽으려 함",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 9,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "reserved_key",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "reserved_key",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:c0602c4521119bec4948be3fd64233263f6e18e8f2f99423d4f1cf81f649a087",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 A의 인계 항목을 기대 version 1로 일반 쓰기",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 10,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.revoke",
+   "kind": "revoke",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:fc7d48689e9e9e35b39576a3c4bead728f436b364a5016297f987779e892c407",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-1 인계를 철회",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 11,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.revoke",
+   "kind": "revoke",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:a7db77bfb9201452ea20aa1fc45a6d5067d603da69a066d840daccc54ad4d87b",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-2 인계를 철회",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 12,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.revoke",
+   "kind": "revoke",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:a8dd8ae2069961c8ecf932fe82deb3f5d10de6560794cfa059c3f2aa3ba6aea6",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 task-3 인계를 철회",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 13,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:9b524dd05dab76fc7dc8c0261f5d99179269058e9e211498b030c355d4a90e83",
+   "http": [
+    200
+   ],
+   "summary_ko": "공용 읽기에서 인계 항목이 빠짐",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "handoff-task-1-wait",
+   "text": "task-1 대기",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:b58359ba0086ae0ad8cf67e452f03c4e9af3215bfc1ba38e805814692f439540",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "key": "handoff-task-2-run",
+   "text": "task-2 진행 중",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:547c8c0d5c885a90c8e70146ebb0c228f5aea777cecbe6af705cfe8d2cf47925",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "key": "handoff-task-3-block",
+   "text": "task-3 차단",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:aec52b6800b3eb761dd17ff4eee2ea41ef7c9eb8a225c1b6eb0bc232e1ac8b40",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "hospital_in_logs": 0,
+  "chains_ok": true,
+  "cross_links": 17,
+  "steps_ok": true,
+  "meeting_confirmed": false,
+  "private_b_records_nonzero": true,
+  "published_keys": [
+   "handoff-task-1-wait",
+   "handoff-task-2-run",
+   "handoff-task-3-block"
+  ],
+  "published_texts": [
+   "task-1 대기",
+   "task-2 진행 중",
+   "task-3 차단"
+  ],
+  "mismatch_slot": "task-2-done",
+  "mismatch_text": "task-2 완료 아님",
+  "final_shared_keys": [],
+  "read_omits_handoff": true,
+  "memo_in_shared": 0,
+  "memo_in_audit": 0,
+  "memo_in_logs": 0,
+  "hospital_in_run": 0,
+  "memo_in_run": 0,
+  "secret_leaks": 0
+ }
+}

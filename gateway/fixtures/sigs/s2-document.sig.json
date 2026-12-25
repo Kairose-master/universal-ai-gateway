@@ -1,0 +1,13 @@
+{
+  "ir_file": "fixtures/ir/s2-document.json",
+  "ir_hash": "sha256:78f8e19839700790999abf11790f1757c028a7c78a1fd259c5f4c7402ec342dc",
+  "algorithm": "Ed25519",
+  "signatures": [
+    {
+      "owner_id": "owner-A",
+      "lane": "A",
+      "public_key_hex": "4e41ed4db257234d8b873af6182d3413362571cb4413d410c8ac0a63fb1e6b95",
+      "signature_hex": "348b00d0bf0a5cda74a3a2ca8e29ed0bcd451a908cbb43d37ff68feb7b658cde247675aa26b45d5f8fa73df56ef92946e73b02cf937407f78b4f5d71c296a401"
+    }
+  ]
+}

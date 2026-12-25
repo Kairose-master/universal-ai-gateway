@@ -1,0 +1,25 @@
+# r15b 시험 ID 차이 (Kakao_보안검증, 2026-12-02)
+# 기준: r15 b5868a6 전체 수집 1093, r15b 7e4bde1 전체 수집 1099. 제거 0, 추가 6.
+# 수집: pytest --collect-only -q -o addopts= -p no:cacheprovider (gateway/), nonet2, env -i
+
+## 제거된 함수 (0)
+
+## 추가 (6)
+# 모두 개발총괄이 review-r15.md를 커밋해 test_reviews_dir_format이 새로 수집한 머리말·SHA 검사다. 제품 시험 추가는 없다.
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_header_anchor[gateway/docs/reviews/review-r15.md]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15.md:1:b5868a6]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15.md:4:4bca259]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15.md:4:4d2a3ce904b5f3154d41a66bb1766693cbefbe6f]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15.md:4:b5868a6b6388f5c820794f9e1445e7c01d663c54]
+tests/test_reviews_dir_format.py::test_s1_p19_s2_p15_s3_p16_sec_s16_p02_live_p13_review_sha_resolves[gateway/docs/reviews/review-r15.md:5:4bca259]
+
+## 감사 추가 제안: security/live-regression/attacks/test_attacks21.py (8 = 기대 6 + strict xfail 2)
+# 아직 저장소에 없다. 넣으면 ci_attacks가 1137 수집, 1129 passed, strict xfail 8(F-2 3 + F-3 3 + F-4 2)이 되고 live-regression-attacks.json을 다시 만들어야 한다.
+security/live-regression/attacks/test_attacks21.py::test_k2_plan_only_rotation_keeps_old_key_as_approval_key
+security/live-regression/attacks/test_attacks21.py::test_k2_approval_only_rotation_matches_single_approval
+security/live-regression/attacks/test_attacks21.py::test_k2_both_purposes_rotated
+security/live-regression/attacks/test_attacks21.py::test_k2_owner_without_any_key_is_rejected
+security/live-regression/attacks/test_attacks21.py::test_k2_demo_key_and_foreign_key_rejected
+security/live-regression/attacks/test_attacks21.py::test_d4_declassification_without_key_change_is_ok
+security/live-regression/attacks/test_attacks21.py::test_d4_declassification_old_approval_key_is_rejected
+security/live-regression/attacks/test_attacks21.py::test_d4_declassification_new_approval_key_is_accepted

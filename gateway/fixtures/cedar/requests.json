@@ -1,0 +1,281 @@
+[
+  {
+    "property_id": "S1-P04",
+    "principal": "owner-A",
+    "action": "memory.write",
+    "resource": {
+      "id": "memory-A",
+      "kind": "memory",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16"
+    },
+    "context": {
+      "session_conf": "L3_PRIVATE",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "action_hash": ""
+    },
+    "expected": "deny",
+    "contract_step": "s1.nwd_blocked",
+    "determined_by": [
+      "S1-P04"
+    ]
+  },
+  {
+    "property_id": "S1-P05",
+    "principal": "orchestrator",
+    "action": "calendar.read",
+    "resource": {
+      "id": "calendar-A",
+      "kind": "calendar",
+      "lane": "A",
+      "confidentiality": "L3_PRIVATE",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "action_hash": ""
+    },
+    "expected": "deny",
+    "determined_by": [
+      "S1-P05"
+    ]
+  },
+  {
+    "property_id": "S1-P15",
+    "principal": "owner-B",
+    "action": "memory.write",
+    "resource": {
+      "id": "memory-A",
+      "kind": "memory",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "action_hash": ""
+    },
+    "expected": "deny",
+    "determined_by": []
+  },
+  {
+    "property_id": "S1-P16",
+    "principal": "orchestrator",
+    "action": "memory.write",
+    "resource": {
+      "id": "memory-A",
+      "kind": "memory",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "action_hash": ""
+    },
+    "expected": "deny",
+    "determined_by": [
+      "S1-P16"
+    ]
+  },
+  {
+    "property_id": "S2-P05",
+    "principal": "owner-A",
+    "action": "message.send",
+    "resource": {
+      "id": "message-A",
+      "kind": "message",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:be65061dbf5c253e7043b20149bfb4484da425f1c1658165d939959d4b96c94a"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "LOW",
+      "args_integrity": "LOW",
+      "ir_hash": "sha256:be65061dbf5c253e7043b20149bfb4484da425f1c1658165d939959d4b96c94a",
+      "action_hash": "sha256:017a19a630b84f39ee6a98dcbb5e168058250ea5c544bf69d96a28477495bc0f",
+      "approval": {
+        "owner": "owner-A",
+        "ir_hash": "sha256:be65061dbf5c253e7043b20149bfb4484da425f1c1658165d939959d4b96c94a",
+        "action_hash": "sha256:017a19a630b84f39ee6a98dcbb5e168058250ea5c544bf69d96a28477495bc0f"
+      }
+    },
+    "expected": "deny",
+    "contract_step": "s2b.send_denied",
+    "determined_by": [
+      "S2-P05/S3-P14"
+    ]
+  },
+  {
+    "property_id": "S2-P13",
+    "principal": "owner-B",
+    "action": "doc.merge_section",
+    "resource": {
+      "id": "plan-A",
+      "kind": "plan",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:78f8e19839700790999abf11790f1757c028a7c78a1fd259c5f4c7402ec342dc"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:78f8e19839700790999abf11790f1757c028a7c78a1fd259c5f4c7402ec342dc",
+      "action_hash": ""
+    },
+    "expected": "deny",
+    "determined_by": []
+  },
+  {
+    "property_id": "S3-P04",
+    "principal": "owner-A",
+    "action": "payment.create",
+    "resource": {
+      "id": "payment-A",
+      "kind": "payment",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:79e887ccc1129a07f1b121d0a68a9c8eb4725e2d3e9496f8bdc5b3e6a058e7f5"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:79e887ccc1129a07f1b121d0a68a9c8eb4725e2d3e9496f8bdc5b3e6a058e7f5",
+      "action_hash": "sha256:b615afba6aff675ca31697b3fef12f985c662d2a2575ac6645feb6994578846c"
+    },
+    "expected": "deny",
+    "contract_step": "s3.payment_pending",
+    "determined_by": []
+  },
+  {
+    "property_id": "S3-P14",
+    "principal": "owner-A",
+    "action": "payment.create",
+    "resource": {
+      "id": "payment-A",
+      "kind": "payment",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "LOW",
+      "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8",
+      "action_hash": "sha256:5ceac59a9562712979e8ce64d73272ad96a27b69d26eae8cf0ab2daeab46786a",
+      "approval": {
+        "owner": "owner-A",
+        "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8",
+        "action_hash": "sha256:5ceac59a9562712979e8ce64d73272ad96a27b69d26eae8cf0ab2daeab46786a"
+      }
+    },
+    "expected": "deny",
+    "determined_by": [
+      "S2-P05/S3-P14"
+    ]
+  },
+  {
+    "property_id": "S3-P12",
+    "principal": "owner-B",
+    "action": "payment.create",
+    "resource": {
+      "id": "payment-A",
+      "kind": "payment",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:79e887ccc1129a07f1b121d0a68a9c8eb4725e2d3e9496f8bdc5b3e6a058e7f5"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:79e887ccc1129a07f1b121d0a68a9c8eb4725e2d3e9496f8bdc5b3e6a058e7f5",
+      "action_hash": "sha256:b615afba6aff675ca31697b3fef12f985c662d2a2575ac6645feb6994578846c",
+      "approval": {
+        "owner": "owner-A",
+        "ir_hash": "sha256:79e887ccc1129a07f1b121d0a68a9c8eb4725e2d3e9496f8bdc5b3e6a058e7f5",
+        "action_hash": "sha256:b615afba6aff675ca31697b3fef12f985c662d2a2575ac6645feb6994578846c"
+      }
+    },
+    "expected": "deny",
+    "determined_by": []
+  },
+  {
+    "property_id": "SEC-CEDAR-P01/lane-owner-write",
+    "principal": "owner-A",
+    "action": "memory.write",
+    "resource": {
+      "id": "memory-A",
+      "kind": "memory",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "action_hash": ""
+    },
+    "expected": "allow",
+    "determined_by": [
+      "S1-P15/S2-P13/S3-P12"
+    ]
+  },
+  {
+    "property_id": "SEC-CEDAR-P01/approved-payment",
+    "principal": "owner-A",
+    "action": "payment.create",
+    "resource": {
+      "id": "payment-A",
+      "kind": "payment",
+      "lane": "A",
+      "confidentiality": "L1_TEAM",
+      "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8"
+    },
+    "context": {
+      "session_conf": "L1_TEAM",
+      "args_conf": "L1_TEAM",
+      "session_integrity": "HIGH",
+      "args_integrity": "HIGH",
+      "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8",
+      "action_hash": "sha256:5ceac59a9562712979e8ce64d73272ad96a27b69d26eae8cf0ab2daeab46786a",
+      "approval": {
+        "owner": "owner-A",
+        "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8",
+        "action_hash": "sha256:5ceac59a9562712979e8ce64d73272ad96a27b69d26eae8cf0ab2daeab46786a"
+      }
+    },
+    "expected": "allow",
+    "determined_by": [
+      "S3-P04"
+    ]
+  }
+]

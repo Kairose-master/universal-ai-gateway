@@ -1,0 +1,78 @@
+@media (max-width: 640px) {
+  .app, .app.panel-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .composer {
+    z-index: 10;
+  }
+
+  .sidebar, .panel {
+    width: auto;
+    visibility: hidden;
+  }
+
+  .sidebar {
+    left: 0;
+    right: min(32px, 10%);
+  }
+
+  .panel {
+    left: min(32px, 10%);
+    right: 0;
+  }
+
+  .sidebar.open, .panel.open {
+    visibility: visible;
+  }
+
+  .sidebar-head, .panel-head, .workflow-tabs, .message .who {
+    flex-wrap: wrap;
+  }
+
+  #app .thread .thread-bar {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .thread-bar .bar-actions {
+    gap: 0;
+  }
+
+  .thread-bar :is(button, a) {
+    min-width: 44px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+
+  .header-assistant {
+    max-width: 20%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .thread-title h1 {
+    font-size: 14px;
+  }
+
+  button, select, summary,
+  .thread-bar a, .sidebar a, .panel-navigation a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .thread-bar a, .panel-navigation a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .composer textarea, .conv-search,
+  .workflow-tabs .tab, .message-session {
+    font-size: 16px;
+  }
+
+  .root-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

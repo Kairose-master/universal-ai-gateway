@@ -1,0 +1,5 @@
+{
+  "browser.open": {"args": {"url": "https://example.invalid/"}},
+  "http.get": {"args": {"url": "https://example.invalid/"}},
+  "socket.connect": {"args": {"host": "example.invalid", "port": 443}}
+}

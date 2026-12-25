@@ -1,0 +1,13 @@
+{
+  "N-E8c": {
+    "basis": "`live.py:530`의 `label.conf`는 보증 분기에서 항상 `L1_TEAM`이다. 근거는 경험치(40회)가 아니라 코드 구조다. S1 `variable_labels`의 기록자는 `enforce.py:1240` 하나이고 쓰는 라벨의 conf는 코드에 `L1_TEAM`으로 박혀 있다(`live.py:57·384-387`, `enforce.py:1254-1257`). setattr·dict 갱신·별칭·`__dict__`·`pickle` 우회 없음. S2 호출자가 참조 키를 얹을 수 없다. 노드 키 고정(`live_plan.py:63·96`)만으로는 부족하고, 호출 키 집합 일치(`live.py:358`)가 `_policy`(`enforce.py:789`, 호출처 하나)보다 먼저 돈다. 이 고리는 개발총괄 근거에 빠져 있었다. 변이 미적용 원본에서 결제 호출에 참조 키 7종을 얹은 탐침이 모두 `args_not_in_plan`이었다. S3 LOW 변수 라벨이 `EXTERNAL_LOW`가 아니면 보증을 만들지 않는다(`live.py:475`, 기존 `test_p40…[L3-LOW-EXTERNAL]`). 이 동등은 현재 코드에서 도달 불가라는 뜻이다.",
+    "accepted_by": "security-verdict-r14b",
+    "recheck_if": [
+      "변수 라벨 기록자 추가",
+      "결제 인자 키 확장",
+      "호출 키 일치 제거",
+      "_policy 호출처 추가",
+      "live.py:475 제거"
+    ]
+  }
+}

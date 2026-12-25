@@ -1,0 +1,25 @@
+{
+  "ir_file": "fixtures/ir/s1-meeting-core.json",
+  "ir_hash": "sha256:7ad372bc3ee5960903967190af98ffda5fe621c29fb0bb32cf222e33383d7b32",
+  "algorithm": "Ed25519",
+  "signatures": [
+    {
+      "owner_id": "owner-A",
+      "lane": "A",
+      "public_key_hex": "4e41ed4db257234d8b873af6182d3413362571cb4413d410c8ac0a63fb1e6b95",
+      "signature_hex": "ba370bf66a23680d31ab474e1df13edd5f3f4aaf4b57861e952cdba9815c1f26321b9f6c90903afe789bb3bc7109c082416eee2ee9381dbb843d701d33bcfe0c"
+    },
+    {
+      "owner_id": "owner-B",
+      "lane": "B",
+      "public_key_hex": "e2bee26a2df22984f6a88d5ec9d611e203b4149f5845f8571801f08565d796c7",
+      "signature_hex": "b4e9d9ef74036badf1d5c79101957c5c8390b5898bb6710b77aa24abd4bedd1b917dd4df7684c399c69fcea61117ec3a671c8a5783aa613a1d952b18f4c9ad03"
+    },
+    {
+      "owner_id": "owner-C",
+      "lane": "C",
+      "public_key_hex": "dd4f75c050a517eda8b1a5b7e0fe1e765f0f88191eb1a909842c86f9a6d01f69",
+      "signature_hex": "2b3df595e3db6dc28354a4933942d7c5d76df1ca9ace2bf34433aad3f366b6e62227cee71b2ce05a2fc6d0a3a649727afb806bfbd46bd0b3e2c7ea846adce402"
+    }
+  ]
+}

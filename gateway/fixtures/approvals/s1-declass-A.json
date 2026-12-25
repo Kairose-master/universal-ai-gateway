@@ -1,0 +1,16 @@
+{
+  "notice": "NOT A SECRET — DEMO APPROVAL",
+  "approval_id": "sha256:dede2ca193a1c1e05f2d5df4db8ef9d06c3cb81fd3022661d1428a8104663209",
+  "tool": "gw.declassify",
+  "owner_id": "owner-A",
+  "scenario_id": "S1",
+  "value_hash": "hdl:4b34497e96152b3eb9c15f31775fc234fcfcb144c1fb8507490017e38821ac3d",
+  "action_hash": "sha256:824e434ed960cccfdbea1d04da2b98ad9dc9d69248d9a39b58db2f3c1354c24d",
+  "run_id": "sha256:267b8a419ba754be8c3d069cc514204f2fc0b5152e19156feba1ebf5325ae24a",
+  "nonce": "sha256:665730181735553db5b3df88acc27f16540c0e8b461903b19945f1a5835a4700",
+  "destination_conf": "L1_TEAM",
+  "key_kind": "owner",
+  "algorithm": "Ed25519",
+  "public_key_hex": "4e41ed4db257234d8b873af6182d3413362571cb4413d410c8ac0a63fb1e6b95",
+  "signature_hex": "ccb8d42c1a40bfaf203e4edc6cdae90bd98871098a0ba9e06b521722b7a7df576b74536690ad7b6888d7d666a83f891fb5a7c70fe0e9aa192a973f130950cc04"
+}

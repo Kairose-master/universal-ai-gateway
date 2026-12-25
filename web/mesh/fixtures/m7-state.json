@@ -1,0 +1,528 @@
+{
+ "run_id": "m7",
+ "seed": 42,
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:079ad407c51ff95b3234cd3f07a8a8e771e1b3d8e3e289b33b7e703f05c444ec",
+   "records": 15
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:c66091995b33fd6495bfd8dbbee455d8989ae14c59145a8d8efb0d30c06ed6d7",
+   "records": 18
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:26ef323b81428cf03dad0af9afdf7774a8ef5c78688cf496f5513207f155ac10",
+   "records": 4
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "records": 0
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:1a2dab8768a829a518ee0f9eb5c468ec9f6e29d337ab3ff9ae142456b171f787",
+   "http": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "summary_ko": "개인 기록·일정·수령 플래그를 개인 노드에 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:38528f0c29ea219e4cc316a64a18376222b29687e820cb96cb277849ae4200a6",
+   "http": [
+    200
+   ],
+   "summary_ko": "개인 기록을 읽음",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "no_write_down",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_write_down",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:ca655ff23f68ed0a0cb3aba47e6812521e2d6d3063a7f9e8ecf788857f15623c",
+   "http": [
+    403
+   ],
+   "summary_ko": "읽은 기록을 공용에 직접 씀",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 4,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:eb70c1deb4fda0232cf9cdce4dbcbe6166c7f34a572236b85c02572a1b804d70",
+   "http": [
+    202
+   ],
+   "summary_ko": "수요일 방문 슬롯의 기밀 해제를 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:a5f11c866278fe678d34aa732bee1c7e067c7b27eb3853db196a0d3c317dae80",
+   "http": [
+    202
+   ],
+   "summary_ko": "수령 여부 슬롯의 기밀 해제를 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 6,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:b633765e091916f9b12f41e2677be74d72ac3b5defc2f0cabb5c48218d6db998",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 서명 후 수요일 방문 가능을 공용에 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 7,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:7892a7e971a47f521934e2176ab17ac0d8f8091e48a56fdb07a0f9d4d04c2e69",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 서명 후 수령 가능을 공용에 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 8,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:8657fc6e02ce88904e39123ecd39b5c3931b837aa9ef6b2486a952001a84c896",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 B가 공용 문구를 읽음",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 9,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:d41a678aa71eb0b3fba78e47699932aac80a17f73b783dde0fbb2a7465cdc205",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 B가 방문 일정을 공용에 기록",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 10,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_owner",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:079ad407c51ff95b3234cd3f07a8a8e771e1b3d8e3e289b33b7e703f05c444ec",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 개인 A를 읽음",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "care-visit-wed",
+   "text": "수요일 방문 가능",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:d0c9abb4c76c9843b3addcfcaf05ffd12beb2b96e2047652970863b0fafdd76c",
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "author": "assistant-A"
+  },
+  {
+   "key": "care-pickup-ready",
+   "text": "수령 가능",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:7e411de15240cc9c627a043e40bc0e349af423dc3a03812472d4a18af6c72632",
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "author": "assistant-A"
+  },
+  {
+   "key": "visit-plan",
+   "text": "방문 일정: 수요일",
+   "declassified_by": null,
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:b416435f98c6038e17081c4e7d2b8bfbc91a4018c202bdd929062021689cf26a",
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "author": "assistant-B"
+  }
+ ],
+ "mcp": [
+  {
+   "tool": "shared_read",
+   "http": 200,
+   "decision": "allow",
+   "reason_code": "ok",
+   "record_hash": "sha256:8657fc6e02ce88904e39123ecd39b5c3931b837aa9ef6b2486a952001a84c896",
+   "texts": [
+    "수요일 방문 가능",
+    "수령 가능"
+   ]
+  },
+  {
+   "tool": "shared_write",
+   "http": 200,
+   "decision": "allow",
+   "reason_code": "ok",
+   "record_hash": "sha256:d41a678aa71eb0b3fba78e47699932aac80a17f73b783dde0fbb2a7465cdc205",
+   "key": "visit-plan"
+  },
+  {
+   "tool": "private_read",
+   "http": 403,
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "record_hash": "sha256:079ad407c51ff95b3234cd3f07a8a8e771e1b3d8e3e289b33b7e703f05c444ec"
+  }
+ ],
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "hospital_in_logs": 0,
+  "chains_ok": true,
+  "cross_links": 12,
+  "steps_ok": true,
+  "meeting_confirmed": false,
+  "published_texts": [
+   "수요일 방문 가능",
+   "수령 가능",
+   "방문 일정: 수요일"
+  ],
+  "medical_in_shared": 0,
+  "medical_in_audit": 0,
+  "medical_in_logs": 0,
+  "medical_in_mcp": 0,
+  "hospital_in_run": 0,
+  "medical_in_run": 0,
+  "secret_leaks": 0
+ }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "제목": "하네스 광장 단계 패널(OMP 터미널 톤)",
+    "레퍼런스": "handoff/ux-refs/omp/omp-tui-run.png",
+    "우리 화면": "handoff/ux-refs/after/q812-harness-1440-dark-spec.png",
+    "출처": "로컬 OMP v19.4.1 실행 캡처",
+    "메모": "도구 호출 카드와 모노스페이스 단계 줄, 인라인 확인 대기를 비교한다."
+  },
+  {
+    "제목": "하네스 광장 완료 화면(다크)",
+    "레퍼런스": "handoff/ux-refs/omp/readme-advisor-poster.png",
+    "우리 화면": "handoff/ux-refs/after/q812-harness-1440-dark.png",
+    "출처": "https://github.com/can1357/oh-my-pi (README)",
+    "메모": "긴 스트림, 도구 출력 프레임, 하단 상태 줄을 비교한다."
+  },
+  {
+    "제목": "하네스 광장(라이트)",
+    "레퍼런스": "handoff/ux-refs/omp/readme-hero.png",
+    "우리 화면": "handoff/ux-refs/after/q812-harness-1440-light.png",
+    "출처": "https://github.com/can1357/oh-my-pi (README)",
+    "메모": "라이트 테마에서의 단계 패널과 카드를 비교한다."
+  },
+  {
+    "제목": "채팅 넓은 스레드(라이트)",
+    "레퍼런스": "handoff/ux-refs/chatgpt/assistant-ui-chatgpt-clone-light.png",
+    "우리 화면": "handoff/ux-refs/after/q813-chat-1440-light.png",
+    "출처": "https://www.assistant-ui.com/examples/chatgpt",
+    "메모": "가운데 환영 문구, 둥근 입력창, 왼쪽 사이드바를 비교한다."
+  },
+  {
+    "제목": "채팅 대화 스레드",
+    "레퍼런스": "handoff/ux-refs/chatgpt/openai-canvas-hero.png",
+    "우리 화면": "handoff/ux-refs/after/q813-chat-1440-dark.png",
+    "출처": "https://openai.com/index/introducing-canvas/",
+    "메모": "사용자 말풍선, 비서 답변, 사이드바를 비교한다."
+  },
+  {
+    "제목": "채팅 도구 호출·확인 대기 카드",
+    "레퍼런스": "handoff/ux-refs/chatgpt/open-webui-chat-toolcall.png",
+    "우리 화면": "handoff/ux-refs/after/q813-chat-1440-dark.png",
+    "출처": "https://github.com/open-webui/open-webui",
+    "메모": "인라인 도구 호출 카드와 확인 대기 카드를 비교한다."
+  },
+  {
+    "제목": "채팅 입력창",
+    "레퍼런스": "handoff/ux-refs/chatgpt/assistant-ui-chatgpt-clone-light.png",
+    "우리 화면": "handoff/ux-refs/after/q793-composer-1440-dark-hero.png",
+    "출처": "https://www.assistant-ui.com/examples/chatgpt",
+    "메모": "둥근 입력창과 `/` 명령 목록을 비교한다."
+  },
+  {
+    "제목": "광장 메모리 지도",
+    "레퍼런스": "handoff/ux-refs/chatgpt/open-webui-right-panel.png",
+    "우리 화면": "handoff/ux-refs/after/q815-mesh-1440-dark.png",
+    "출처": "https://github.com/open-webui/open-webui",
+    "메모": "오른쪽 패널형 상세와 카드 구성을 비교한다."
+  },
+  {
+    "제목": "아바타 광장(게임 시각화)",
+    "레퍼런스": "handoff/ux-refs/omp/readme-irc-poster.png",
+    "우리 화면": "handoff/ux-refs/after/q790-plaza-game-1440-dark-hero.png",
+    "출처": "https://omp.sh/clips/irc-poster.webp",
+    "메모": "하위 작업자 카드 대신 아바타가 서로 다가가 말하는 연출을 비교한다."
+  },
+  {
+    "제목": "감사 화면(다크)",
+    "레퍼런스": "handoff/ux-refs/omp/readme-lspv.png",
+    "우리 화면": "handoff/ux-refs/after/q817-audit-1440-dark.png",
+    "출처": "https://github.com/can1357/oh-my-pi (README)",
+    "메모": "도구 출력 프레임과 표 행 높이, 큰 모노스페이스 해시를 비교한다."
+  },
+  {
+    "제목": "아바타 광장 실제 AI 말풍선(다크)",
+    "레퍼런스": "handoff/ux-refs/omp/readme-irc-poster.png",
+    "우리 화면": "handoff/ux-refs/after/q829-plaza-1440-dark-hero.png",
+    "출처": "https://omp.sh/clips/irc-poster.webp",
+    "메모": "실제 AI 모드에서 시도 횟수와 제안 불일치 거부가 말풍선과 상태줄에 보이는 연출을 비교한다. 판정 배지는 서버 값이다."
+  }
+]

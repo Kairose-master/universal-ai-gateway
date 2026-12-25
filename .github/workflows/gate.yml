@@ -1,0 +1,91 @@
+name: gate
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      run_mutants:
+        description: "Run the mutation stage (security/live-regression/mutants/run_mutants.py, at least 88 kills)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.28.0"
+  GITLEAKS_SHA256: a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb
+
+jobs:
+  gate:
+    name: pytest, gitleaks, P23, diff check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      # The external MCP trusted-path check rejects interpreters below group/other-writable
+      # directories (the hosted tool cache is one). The gate therefore runs from a venv whose
+      # python is a copy under $HOME instead of a symlink into the tool cache.
+      - name: Install gateway and test tools
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/constraints-gateway.txt
+        run: |
+          namei -m "$(python -c 'import sys; print(sys.executable)')" || true
+          python -m venv --copies "${HOME}/gate-venv"
+          "${HOME}/gate-venv/bin/python" -m pip install --quiet pip==25.1.1
+          "${HOME}/gate-venv/bin/python" -m pip install --quiet -e "gateway[dev]" pytest-xdist
+          "${HOME}/gate-venv/bin/python" -c 'import sys; print(sys.executable)'
+      - name: Verify gateway dependency pins
+        run: '"${HOME}/gate-venv/bin/python" -m pytest deploy/tests/test_gateway_dependency_pins.py -q -n 2'
+      - name: Install gitleaks
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "${RUNNER_TEMP}/${archive}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  ${RUNNER_TEMP}/${archive}" | sha256sum --check -
+          mkdir -p "${RUNNER_TEMP}/bin"
+          tar -xzf "${RUNNER_TEMP}/${archive}" -C "${RUNNER_TEMP}/bin" gitleaks
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+      # ci_gate.sh excludes test_attacks_c4.py from pytest until the c4 branch is
+      # merged (see the comment in scripts/ci_gate.sh). The gitleaks history scan
+      # uses security/gitleaks-baseline.json; the tree scan uses no baseline.
+      - name: Gate (pytest, audit roots, gitleaks, P23 tree, diff check)
+        env:
+          GATE_JOBS: "4"
+          GATE_DIFF_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: GATE_PYTHON="${HOME}/gate-venv/bin/python" scripts/ci_gate.sh --skip-mutants
+
+  mutants:
+    name: mutation check (manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_mutants
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Install gateway and test tools
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/constraints-gateway.txt
+        run: |
+          python -m pip install --quiet pip==25.1.1
+          python -m pip install --quiet -e "gateway[dev]" pytest-xdist
+      # Runner: security/live-regression/mutants/run_mutants.py (tracked in the repository).
+      - name: Mutation stage
+        env:
+          GATE_PYTHON: python
+          GATE_MUTANTS_LOCK: ${{ runner.temp }}/mutants.lock
+        run: scripts/ci_gate.sh --only mutants

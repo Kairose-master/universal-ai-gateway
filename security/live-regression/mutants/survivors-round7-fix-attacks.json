@@ -1,0 +1,75 @@
+{
+ "N-E1": {
+  "applied": true,
+  "tail": "276 passed in 2.99s",
+  "failed": []
+ },
+ "N-E2": {
+  "applied": true,
+  "tail": "276 passed in 3.19s",
+  "failed": []
+ },
+ "N-E3": {
+  "applied": true,
+  "tail": "2 failed, 274 passed in 3.30s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_fresh_idem",
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_not_endorsable"
+  ]
+ },
+ "N-E4": {
+  "applied": true,
+  "tail": "2 failed, 274 passed in 3.17s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_fresh_idem",
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_not_endorsable"
+  ]
+ },
+ "N-E5": {
+  "applied": true,
+  "tail": "4 failed, 272 passed in 3.25s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[0]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[29999]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[30000]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[30001]"
+  ]
+ },
+ "N-E6": {
+  "applied": true,
+  "tail": "276 passed in 3.27s",
+  "failed": []
+ },
+ "N-E7a": {
+  "applied": true,
+  "tail": "276 passed in 3.33s",
+  "failed": []
+ },
+ "N-E8b": {
+  "applied": true,
+  "tail": "1 failed, 275 passed in 3.19s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_labels_after_endorsement"
+  ]
+ },
+ "N-E8c": {
+  "applied": true,
+  "tail": "276 passed in 3.20s",
+  "failed": []
+ },
+ "N-L61c": {
+  "applied": true,
+  "tail": "1 failed, 275 passed in 3.16s",
+  "failed": [
+   "tests/live/test_attacks10.py::test_l61_deep_non_ir_fields[browser.args]"
+  ]
+ },
+ "N-L61g": {
+  "applied": true,
+  "tail": "2 failed, 274 passed in 3.59s",
+  "failed": [
+   "tests/live/test_attacks10.py::test_l61_owner_approve_entrypoints[100000]",
+   "tests/live/test_attacks10.py::test_l61_owner_approve_entrypoints[65]"
+  ]
+ }
+}

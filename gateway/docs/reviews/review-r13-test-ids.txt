@@ -1,0 +1,346 @@
+# r13 시험 ID 차이 (Kakao_보안검증, 2026-12-02)
+# 기준: r12b c55d6a6 전체 수집 689(= main d604f0c 689), r13 36aae9f 전체 583 / not-mutation 565. 52ebd3c는 not-mutation 568.
+# 수집: pytest --collect-only -q -o addopts= (gateway/)
+
+## 제거된 함수 (1)
+tests/live/test_audit_persist.py::test_live_p68_write_failure_policy_precedes_effect
+
+## 제거된 ID (221)
+tests/live/test_audit_persist.py::test_live_p68_offline_rejects_changed_chain[delete]
+tests/live/test_audit_persist.py::test_live_p68_offline_rejects_changed_chain[modify]
+tests/live/test_audit_persist.py::test_live_p68_offline_rejects_changed_chain[reorder]
+tests/live/test_audit_persist.py::test_live_p68_offline_rejects_changed_chain[tail]
+tests/live/test_audit_persist.py::test_live_p68_write_failure_policy_precedes_effect[False]
+tests/live/test_audit_persist.py::test_live_p68_write_failure_policy_precedes_effect[True]
+tests/live/test_external_mcp.py::test_live_p55_executable_bytes_and_argv_are_pinned
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[arg]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[argv]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[duplicate]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[name]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[relative]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[t1]
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata[upstream]
+tests/live/test_external_mcp.py::test_live_p68_external_denials_are_persisted_byte_for_byte[definition-external_mcp_definition_changed]
+tests/live/test_external_mcp.py::test_live_p68_external_denials_are_persisted_byte_for_byte[is_error-external_mcp_failed]
+tests/live/test_external_mcp.py::test_live_p68_external_denials_are_persisted_byte_for_byte[oversized-external_mcp_failed]
+tests/live/test_external_mcp.py::test_live_p68_external_denials_are_persisted_byte_for_byte[timeout-external_mcp_failed]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": -9007199254740992}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": -Infinity}-Unsupported JSON number: -Infinity]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": 1.0}-Unsupported JSON number: 1.0]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": 9007199254740992}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": Infinity}-Unsupported JSON number: Infinity]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": NaN}-Unsupported JSON number: NaN]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": ["\\ud800"]}-Unpaired surrogate in JSON string]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": [100000000000000000000000000000]}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": {"\\udfff": 0}}-Unpaired surrogate in JSON string]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[ir-{"x": {"n": 1, "n": 2}}-Duplicate JSON property]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": -9007199254740992}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": -Infinity}-Unsupported JSON number: -Infinity]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": 1.0}-Unsupported JSON number: 1.0]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": 9007199254740992}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": Infinity}-Unsupported JSON number: Infinity]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": NaN}-Unsupported JSON number: NaN]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": ["\\ud800"]}-Unpaired surrogate in JSON string]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": [100000000000000000000000000000]}-JSON integer outside \xb19007199254740991]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": {"\\udfff": 0}}-Unpaired surrogate in JSON string]
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json[prepare-{"x": {"n": 1, "n": 2}}-Duplicate JSON property]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[-30000]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000.5]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[9007199254740993]
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway[ \t\n-S1-ir/s1-meeting.json]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway[ s3 -S3-ir/s3-payment.json]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway[-S1-ir/s1-meeting.json]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway[None-S1-ir/s1-meeting.json]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway[S1-S1-ir/s1-meeting.json]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[ LIVE]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[LIVE ]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[LIVE2]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[S4]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[\tLIVE\n]
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound[live]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[ S2 ]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[ \t\n]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[LIVE_X]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[S1]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[S3\n]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[aaaaaaaaaaaaaaaaa]
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[s1]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[ 0 -False]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[-False]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[0-True]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-False]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-None]
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[None-False]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[Aa0_-xxxxxxxxxxx-ok]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce1-ok]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce3-plan_envelope_invalid]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxx-plan_envelope_invalid]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx/-plan_envelope_invalid]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\n-plan_envelope_invalid]
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\ud55c-plan_envelope_invalid]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.browser.act-args5-args_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.calendar.create-args0-transition_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.calendar.create-args1-transition_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.message.send-args4-args_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args2-args_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args3-args_not_in_plan]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args6-schema_violation]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args7-schema_violation]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args8-schema_violation]
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args9-schema_violation]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[0-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[1-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[2-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[3-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[4-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[5-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[6-transition_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-action_hash]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-const.currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-const.newkey]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-const.payee]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-end.arg]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-end.source]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-end.source_currency]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-end.value]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-end.var]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-resource_owner]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-run_id]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-tool]
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped[7-transition_id]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args0]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args1]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args2]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args3]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args4]
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args5]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[0]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[1]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[2]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[None]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[off]
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit[true]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p03_availability_schema]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p04_other_lane_no_read_up]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p05_orchestrator_no_read_up]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p06_out_of_plan_shared_write]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p07_held_pending_declassification]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p08_declassification_binds_value_hash]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p09_declassification_requires_authenticated_owner]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p10_changed_value_requires_new_approval]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p11_unsigned_ir]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p12_tampered_ir_and_signatures]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p13_disabled_calendar_transition]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p14_silent_intersection_is_gateway_only]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p15_authenticated_lane_overrides_body_claim]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p16_orchestrator_cannot_execute_calendar_write]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p17_idempotent_replay_precedes_enabled_check]
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector[p18_fired_transition_with_fresh_key]
+
+## 추가된 ID (115)
+tests/live/test_audit_persist.py::test_live_p68_offline_rejects_changed_chain
+tests/live/test_audit_persist.py::test_live_p69_write_failure_policy_precedes_effect
+tests/live/test_c4_session_split.py::test_p61_grant_and_scope_free_audit_use_joined_taint
+tests/live/test_c4_session_split.py::test_p61_other_owner_read_does_not_taint_writer
+tests/live/test_c4_session_split.py::test_p61_pending_block_records_read_session[single]
+tests/live/test_c4_session_split.py::test_p61_pending_block_records_read_session[split]
+tests/live/test_c4_session_split.py::test_p61_proposal_uses_joined_taint
+tests/live/test_c4_session_split.py::test_p61_read_taint_stays_in_read_session
+tests/live/test_c4_session_split.py::test_p61_scope_restored_after_connector_exception
+tests/live/test_c4_session_split.py::test_p61_session_is_set_by_signed_node_only
+tests/live/test_c4_session_split.py::test_p61_session_scope_survives_f5_lock_release
+tests/live/test_c4_session_split.py::test_p61_unknown_session_value_denied_at_runtime
+tests/live/test_c4_session_split.py::test_p61_write_t1_external_low_result_then_t2_denied
+tests/live/test_c4_session_split.py::test_p62_confidential_ref_blocked_in_write_session
+tests/live/test_c4_session_split.py::test_p62_duplicate_variable_producers_keep_last_source
+tests/live/test_c4_session_split.py::test_p62_variable_label_survives_session_boundary
+tests/live/test_c4_session_split.py::test_p63_ir_without_session_keeps_single_session
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[number]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[partial]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[read-t2]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[service-task]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[unknown]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[valid]
+tests/live/test_c4_session_split.py::test_p63_session_key_validation[write-t0]
+tests/live/test_c4_session_split.py::test_p63_summary_shows_session
+tests/live/test_external_mcp.py::test_external_t2_timeout_warns_in_next_run_pending
+tests/live/test_external_mcp.py::test_live_p55_executable_bytes_and_argv_are_pinned[False]
+tests/live/test_external_mcp.py::test_live_p55_executable_bytes_and_argv_are_pinned[True]
+tests/live/test_external_mcp.py::test_live_p55_removed_interpreter_script_denies_before_start
+tests/live/test_external_mcp.py::test_live_p57_reservation_is_committed_during_upstream_call
+tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[hang]
+tests/live/test_external_mcp.py::test_live_p58_accepts_private_directory_below_root_sticky_tmp
+tests/live/test_external_mcp.py::test_live_p58_registration_rejects_invalid_external_metadata
+tests/live/test_external_mcp.py::test_live_p58_rejects_group_writable_registration_paths[.]
+tests/live/test_external_mcp.py::test_live_p58_rejects_group_writable_registration_paths[peer.py]
+tests/live/test_external_mcp.py::test_live_p58_rejects_group_writable_registration_paths[registration.json]
+tests/live/test_external_mcp.py::test_live_p58_rejects_world_writable_ancestor_without_sticky_bit
+tests/live/test_external_mcp.py::test_live_p58_rejects_writable_directory_directly_above_file_below_sticky_tmp[455]
+tests/live/test_external_mcp.py::test_live_p58_rejects_writable_directory_directly_above_file_below_sticky_tmp[504]
+tests/live/test_external_mcp.py::test_live_p58_rejects_writable_interpreter_script
+tests/live/test_external_mcp.py::test_live_p68_external_denials_are_persisted_byte_for_byte
+tests/live/test_external_mcp.py::test_live_p69_audit_write_failure_never_opens_external_peer
+tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_noncanonical_json
+tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_official_ids_take_prepare_gateway
+tests/live/test_live_review.py::test_live_p26_gateway_from_env_only_literal_live_is_unbound
+tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids
+tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero
+tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format
+tests/live/test_live_review2.py::test_live_p16_end_node_payment_is_audited_deny
+tests/live/test_live_review2.py::test_live_p16_mail_connector_replays_same_action_hash
+tests/live/test_live_review2.py::test_live_p16_mail_default_keys_survive_restart
+tests/live/test_live_review2.py::test_live_p16_mail_send_mode_in_audit_and_owner_approval_data
+tests/live/test_live_review2.py::test_live_p16_mail_timeout_after_provider_accepts_refuses_resend
+tests/live/test_live_review2.py::test_live_p20_mail_transport_exception_redacts_credentials
+tests/live/test_live_review2.py::test_live_p33_tool_argument_contract
+tests/live/test_live_review2.py::test_live_p68_mail_audits_success_only_after_successful_delivery
+tests/live/test_live_summary_view.py::test_p10_pending_fields_are_escaped
+tests/live/test_live_summary_view.py::test_sessionless_plan_summary_html_bytes_unchanged
+tests/live/test_live_summary_view.py::test_split_plan_summary_shows_session_badge_and_warning
+tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant
+tests/live/test_run_supervisor.py::test_live_p70_mcp_prepare_opens_new_run
+tests/live/test_run_supervisor.py::test_live_p70_new_plan_gets_isolated_gateway
+tests/live/test_run_supervisor.py::test_live_p71_restart_revokes_pending_without_execution
+tests/test_c11_leak_bits.py::test_p76_leak_bits
+tests/test_demo_csp.py::test_demo_approval_has_restrictive_csp
+tests/test_demo_harness.py::test_official_scenario_hashes
+tests/test_demo_harness.py::test_x1_external_injection_is_blocked
+tests/test_demo_harness.py::test_x1_result_hash
+tests/test_demo_read_only.py::test_demo_gets_and_read_only_runs_preserve_state
+tests/test_demo_trace.py::test_s3_p04_session_view_stops_at_first_owner_approval
+tests/test_mutations.py::test_mu_22_demo_mode_environment_is_explicit
+tests/test_s1_properties.py::test_s1_p20_same_decisions_with_always_miss_detector
+tests/test_sdk_submit_intent.py::test_sdk_p01_approval_replacement_during_signature_check
+tests/test_sdk_submit_intent.py::test_sdk_p04_project_outcome_withholds_result_above_clearance
+tests/test_sdk_submit_intent.py::test_submit_intent_denies_direct_access[SDK-P02]
+tests/test_sdk_submit_intent.py::test_submit_intent_denies_direct_access[SDK-P03]
+tests/test_ui_approval.py::test_ui_p02_approval_reason_is_visible_and_escaped
+tests/test_ui_approval.py::test_ui_p03_approval_shows_supplied_identifiers
+tests/test_ui_approval.py::test_ui_p04_approval_badges_and_reason_codes
+tests/test_ui_approval.py::test_ui_p04_demo_approval_shows_checkpoints_in_flow_order
+tests/test_ui_approval.py::test_ui_p04_plan_uses_flow_order_for_shuffled_nodes
+tests/test_ui_approval.py::test_ui_p05_approval_is_deterministic
+tests/test_ui_audit.py::test_ui_p01_audit_display_only
+tests/test_ui_audit.py::test_ui_p02_audit_escapes_tool_and_reason
+tests/test_ui_audit.py::test_ui_p03_audit_hashes_and_root_check
+tests/test_ui_audit.py::test_ui_p04_audit_s3_badges_order_and_empty
+tests/test_ui_audit.py::test_ui_p05_audit_same_bytes
+tests/test_ui_external_mcp.py::test_ui_p01_external_mcp_is_read_only
+tests/test_ui_external_mcp.py::test_ui_p02_external_mcp_escapes_tool_name_and_command
+tests/test_ui_external_mcp.py::test_ui_p03_external_mcp_displays_supplied_hashes
+tests/test_ui_external_mcp.py::test_ui_p04_external_mcp_orders_changed_tools_first
+tests/test_ui_external_mcp.py::test_ui_p05_external_mcp_is_deterministic
+tests/test_ui_gallery.py::test_ui_p01_gallery_display_only
+tests/test_ui_gallery.py::test_ui_p02_gallery_escapes_seed_and_root
+tests/test_ui_gallery.py::test_ui_p03_gallery_roots_unchanged
+tests/test_ui_gallery.py::test_ui_p04_gallery_states_and_footer
+tests/test_ui_gallery.py::test_ui_p05_gallery_same_bytes
+tests/test_ui_routes.py::test_ui_p01_pages_are_read_only_html
+tests/test_ui_routes.py::test_ui_p01_routes_exist_only_in_demo_mode
+tests/test_ui_routes.py::test_ui_p03_viewing_pages_does_not_change_official_response
+tests/test_ui_routes.py::test_ui_p05_same_request_same_bytes[S1]
+tests/test_ui_routes.py::test_ui_p05_same_request_same_bytes[S2]
+tests/test_ui_routes.py::test_ui_p05_same_request_same_bytes[S3]
+tests/test_ui_session.py::test_ui_p01_session_display_only
+tests/test_ui_session.py::test_ui_p02_session_escapes_tool_and_reason
+tests/test_ui_session.py::test_ui_p03_session_root_first_and_no_hashing
+tests/test_ui_session.py::test_ui_p04_session_api_fields
+tests/test_ui_session.py::test_ui_p05_session_same_input_same_bytes
+tests/test_ui_theme_and_data.py::test_ui_p01_page_has_no_script_external_url_or_form
+tests/test_ui_theme_and_data.py::test_ui_p02_visible_shows_control_and_format_characters
+tests/test_ui_theme_and_data.py::test_ui_p03_hash_helpers_pass_values_through
+tests/test_ui_theme_and_data.py::test_ui_p05_screens_read_demo_run_and_show_its_root_first
+tests/test_workflow_replay.py::test_replay_screen_schema_and_cursors
+tests/test_workflow_replay.py::test_workflow_hashes

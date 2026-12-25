@@ -1,0 +1,45 @@
+entity Role enum ["owner", "orchestrator", "gateway"];
+entity Project;
+entity User in [Role, Project] {
+    can_approve: Set<User>,
+    can_declassify: Set<User>
+};
+
+type ProofBinding = { owner: User, ir_hash: String, action_hash: String };
+
+type RequestContext = {
+    in_plan?: Bool,
+    writes?: Bool,
+    destination_integrity?: String,
+    declassification?: ProofBinding,
+    session_conf: String,
+    args_conf: String,
+    session_integrity: String,
+    args_integrity: String,
+    ir_hash: String,
+    action_hash: String,
+    approval?: ProofBinding
+};
+
+entity Resource {
+    kind: String,
+    project: Project,
+    lane_owner?: User,
+    confidentiality: String,
+    ir_hash: String
+};
+
+action "T0";
+action "T1";
+action "T2";
+action "read";
+
+action "calendar.read", "calendar.availability", "memory.read", "payment.quote"
+    in ["T0", "read"]
+    appliesTo { principal: User, resource: Resource, context: RequestContext };
+action "plan.propose", "browser.act" in ["T0"]
+    appliesTo { principal: User, resource: Resource, context: RequestContext };
+action "memory.write", "doc.merge_section", "calendar.create" in ["T1"]
+    appliesTo { principal: User, resource: Resource, context: RequestContext };
+action "payment.create", "message.send", "declassify" in ["T2"]
+    appliesTo { principal: User, resource: Resource, context: RequestContext };

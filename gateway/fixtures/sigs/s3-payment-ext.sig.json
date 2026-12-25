@@ -1,0 +1,13 @@
+{
+  "ir_file": "fixtures/ir/s3-payment-ext.json",
+  "ir_hash": "sha256:710950ba5e7ec629cebcccf652fc36e1dbd98027780379e14e571d780b2a49f8",
+  "algorithm": "Ed25519",
+  "signatures": [
+    {
+      "owner_id": "owner-A",
+      "lane": "A",
+      "public_key_hex": "4e41ed4db257234d8b873af6182d3413362571cb4413d410c8ac0a63fb1e6b95",
+      "signature_hex": "38339457f3eee6104833b23d6f23f3101e052514424390bc13e39c51700ad86f045a5eee4212c48d87f519b6d9665f5ddad46ebf337551545e16224909888109"
+    }
+  ]
+}

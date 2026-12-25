@@ -1,0 +1,47 @@
+{
+ "entries": [
+  {
+   "content_hash": "sha256:27928c3246d2dfa78101fe8080268b956544dcf7714d9df2e305dd1df491c3d0",
+   "declassified_by": "owner-A",
+   "key": "avail-tue-pm",
+   "kind": "declassify",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "text": "화요일 오후 가능"
+  },
+  {
+   "content_hash": "sha256:440968ae14e1a9aa52b8f0537420360da3f18682b5c1f9499201a8f42459564c",
+   "declassified_by": null,
+   "key": "meeting-proposal",
+   "kind": "write",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "text": "회의 제안: 화요일 15:00 A·B"
+  },
+  {
+   "content_hash": "sha256:073866e31438a6571a9a6a5df693b36cc723aab35e5020a6da95c49919ea8ceb",
+   "declassified_by": "owner-B",
+   "key": "reply-tue-1500",
+   "kind": "declassify",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "text": "화요일 오후 3시 수락"
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  }
+ }
+}

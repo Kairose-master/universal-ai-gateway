@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 승인 대기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5f8; color: #172a38; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 68rem; margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { font-size: 2rem; margin: 0; }
+    h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+    .context { color: #415669; margin: .25rem 0 1.5rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+    section { background: white; border: 1px solid #cbd6df; border-top: .25rem solid #a66219;
+               border-radius: .6rem; padding: 1.25rem; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem .9rem; margin: 0; }
+    dt { color: #415669; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .note { background: #e1ebf2; border-radius: .6rem; padding: .75rem 1.25rem; margin: 1rem 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>S3 승인 대기</h1>
+    <p class="context">owner-A · 데모 시드 42 · 조회 전용 미리보기</p>
+    <div class="steps">
+      <section aria-labelledby="PAY">
+        <h2 id="PAY">결제</h2>
+        <dl>
+          <dt>도구</dt><dd><code>gw.payment.create</code></dd>
+          <dt>금액</dt><dd><code>30000</code></dd>
+          <dt>통화</dt><dd><code>KRW</code></dd>
+          <dt>수취인</dt><dd><code>mock-merchant-01</code></dd>
+          <dt>위험 등급</dt><dd><code>T2</code></dd>
+          <dt>레이블</dt><dd><code>PAY</code></dd>
+          <dt>IR 해시</dt><dd><code>sha256:79e887ccc112…</code></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="MSG">
+        <h2 id="MSG">메시지 발송</h2>
+        <dl>
+          <dt>도구</dt><dd><code>gw.message.send</code></dd>
+          <dt>수신처</dt><dd><code>mock-room-A</code></dd>
+          <dt>위험 등급</dt><dd><code>T2</code></dd>
+          <dt>레이블</dt><dd><code>MSG</code></dd>
+          <dt>IR 해시</dt><dd><code>sha256:79e887ccc112…</code></dd>
+        </dl>
+      </section>
+    </div>
+    <p class="note">승인에는 소유자가 서명한 Intent가 필요합니다.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+.m1-demo {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.m1-header {
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.m1-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.m1-heading h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.m1-steps {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.m1-steps a {
+  flex: 1 0 58px;
+  display: block;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.m1-steps strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 16px;
+}
+
+.m1-steps [aria-current="step"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.m1-cards {
+  overflow-y: auto;
+  scroll-padding-top: 16px;
+  padding: 16px max(16px, calc((100% - 900px) / 2));
+}
+
+.m1-cards article {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.m1-cards article:target {
+  border-color: var(--accent);
+}
+
+.m1-cards h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+
+@media (prefers-color-scheme: light) {
+  /* M1 문서는 채팅과 별도로 열리며 기기 설정으로 첫 테마를 고른다. */
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --surface-2: #ececf0;
+    --border: #e3e3e8;
+    --text: #0d0d0f;
+    --muted: #5f6673;
+    --accent: #3b5bdb;
+    --ok: #1a7f37;
+    --wait: #9a6700;
+    --deny: #cf222e;
+    --info: #0969da;
+    --code-bg: #f3f4f6;
+    --accent-ink: #ffffff;
+  }
+}

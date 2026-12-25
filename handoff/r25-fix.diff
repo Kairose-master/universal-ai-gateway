@@ -1,0 +1,22 @@
+diff --git a/deploy/discovery_gate.py b/deploy/discovery_gate.py
+index 94005a1..ed5b6ed 100644
+--- a/deploy/discovery_gate.py
++++ b/deploy/discovery_gate.py
+@@ -74,13 +74,16 @@ class DiscoveryGateway(StreamableHTTPGateway):
+ 
+     @staticmethod
+     def _discovery_request(body: bytes) -> dict[str, Any] | None:
++        if len(body) > MAX_DISCOVERY_BODY:
++            return None
+         try:
+             payload = json.loads(body)
+         except (ValueError, RecursionError):
+             return None
+         if not isinstance(payload, dict) or payload.get("jsonrpc") != "2.0":
+             return None
+-        if payload.get("method") not in DISCOVERY_METHODS:
++        method = payload.get("method")
++        if not isinstance(method, str) or method not in DISCOVERY_METHODS:
+             return None
+         params = payload.get("params")
+         if params is not None and not isinstance(params, dict):

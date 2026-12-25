@@ -1,0 +1,117 @@
+{
+  "version": "bf-ir/0.1",
+  "process": {
+    "id": "S2_doc_send.v1",
+    "name": "S2_doc_send.v1"
+  },
+  "roles": [
+    {
+      "key": "A",
+      "label": "A",
+      "binding": "static"
+    }
+  ],
+  "variables": [],
+  "flows": [
+    {
+      "id": "F1",
+      "bit": 0,
+      "from": "start",
+      "to": "R"
+    },
+    {
+      "id": "F2",
+      "bit": 1,
+      "from": "R",
+      "to": "M"
+    },
+    {
+      "id": "F3",
+      "bit": 2,
+      "from": "M",
+      "to": "SEND"
+    },
+    {
+      "id": "F4",
+      "bit": 3,
+      "from": "SEND",
+      "to": "end"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "out": [
+        "F1"
+      ]
+    },
+    {
+      "id": "R",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.memory.read",
+      "risk_tier": "T0",
+      "args": {},
+      "taskId": 1,
+      "name": "R",
+      "label": "R",
+      "inputs": [],
+      "in": [
+        "F1"
+      ],
+      "out": [
+        "F2"
+      ]
+    },
+    {
+      "id": "M",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.doc.merge_section",
+      "risk_tier": "T1",
+      "args": {},
+      "taskId": 2,
+      "name": "M",
+      "label": "M",
+      "inputs": [],
+      "in": [
+        "F2"
+      ],
+      "out": [
+        "F3"
+      ]
+    },
+    {
+      "id": "SEND",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.message.send",
+      "risk_tier": "T2",
+      "args": {
+        "recipient": "mock-room-team"
+      },
+      "taskId": 3,
+      "name": "SEND",
+      "label": "SEND",
+      "inputs": [],
+      "in": [
+        "F3"
+      ],
+      "out": [
+        "F4"
+      ]
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "outcome": "completed",
+      "in": [
+        "F4"
+      ]
+    }
+  ],
+  "silent": [
+    "end"
+  ]
+}

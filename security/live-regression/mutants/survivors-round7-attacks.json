@@ -1,0 +1,35 @@
+{
+ "N-E3": {
+  "applied": true,
+  "tail": "2 failed, 214 passed in 2.36s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_fresh_idem",
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_not_endorsable"
+  ]
+ },
+ "N-E4": {
+  "applied": true,
+  "tail": "2 failed, 214 passed in 2.47s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_fresh_idem",
+   "tests/live/test_attacks9.py::test_e1_non_external_low_label_not_endorsable"
+  ]
+ },
+ "N-E5": {
+  "applied": true,
+  "tail": "4 failed, 212 passed in 2.58s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[0]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[29999]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[30000]",
+   "tests/live/test_attacks9.py::test_e3_caller_amount_must_equal_quote_strict[30001]"
+  ]
+ },
+ "N-E8b": {
+  "applied": true,
+  "tail": "1 failed, 215 passed in 2.84s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e1_labels_after_endorsement"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+  "slots": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "calendars": {
+    "owner-A": {
+      "busy": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "conf": "L3_PRIVATE",
+      "integ": "HIGH",
+      "entries": {
+        "s1": {
+          "content_hash": "sha256:3e31a5562f889cc97f4fae3f904da33b0dc0e885d7a94bfc3a5d2ca6d0e29951"
+        }
+      }
+    },
+    "owner-B": {
+      "busy": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "conf": "L3_PRIVATE",
+      "integ": "HIGH"
+    },
+    "owner-C": {
+      "busy": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "conf": "L3_PRIVATE",
+      "integ": "HIGH"
+    }
+  },
+  "l3_store": {
+    "sha256:3e31a5562f889cc97f4fae3f904da33b0dc0e885d7a94bfc3a5d2ca6d0e29951": {
+      "owner_id": "owner-A",
+      "conf": "L3_PRIVATE",
+      "integ": "HIGH",
+      "title": "병원 예약"
+    }
+  }
+}

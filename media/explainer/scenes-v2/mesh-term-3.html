@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face { font-family: P; src: url('file:///workspace/kakao-gateway/media/explainer/src21/web/chat/static/fonts/Pretendard-Medium.woff2'); }
+body{margin:0;width:1920px;height:1080px;background:#0e1420;font-family:P,sans-serif}
+.bar{height:56px;background:#1d2636;color:#9fb0c8;font-size:24px;display:flex;align-items:center;padding-left:28px;gap:12px}
+.dot{width:16px;height:16px;border-radius:8px;background:#e0553d} .d2{background:#e5b53a} .d3{background:#3fb760}
+pre{margin:0;padding:30px 40px;color:#d8e2f0;font:23px/1.55 'DejaVu Sans Mono',monospace;white-space:pre-wrap;word-break:break-all}
+.p{color:#6fc3ff} .c{color:#8a97ab} .ok{color:#7fe08f}
+</style><div class=bar><span class=dot></span><span class="dot d2"></span><span class="dot d3"></span>&nbsp;터미널 · integration/r21 (716bcf8) · 박스 루프백 재실행</div><pre><span class=c># 저장소 루트에서 실행한다.</span>
+<span class=p>$</span> export PYTHONPATH=gateway:.
+<span class=p>$</span> D=$(mktemp -d)
+<span class=p>$</span> python -m mesh.run_demo --dir "$D" --seed 42 --run-id m1 --json &gt; /dev/null
+<span class=p>$</span> python -m mesh.verify_audit "$D" --expect mesh/fixtures/m1-state.sample.json
+{&quot;ok&quot;: true, &quot;nodes&quot;: {
+  &quot;gateway&quot;: {&quot;audit_root&quot;: &quot;sha256:38b467e19b1de0261821acc5fadb46f7ceca68d6f6a1f3dc7f821b170324d849&quot;, &quot;records&quot;: 30},
+  &quot;shared&quot;: {&quot;audit_root&quot;: &quot;sha256:b9f0cec95a7c95487370148f57d21263d715684edbe0c07db7daaa0351c5bdd3&quot;, &quot;records&quot;: 7},
+  &quot;private-A&quot;: {&quot;audit_root&quot;: &quot;sha256:084e23a8e2c75c2e9a8ad8211b8f7a1bb3df3de17e63bd5e2a7cc18a8aeff088&quot;, &quot;records&quot;: 9},
+  &quot;private-B&quot;: {&quot;audit_root&quot;: &quot;sha256:2e6bdebad9537a3e005a033f8e4375a3b1679fe2979766bee263d7482c209ffa&quot;, &quot;records&quot;: 7}},
+ &quot;links&quot;: 14, &quot;errors&quot;: []}
+<span class=c># 같은 시드와 run_id로 새 디렉터리에서 다시 실행한다.</span>
+<span class=p>$</span> D2=$(mktemp -d)
+<span class=p>$</span> python -m mesh.run_demo --dir "$D2" --seed 42 --run-id m1 --json &gt; /dev/null
+<span class=p>$</span> cmp "$D/mesh-run.json" "$D2/mesh-run.json" &amp;&amp; echo same
+same</pre>

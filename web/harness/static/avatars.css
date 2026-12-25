@@ -1,0 +1,59 @@
+/* 광장 아바타를 카드와 배지 토큰에 맞춘다. plaza_game.css보다 구체적인 선택자로 덮는다. */
+
+.pg-map .pg-avatar.pg-avatar-0 { color: var(--info); }
+.pg-map .pg-avatar.pg-avatar-1 { color: var(--ok); }
+.pg-map .pg-avatar.pg-avatar-2 { color: var(--wait); }
+
+.pg-map .pg-avatar .pg-shadow { fill: transparent; }
+
+.pg-map .pg-avatar .pg-pet {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  d: path("M -8 -28 H 8 A 12 12 0 0 1 20 -16 V -12 A 12 12 0 0 1 8 0 H -8 A 12 12 0 0 1 -20 -12 V -16 A 12 12 0 0 1 -8 -28 Z");
+}
+
+.pg-map .pg-avatar .pg-feet,
+.pg-map .pg-avatar.pg-step .pg-feet {
+  fill: transparent;
+  stroke: none;
+  opacity: 0;
+  transform: none;
+}
+
+.pg-map .pg-avatar .pg-eyes,
+.pg-map .pg-avatar.pg-blink .pg-eyes {
+  fill: transparent;
+  opacity: 0;
+  transform: none;
+}
+
+.pg-map .pg-avatar .pg-mark {
+  fill: currentColor;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.pg-map .pg-avatar .pg-nameplate {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1px;
+  rx: var(--radius);
+}
+
+.pg-map .pg-avatar .pg-name {
+  fill: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-map .pg-avatar .pg-feet,
+  .pg-map .pg-avatar .pg-eyes {
+    transform: none;
+  }
+}

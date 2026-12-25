@@ -1,0 +1,210 @@
+.harness-panel-tabs {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.harness-panel-tabs [role="tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.harness-panel-tabs [aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.harness-panel-tabs [role="tab"]:hover,
+.harness-panel-content .audit-line[role="link"]:hover {
+  background: var(--surface-2);
+}
+
+.harness-panel-tabs [role="tab"]:focus-visible,
+.harness-panel-content :focus-visible,
+.harness-panel-content:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.harness-panel-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.harness-panel-content[hidden],
+.harness-panel-tabs [hidden] {
+  display: none;
+}
+
+.harness-panel-content .stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.harness-panel-content .stat,
+.harness-panel-chip {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.harness-panel-content .stat {
+  flex-direction: row;
+}
+
+.harness-panel-content .stat .stat-value,
+.harness-panel-content .stat .stat-label {
+  color: var(--ink);
+  font-size: inherit;
+}
+
+.harness-panel-pending {
+  color: var(--wait);
+  background: var(--surface);
+  border-color: var(--pending-border);
+}
+
+.harness-panel-content .panel-section {
+  padding: 8px 0;
+}
+
+.harness-panel-content .panel-section:first-child {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.harness-panel-actors,
+.harness-panel-owners {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.harness-panel-actors li,
+.harness-panel-owners li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  padding: 7px 0;
+}
+
+.harness-panel-actors strong {
+  font-size: 12px;
+}
+
+.harness-panel-owners li {
+  margin-bottom: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.harness-panel-owners h4 {
+  flex-basis: 100%;
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+
+.harness-panel-chain {
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.harness-panel-chain.allow { color: var(--ok); }
+.harness-panel-chain.deny { color: var(--deny); }
+
+.harness-panel-map {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.harness-panel-content .harness-panel-timeline {
+  margin: 8px 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--line);
+}
+
+.harness-panel-timeline > li {
+  position: relative;
+  padding: 0 0 4px;
+  border-top: 0;
+}
+
+.harness-panel-timeline > li::before {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: -15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.harness-panel-timeline .audit-line {
+  min-height: 44px;
+  cursor: auto;
+}
+
+.harness-panel-timeline .audit-line[role="link"],
+.harness-panel-content summary {
+  cursor: pointer;
+}
+
+.harness-panel-content summary {
+  min-height: 24px;
+  font-size: 12px;
+}
+
+.harness-panel-content .audit-detail {
+  padding: 0;
+}
+
+.harness-panel-content .changed {
+  animation: none;
+}
+
+.harness-panel-actors li {
+  margin-bottom: 4px;
+  gap: 2px;
+  padding: 4px 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.harness-panel-actors .harness-panel-chip {
+  border: 0;
+  padding: 0 0 0 2px;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font-size: 11px;
+}

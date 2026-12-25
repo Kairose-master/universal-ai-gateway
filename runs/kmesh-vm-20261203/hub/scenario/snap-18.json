@@ -1,0 +1,14 @@
+{
+ "step": 18,
+ "store_sha256": "b44d5258b129839b90a66f8e7ba34b1a7771fad6c9cd9aea4d0babc0befabe4e",
+ "taint": {
+  "owner-A": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  }
+ }
+}

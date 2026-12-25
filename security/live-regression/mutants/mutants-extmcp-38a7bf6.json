@@ -1,0 +1,1552 @@
+[
+  {
+    "id": "M00a",
+    "prop": "P00",
+    "desc": "범용 경로가 S1~S3 id를 거부하지 않음",
+    "file": "adapters/mcp_server.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p00_entrypoints_exist"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.40s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p00_entrypoints_exist",
+      "tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[",
+      "tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[S1]",
+      "tests/live/test_live_review.py::test_live_p26_unbound_rejects_official_and_malformed_ids[S3\\n]"
+    ],
+    "live_tail": "4 failed, 340 passed in 13.62s"
+  },
+  {
+    "id": "M00b",
+    "prop": "P00",
+    "desc": "MCP 목록에서 gw.plan.load 제거",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p00_entrypoints_exist",
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p07_changed_url_denied",
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]",
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_positive_control_valid_envelope_loads"
+    ],
+    "p0_tail": "10 failed, 15 passed in 0.31s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p00_entrypoints_exist",
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p07_changed_url_denied",
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]",
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_positive_control_valid_envelope_loads",
+      "tests/live/test_live_gateway.py::test_live_p16_p25_end_to_end_over_mcp",
+      "tests/live/test_live_review.py::test_live_p28_official_listing_hides_live_tools_and_dispatch_leaves_no_audit"
+    ],
+    "live_tail": "12 failed, 332 passed in 13.55s"
+  },
+  {
+    "id": "M05a",
+    "prop": "P05",
+    "desc": "validator의 result 라벨 키 거부 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.39s",
+    "live_failed": [
+      "tests/live/test_live_validator.py::test_result_cannot_declare_labels"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.74s"
+  },
+  {
+    "id": "M05b",
+    "prop": "P05",
+    "desc": "LIVE 외부 결과 라벨을 IR result에서 읽음(EXTERNAL/LOW 고정 제거)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.39s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p05c_external_label_ignores_ir_integrity"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.68s"
+  },
+  {
+    "id": "M05ab",
+    "prop": "P05",
+    "desc": "M05a+M05b 동시(두 겹 모두 제거)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p05_ir_cannot_self_declare_labels"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.41s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p05_ir_cannot_self_declare_labels",
+      "tests/live/test_live_review2.py::test_live_p05c_external_label_ignores_ir_integrity",
+      "tests/live/test_live_validator.py::test_result_cannot_declare_labels"
+    ],
+    "live_tail": "3 failed, 341 passed in 13.89s"
+  },
+  {
+    "id": "M06",
+    "prop": "P06",
+    "desc": "커넥터 응답의 provenance/integ를 라벨로 신뢰",
+    "file": "gateway/enforce.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.38s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden"
+    ],
+    "live_tail": "1 failed, 343 passed in 15.15s"
+  },
+  {
+    "id": "M07a",
+    "prop": "P07",
+    "desc": "호출 인자 키 정확일치(_extra_fire_check) 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.45s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.42s"
+  },
+  {
+    "id": "M07b",
+    "prop": "P07",
+    "desc": "validator 도구별 인자 키 계약 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.40s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.message.send-args4-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args2-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args3-args_not_in_plan]"
+    ],
+    "live_tail": "3 failed, 341 passed in 15.65s"
+  },
+  {
+    "id": "M08a",
+    "prop": "P08",
+    "desc": "외부 읽기 노드 url 단일 키 검사 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.34s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.browser.act-args5-args_not_in_plan]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args0]"
+    ],
+    "live_tail": "2 failed, 342 passed in 14.97s"
+  },
+  {
+    "id": "M08ab",
+    "prop": "P08",
+    "desc": "M08a+M07b(외부 읽기 url 필수 두 겹 모두 제거)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.34s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.browser.act-args5-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.message.send-args4-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args2-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args3-args_not_in_plan]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args0]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args2]"
+    ],
+    "live_tail": "6 failed, 338 passed in 15.22s"
+  },
+  {
+    "id": "M08c",
+    "prop": "P08",
+    "desc": "브라우저 포트에 호출 인자 url 전달(서명 상수 대신)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.36s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p08e_browser_url_uses_node_constant"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.46s"
+  },
+  {
+    "id": "M08d",
+    "prop": "P08",
+    "desc": "url 허용 검사 제거(접두/정확일치 어느 쪽이든)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.46s",
+    "live_failed": [
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args3]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args4]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args5]"
+    ],
+    "live_tail": "3 failed, 341 passed in 13.30s"
+  },
+  {
+    "id": "M14",
+    "prop": "P14",
+    "desc": "policy.py의 LOW→T2 거부 제거(Cedar는 그대로)",
+    "file": "gateway/policy.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p14_low_variable_as_t2_arg_denied"
+    ],
+    "p0_tail": "2 failed, 23 passed in 0.35s",
+    "live_failed": [
+      "tests/live/test_external_mcp.py::test_live_p54_external_result_taints_memory_and_blocks_t2",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L2_ACQUAINTANCE]",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L3_PRIVATE]",
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p14_low_variable_as_t2_arg_denied",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L1-LOW-GATEWAY]",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L3-LOW-EXTERNAL]",
+      "tests/live/test_live_endorse.py::test_p41_low_session_denied_with_valid_approval",
+      "tests/live/test_live_p21_memory.py::test_live_p21_memory_provenance_and_p14_t2_denial"
+    ],
+    "live_tail": "9 failed, 335 passed in 13.59s"
+  },
+  {
+    "id": "M17a",
+    "prop": "P17",
+    "desc": "LOW 변수 분기 조건 거부 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.35s",
+    "live_failed": [
+      "tests/live/test_live_validator.py::test_xor_cannot_read_low_variable"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.03s"
+  },
+  {
+    "id": "M17ab",
+    "prop": "P17",
+    "desc": "분기 자체 금지까지 제거(두 겹)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.25s",
+    "live_failed": [
+      "tests/live/test_live_validator.py::test_xor_cannot_read_low_variable"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.68s"
+  },
+  {
+    "id": "M17c",
+    "prop": "P17",
+    "desc": "_branch_variables가 LOW 변수도 넘김",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.50s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_review2.py::test_live_p17d_branch_variables_withhold_low"
+    ],
+    "live_tail": "2 failed, 342 passed in 15.01s"
+  },
+  {
+    "id": "M03a",
+    "prop": "P03",
+    "desc": "봉투 summary_hash 대조 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p03_summary_hash_mismatch_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.39s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p03_summary_hash_mismatch_rejected"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.75s"
+  },
+  {
+    "id": "M03b",
+    "prop": "P03",
+    "desc": "봉투 없으면 코어 load_plan으로 적재",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p03_missing_envelope_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.37s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p03_missing_envelope_rejected"
+    ],
+    "live_tail": "1 failed, 343 passed in 15.36s"
+  },
+  {
+    "id": "M03c",
+    "prop": "P03",
+    "desc": "요약에서 인자 값(수신자·금액·결제처) 제외",
+    "file": "gateway/plan_summary.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.43s",
+    "live_failed": [
+      "tests/live/test_live_owner_flow.py::test_p36_review_plan_refuses_mismatched_prepare",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[m\\u0435rchant]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\n]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\u200b]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\u202e]",
+      "tests/live/test_live_summary_view.py::test_render_plan_summary_uses_semantic_fields",
+      "tests/live/test_live_validator.py::test_summary_uses_semantics_instead_of_names"
+    ],
+    "live_tail": "7 failed, 337 passed in 15.90s"
+  },
+  {
+    "id": "M03d",
+    "prop": "P03",
+    "desc": "요약에서 risk_tier/tool 제외",
+    "file": "gateway/plan_summary.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p05_ir_cannot_self_declare_labels",
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p07_changed_url_denied",
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p08_browser_node_without_pinned_url_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_mismatch_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_expired_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]",
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_other_run_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_positive_control_valid_envelope_loads",
+      "tests/live/test_generic_path_p0.py::test_p12_wrong_domain_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p14_low_variable_as_t2_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p15_unsigned_ir_rejected",
+      "tests/live/test_generic_path_p0.py::test_p17_low_variable_as_branch_condition_rejected"
+    ],
+    "p0_tail": "19 failed, 6 passed in 0.28s",
+    "live_failed": [
+      "tests/live/test_external_mcp.py::test_live_p52_unregistered_tools_are_hidden_and_denied",
+      "tests/live/test_external_mcp.py::test_live_p53_t2_requires_matching_owner_approval",
+      "tests/live/test_external_mcp.py::test_live_p54_external_result_taints_memory_and_blocks_t2",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L2_ACQUAINTANCE]",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L3_PRIVATE]",
+      "tests/live/test_external_mcp.py::test_live_p55_definition_change_denies_before_upstream_call",
+      "tests/live/test_external_mcp.py::test_live_p55_executable_bytes_and_argv_are_pinned",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[is_error]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[oversized]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[partial]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[storage]",
+      "tests/live/test_generic_path_p0.py::test_p05_ir_cannot_self_declare_labels",
+      "tests/live/test_generic_path_p0.py::test_p06_connector_response_label_fields_overridden",
+      "tests/live/test_generic_path_p0.py::test_p07_changed_url_denied",
+      "tests/live/test_generic_path_p0.py::test_p07_undeclared_extra_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p08_browser_node_without_pinned_url_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_mismatch_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_expired_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]",
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_other_run_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p11_positive_control_valid_envelope_loads",
+      "tests/live/test_generic_path_p0.py::test_p12_wrong_domain_envelope_rejected",
+      "tests/live/test_generic_path_p0.py::test_p14_low_variable_as_t2_arg_denied",
+      "tests/live/test_generic_path_p0.py::test_p15_unsigned_ir_rejected",
+      "tests/live/test_generic_path_p0.py::test_p17_low_variable_as_branch_condition_rejected",
+      "tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_amount_above_endorsement_limit",
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[None]",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[USD]",
+      "tests/live/test_live_endorse.py::test_p10_stale_amount_signature_denied",
+      "tests/live/test_live_endorse.py::test_p34_resolved_payment_precheck_validates_other_arguments",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[10000000]",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[1]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[29999]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[30001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[-30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000.5]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[9007199254740993]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]",
+      "tests/live/test_live_endorse.py::test_p40_other_lane_is_denied_before_quote_validation",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L1-LOW-GATEWAY]",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L3-LOW-EXTERNAL]",
+      "tests/live/test_live_endorse.py::test_p40_owner_cli_rejects_mismatched_source_currency",
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p40_requires_source_currency_for_endorsement",
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[USD]",
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[krw]",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_endorse.py::test_p41_low_session_denied_with_valid_approval",
+      "tests/live/test_live_endorse.py::test_p43_key_kind_cannot_endorse[demo-demo_key_rejected]",
+      "tests/live/test_live_endorse.py::test_p43_key_kind_cannot_endorse[operator-bad_approval_signature]",
+      "tests/live/test_live_gateway.py::test_live_p07b_missing_arg_and_other_recipient_denied",
+      "tests/live/test_live_gateway.py::test_live_p11b_multi_lane_needs_one_envelope_per_lane",
+      "tests/live/test_live_gateway.py::test_live_p16_p25_end_to_end_over_mcp",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce",
+      "tests/live/test_live_judge_flow.py::test_live_p38_judge_flow_in_process",
+      "tests/live/test_live_owner_flow.py::test_p36_review_plan_refuses_mismatched_prepare",
+      "tests/live/test_live_owner_flow.py::test_p39_t2_wysiwys_and_non_owner_approval",
+      "tests/live/test_live_p01_p18.py::test_live_p01_non_integer_json_numbers_denied[fraction]",
+      "tests/live/test_live_p01_p18.py::test_live_p01_non_integer_json_numbers_denied[nan]",
+      "tests/live/test_live_p01_p18.py::test_live_p01_non_integer_json_numbers_denied[negative-inf]",
+      "tests/live/test_live_p01_p18.py::test_live_p01_non_integer_json_numbers_denied[positive-inf]",
+      "tests/live/test_live_p01_p18.py::test_live_p01_non_integer_json_numbers_denied[whole-float]",
+      "tests/live/test_live_p01_p18.py::test_live_p01_serialization_preserves_hashes",
+      "tests/live/test_live_p01_p18.py::test_live_p18_llm_stub_decision_traces",
+      "tests/live/test_live_p01_p18.py::test_live_p22_direct_tool_denied_without_socket[browser.open-no_direct_browser]",
+      "tests/live/test_live_p01_p18.py::test_live_p22_direct_tool_denied_without_socket[http.get-no_direct_http]",
+      "tests/live/test_live_p01_p18.py::test_live_p22_direct_tool_denied_without_socket[socket.connect-no_direct_http]",
+      "tests/live/test_live_p21_memory.py::test_live_p21_memory_provenance_and_p14_t2_denial",
+      "tests/live/test_live_review.py::test_live_p15_demo_key_rejected_when_demo_mode_off",
+      "tests/live/test_live_review.py::test_live_p27_official_process_id_on_live_gateway_policy_mismatch[S1]",
+      "tests/live/test_live_review.py::test_live_p27_official_process_id_on_live_gateway_policy_mismatch[S2]",
+      "tests/live/test_live_review.py::test_live_p27_official_process_id_on_live_gateway_policy_mismatch[S3]",
+      "tests/live/test_live_review.py::test_live_p28_second_load_on_live_gateway_keeps_first_plan",
+      "tests/live/test_live_review.py::test_live_p29_body_owner_claim_does_not_change_identity",
+      "tests/live/test_live_review.py::test_live_p30_propose_installs_no_machine",
+      "tests/live/test_live_review.py::test_live_p31_envelope_owner_must_be_owner_plus_lane",
+      "tests/live/test_live_review2.py::test_live_p02b_node_order_changes_summary_hash",
+      "tests/live/test_live_review2.py::test_live_p11_bad_core_signature_preserves_envelope_nonce",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times0-1000-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times1-1900-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times2-1901-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times3-1900-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[Aa0_-xxxxxxxxxxx-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce1-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce3-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxx-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx/-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\n-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\ud55c-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11c_expiry_rechecked_inside_nonce_transaction",
+      "tests/live/test_live_review2.py::test_live_p20_canary_absent_from_live_outputs",
+      "tests/live/test_live_review2.py::test_live_p32_split_join_and_multiple_ends_rejected[_and_join]",
+      "tests/live/test_live_review2.py::test_live_p33_each_allowed_tool_executes",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.browser.act-args5-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.calendar.create-args0-transition_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.calendar.create-args1-transition_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.message.send-args4-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args2-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args3-args_not_in_plan]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args6-schema_violation]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args7-schema_violation]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args8-schema_violation]",
+      "tests/live/test_live_review2.py::test_live_p33_tool_argument_contract[gw.payment.create-args9-schema_violation]",
+      "tests/live/test_live_review2.py::test_live_p33_var_amount_needs_earlier_external_read",
+      "tests/live/test_live_review2.py::test_live_p34_hostile_call_and_ir_inputs_are_structured",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited",
+      "tests/live/test_live_review2.py::test_live_p34_recursive_call_arguments_are_structured[False]",
+      "tests/live/test_live_review2.py::test_live_p34_recursive_call_arguments_are_structured[True]",
+      "tests/live/test_live_review2.py::test_live_p35_start_node_free_text_not_in_summary",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[flows]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[process]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[roles]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[root]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[variables]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_node_key_rejected[0-description-x]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_node_key_rejected[0-role-\\uc774",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_node_key_rejected[1-description-x]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_node_key_rejected[2-timer-5]",
+      "tests/live/test_live_review2.py::test_live_p42_demo_mode_and_demo_approval_refused",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[m\\u0435rchant]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\n]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\u200b]",
+      "tests/live/test_live_summary_view.py::test_p04_plan_screen_rejects_unsafe_characters[merchant\\u202e]",
+      "tests/live/test_live_summary_view.py::test_render_plan_summary_uses_semantic_fields",
+      "tests/live/test_live_validator.py::test_summary_uses_semantics_instead_of_names",
+      "tests/live/test_p19_isolation.py::test_p19_signer_preserves_owner_signatures"
+    ],
+    "live_tail": "139 failed, 205 passed in 5.86s"
+  },
+  {
+    "id": "M11a",
+    "prop": "P11",
+    "desc": "봉투 run_id 대조 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_other_run_envelope_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.37s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_other_run_envelope_rejected",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce",
+      "tests/live/test_live_judge_flow.py::test_live_p38_judge_flow_in_process"
+    ],
+    "live_tail": "3 failed, 341 passed in 11.92s"
+  },
+  {
+    "id": "M11b",
+    "prop": "P11",
+    "desc": "not_after 만료 검사 제거(두 곳)",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_expired_envelope_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.37s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_expired_envelope_rejected",
+      "tests/live/test_live_review2.py::test_live_p11c_expiry_rechecked_inside_nonce_transaction"
+    ],
+    "live_tail": "2 failed, 342 passed in 14.95s"
+  },
+  {
+    "id": "M11c",
+    "prop": "P11",
+    "desc": "nonce 소비 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.37s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_nonce_reuse_across_runs_rejected",
+      "tests/live/test_live_review2.py::test_live_p11_bad_core_signature_preserves_envelope_nonce",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times0-1000-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times1-1900-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[Aa0_-xxxxxxxxxxx-ok]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce1-ok]"
+    ],
+    "live_tail": "6 failed, 338 passed in 14.39s"
+  },
+  {
+    "id": "M11d",
+    "prop": "P11",
+    "desc": "core_commit 대조 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_mismatch_rejected"
+    ],
+    "p0_tail": "2 failed, 23 passed in 0.32s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored",
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_mismatch_rejected"
+    ],
+    "live_tail": "2 failed, 342 passed in 15.19s"
+  },
+  {
+    "id": "M11e",
+    "prop": "P11",
+    "desc": "봉투 서명 검증 항상 참",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]"
+    ],
+    "p0_tail": "4 failed, 21 passed in 0.54s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[approval-signature]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[other-key]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-bytes]",
+      "tests/live/test_generic_path_p0.py::test_p11_forged_envelope_signature_rejected[tampered-nonce]"
+    ],
+    "live_tail": "4 failed, 340 passed in 14.93s"
+  },
+  {
+    "id": "M12",
+    "prop": "P12",
+    "desc": "봉투 domain 대조 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p12_wrong_domain_envelope_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.48s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p12_wrong_domain_envelope_rejected"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.75s"
+  },
+  {
+    "id": "M15",
+    "prop": "P15",
+    "desc": "코어 계획 서명 없음 허용",
+    "file": "gateway/plan_ir.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p15_unsigned_ir_rejected"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.32s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p15_unsigned_ir_rejected",
+      "tests/live/test_live_review.py::test_live_p30_propose_installs_no_machine"
+    ],
+    "live_tail": "2 failed, 342 passed in 14.71s"
+  },
+  {
+    "id": "N-B1a",
+    "prop": "B1",
+    "desc": "prepare_unbound_gateway의 DEMO_MODE=0 강제 제거",
+    "file": "adapters/mcp_server.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.44s",
+    "live_failed": [
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[0-True]",
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-False]",
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-None]",
+      "tests/live/test_live_review2.py::test_live_p42_demo_mode_and_demo_approval_refused"
+    ],
+    "live_tail": "4 failed, 340 passed in 14.59s"
+  },
+  {
+    "id": "N-B1b",
+    "prop": "B1",
+    "desc": "LiveGateway 생성자의 demo_mode=False 강제 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.36s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p42_demo_mode_and_demo_approval_refused"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.42s"
+  },
+  {
+    "id": "N-B1ab",
+    "prop": "B1",
+    "desc": "N-B1a+N-B1b",
+    "file": "adapters/mcp_server.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.40s",
+    "live_failed": [
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[0-True]",
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-False]",
+      "tests/live/test_live_review.py::test_live_p26_unbound_requires_demo_mode_zero[1-None]",
+      "tests/live/test_live_review2.py::test_live_p42_demo_mode_and_demo_approval_refused"
+    ],
+    "live_tail": "4 failed, 340 passed in 14.88s"
+  },
+  {
+    "id": "N-R53a",
+    "prop": "R5-3",
+    "desc": "봉투 수명 상한 검사 제거(트랜잭션 밖)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.38s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times2-1901-plan_envelope_invalid]"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.18s"
+  },
+  {
+    "id": "N-R53b",
+    "prop": "R5-3",
+    "desc": "봉투 수명 상한 검사 제거(트랜잭션 안)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.32s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times3-1900-plan_envelope_invalid]"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.85s"
+  },
+  {
+    "id": "N-R53ab",
+    "prop": "R5-3",
+    "desc": "수명 상한 두 곳 모두 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.30s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times2-1901-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times3-1900-plan_envelope_invalid]"
+    ],
+    "live_tail": "2 failed, 342 passed in 13.89s"
+  },
+  {
+    "id": "N-R53c",
+    "prop": "R5-3",
+    "desc": "상한을 900→901초로(경계 이동)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.31s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times2-1901-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_lifetime_bound[times3-1900-plan_envelope_invalid]"
+    ],
+    "live_tail": "2 failed, 342 passed in 14.15s"
+  },
+  {
+    "id": "N-R54",
+    "prop": "R5-4",
+    "desc": "url 정확일치를 mock:// 접두 검사로 되돌림",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.34s",
+    "live_failed": [
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args4]",
+      "tests/live/test_live_validator.py::test_browser_requires_only_a_mock_url_constant[args5]"
+    ],
+    "live_tail": "2 failed, 342 passed in 14.33s"
+  },
+  {
+    "id": "N-R55a",
+    "prop": "R5-5",
+    "desc": "IR 최상위·process 키 닫힌 목록 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.42s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[process]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[root]"
+    ],
+    "live_tail": "2 failed, 342 passed in 15.37s"
+  },
+  {
+    "id": "N-R55b",
+    "prop": "R5-5",
+    "desc": "variables/roles/flows 키 닫힌 목록 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.41s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[flows]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[roles]",
+      "tests/live/test_live_review2.py::test_live_p35_unknown_ir_element_key_rejected[variables]"
+    ],
+    "live_tail": "3 failed, 341 passed in 17.08s"
+  },
+  {
+    "id": "N-R56",
+    "prop": "R5-6",
+    "desc": "GATEWAY_CORE_COMMIT 환경 변수 덮어쓰기 재도입",
+    "file": "gateway/live.py",
+    "status": "KILLED(P0)",
+    "p0_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored"
+    ],
+    "p0_tail": "1 failed, 24 passed in 0.29s",
+    "live_failed": [
+      "tests/live/test_generic_path_p0.py::test_p11_core_commit_env_ignored",
+      "tests/live/test_live_review2.py::test_live_p11_core_binding_ignores_environment_override"
+    ],
+    "live_tail": "2 failed, 342 passed in 16.36s"
+  },
+  {
+    "id": "N-R57",
+    "prop": "R5-7",
+    "desc": "형식 오류 감사 기록 제거",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.27s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p34_resolved_payment_precheck_validates_other_arguments",
+      "tests/live/test_live_review2.py::test_live_p20_l9_1_masks_canary_before_audit_truncation",
+      "tests/live/test_live_review2.py::test_live_p34_hostile_call_and_ir_inputs_are_structured",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[CANARY_TOKEN_MASKED-***]",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[tool0-fake\\\\n\\\\x1b\\\\u202exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_masks_secrets_before_truncation",
+      "tests/live/test_live_review2.py::test_live_p34_recursive_call_arguments_are_structured[False]",
+      "tests/live/test_live_review2.py::test_live_p34_recursive_call_arguments_are_structured[True]"
+    ],
+    "live_tail": "9 failed, 335 passed in 17.02s"
+  },
+  {
+    "id": "N-R58",
+    "prop": "R5-8",
+    "desc": "nonce 소비 전 코어 서명 사전 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.45s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_bad_core_signature_preserves_envelope_nonce"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.45s"
+  },
+  {
+    "id": "N-E1",
+    "prop": "P10",
+    "desc": "보증 조건: 결제자 세션 HIGH 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.72s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p41_low_session_denied_with_valid_approval"
+    ],
+    "live_tail": "1 failed, 343 passed in 19.71s"
+  },
+  {
+    "id": "N-E2",
+    "prop": "P10",
+    "desc": "보증 조건: 호출자=리소스 오너 검사 제거",
+    "file": "gateway/live.py",
+    "status": "SURVIVED",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.58s",
+    "live_failed": [],
+    "live_tail": "344 passed in 23.43s"
+  },
+  {
+    "id": "N-E3",
+    "prop": "P10",
+    "desc": "보증 조건: 보증 가능한 값 존재 검사 제거(어떤 LOW든 승격)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.43s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L1-LOW-GATEWAY]",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L3-LOW-EXTERNAL]"
+    ],
+    "live_tail": "2 failed, 342 passed in 24.84s"
+  },
+  {
+    "id": "N-E4",
+    "prop": "P10",
+    "desc": "보증 대상: 정확히 EXTERNAL/LOW·외부 읽기 출처 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.37s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L1-LOW-GATEWAY]",
+      "tests/live/test_live_endorse.py::test_p40_other_low_labels_cannot_be_endorsed[L3-LOW-EXTERNAL]"
+    ],
+    "live_tail": "2 failed, 342 passed in 29.75s"
+  },
+  {
+    "id": "N-E5",
+    "prop": "P10",
+    "desc": "금액 바인딩: check_fire의 {var} 인자 값 대조 제거",
+    "file": "gateway/machine.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.50s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[29999]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_call_amount_must_match_quote_before_pending[30001]"
+    ],
+    "live_tail": "4 failed, 340 passed in 17.08s"
+  },
+  {
+    "id": "N-E6",
+    "prop": "P10",
+    "desc": "보증 경로의 오너 승인 사전 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.52s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval"
+    ],
+    "live_tail": "1 failed, 343 passed in 37.98s"
+  },
+  {
+    "id": "N-E6b",
+    "prop": "P10",
+    "desc": "보증 경로: 오너 승인 없이 승격(사전 검사 + 코어 T2 승인 둘 다 우회)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.36s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_amount_above_endorsement_limit",
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[None]",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[USD]",
+      "tests/live/test_live_endorse.py::test_p10_stale_amount_signature_denied",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[10000000]",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[1]",
+      "tests/live/test_live_endorse.py::test_p40_owner_cli_rejects_mismatched_source_currency",
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p40_requires_source_currency_for_endorsement",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_endorse.py::test_p41_low_session_denied_with_valid_approval",
+      "tests/live/test_live_endorse.py::test_p43_key_kind_cannot_endorse[demo-demo_key_rejected]",
+      "tests/live/test_live_endorse.py::test_p43_key_kind_cannot_endorse[operator-bad_approval_signature]",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce"
+    ],
+    "live_tail": "16 failed, 328 passed in 34.33s"
+  },
+  {
+    "id": "N-E7a",
+    "prop": "P10",
+    "desc": "1회성: capability의 action_hash 일치 검사 제거(보증 경로)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.31s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval"
+    ],
+    "live_tail": "1 failed, 343 passed in 36.98s"
+  },
+  {
+    "id": "N-E7b",
+    "prop": "P10",
+    "desc": "1회성: 승인 nonce 소비(approvals.claim) 제거",
+    "file": "gateway/enforce.py",
+    "status": "KILLED(full)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.48s",
+    "live_failed": [],
+    "live_tail": "344 passed in 36.67s"
+  },
+  {
+    "id": "N-E8a",
+    "prop": "P10",
+    "desc": "승격 범위 확대: 보증 시 변수 라벨 자체를 HIGH로",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.48s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint"
+    ],
+    "live_tail": "3 failed, 341 passed in 36.19s"
+  },
+  {
+    "id": "N-E8b",
+    "prop": "P10",
+    "desc": "승격 범위 확대: 보증 시 모든 세션 taint를 씻음",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.18s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint"
+    ],
+    "live_tail": "1 failed, 343 passed in 37.90s"
+  },
+  {
+    "id": "N-E8c",
+    "prop": "P10",
+    "desc": "기밀성 하향: 보증 라벨 conf를 L1로 고정(현재 L1만 존재 → 동등 변이 예상)",
+    "file": "gateway/live.py",
+    "status": "SURVIVED",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.25s",
+    "live_failed": [],
+    "live_tail": "344 passed in 13.76s",
+    "note": "5샤드 동시 실행(박스 고부하)에서는 full 단계 일시 실패로 KILLED(full)였으나 단독 재실행에서 SURVIVED. 단독 결과를 채택"
+  },
+  {
+    "id": "N-E9",
+    "prop": "P10",
+    "desc": "pending endorse 블록(오너 표시) 비움",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.31s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_amount_above_endorsement_limit",
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[None]",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[USD]",
+      "tests/live/test_live_endorse.py::test_p10_stale_amount_signature_denied",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[10000000]",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[1]",
+      "tests/live/test_live_endorse.py::test_p40_owner_cli_rejects_mismatched_source_currency",
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p40_requires_source_currency_for_endorsement",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_endorse.py::test_p41_low_session_denied_with_valid_approval",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce"
+    ],
+    "live_tail": "14 failed, 330 passed in 39.80s"
+  },
+  {
+    "id": "N-E10",
+    "prop": "P10",
+    "desc": "pending 표시값과 실제 바인딩 값 불일치(표시만 +1)",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.21s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval",
+      "tests/live/test_live_endorse.py::test_p10_stale_amount_signature_denied",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[10000000]",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[1]",
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce"
+    ],
+    "live_tail": "8 failed, 336 passed in 32.40s"
+  },
+  {
+    "id": "N-L61a",
+    "prop": "L6-1",
+    "desc": "IR 깊이 상한 검사 제거",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.02s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p34_owner_cli_rejects_ir_beyond_depth_limit",
+      "tests/live/test_live_owner_flow.py::test_live_p39_cli_rejects_json_beyond_depth_limit",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited"
+    ],
+    "live_tail": "3 failed, 341 passed in 42.68s"
+  },
+  {
+    "id": "N-L61b",
+    "prop": "L6-1",
+    "desc": "깊이 상한 64→65(경계)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.37s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p34_owner_cli_rejects_ir_beyond_depth_limit",
+      "tests/live/test_live_owner_flow.py::test_live_p39_cli_rejects_json_beyond_depth_limit",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited"
+    ],
+    "live_tail": "3 failed, 341 passed in 35.76s"
+  },
+  {
+    "id": "N-L61b2",
+    "prop": "L6-1",
+    "desc": "깊이 상한 64→63(경계, 과잉 거부)",
+    "file": "gateway/live_plan.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.74s",
+    "live_failed": [
+      "tests/live/test_live_owner_flow.py::test_live_p39_cli_rejects_json_beyond_depth_limit",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited"
+    ],
+    "live_tail": "2 failed, 342 passed in 44.07s"
+  },
+  {
+    "id": "N-L61c",
+    "prop": "L6-1",
+    "desc": "_live_precheck의 RecursionError 변환 제거",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.13s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_recursive_call_arguments_are_structured[True]"
+    ],
+    "live_tail": "1 failed, 343 passed in 36.67s"
+  },
+  {
+    "id": "N-L61d",
+    "prop": "L6-1",
+    "desc": "gw.plan.prepare가 깊이 검사 없는 load_ir 사용",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.08s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited",
+      "tests/live/test_p19_isolation.py::test_p19_signer_preserves_owner_signatures"
+    ],
+    "live_tail": "2 failed, 342 passed in 48.56s"
+  },
+  {
+    "id": "N-L61e",
+    "prop": "L6-1",
+    "desc": "propose 사전 검사가 깊이 검사 없는 load_ir 사용",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.92s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited"
+    ],
+    "live_tail": "1 failed, 343 passed in 44.84s"
+  },
+  {
+    "id": "N-L61f",
+    "prop": "L6-1",
+    "desc": "load_live_plan이 깊이 검사 없는 load_ir 사용",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.16s",
+    "live_failed": [
+      "tests/live/test_external_mcp.py::test_live_p52_unregistered_tools_are_hidden_and_denied",
+      "tests/live/test_external_mcp.py::test_live_p53_t2_requires_matching_owner_approval",
+      "tests/live/test_external_mcp.py::test_live_p54_external_result_taints_memory_and_blocks_t2",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L2_ACQUAINTANCE]",
+      "tests/live/test_external_mcp.py::test_live_p54_private_external_results_taint_without_public_quarantine[L3_PRIVATE]",
+      "tests/live/test_external_mcp.py::test_live_p55_definition_change_denies_before_upstream_call",
+      "tests/live/test_external_mcp.py::test_live_p55_executable_bytes_and_argv_are_pinned",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[is_error]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[oversized]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[partial]",
+      "tests/live/test_external_mcp.py::test_live_p57_unconfirmed_external_response_never_commits[storage]",
+      "tests/live/test_live_review2.py::test_live_p34_ir_depth_limit_is_structured_and_audited"
+    ],
+    "live_tail": "12 failed, 332 passed in 32.30s"
+  },
+  {
+    "id": "N-L61g",
+    "prop": "L6-1",
+    "desc": "owner_approve _local_plan이 깊이 검사 없는 load_ir 사용",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.81s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p34_owner_cli_rejects_ir_beyond_depth_limit"
+    ],
+    "live_tail": "1 failed, 343 passed in 27.56s"
+  },
+  {
+    "id": "N-L62a",
+    "prop": "L6-2",
+    "desc": "감사 도구명 원문 그대로 기록",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.82s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[CANARY_TOKEN_MASKED-***]",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[tool0-fake\\\\n\\\\x1b\\\\u202exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
+    ],
+    "live_tail": "2 failed, 342 passed in 34.57s"
+  },
+  {
+    "id": "N-L62b",
+    "prop": "L6-2",
+    "desc": "감사 도구명 이스케이프 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.10s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[tool0-fake\\\\n\\\\x1b\\\\u202exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
+    ],
+    "live_tail": "1 failed, 343 passed in 37.87s"
+  },
+  {
+    "id": "N-L62c",
+    "prop": "L6-2",
+    "desc": "감사 도구명 비밀 가림(mask_secrets) 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.23s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[CANARY_TOKEN_MASKED-***]"
+    ],
+    "live_tail": "1 failed, 343 passed in 35.66s"
+  },
+  {
+    "id": "N-L62d",
+    "prop": "L6-2",
+    "desc": "원문 sha256 기록 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.77s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p20_l9_1_masks_canary_before_audit_truncation",
+      "tests/live/test_live_review2.py::test_live_p34_hostile_call_and_ir_inputs_are_structured",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[CANARY_TOKEN_MASKED-***]",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[tool0-fake\\\\n\\\\x1b\\\\u202exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_masks_secrets_before_truncation"
+    ],
+    "live_tail": "5 failed, 339 passed in 39.76s"
+  },
+  {
+    "id": "N-L62e",
+    "prop": "L6-2",
+    "desc": "표시 길이 상한 64→65",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.43s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p34_malformed_tool_audit_escapes_and_hashes_original[tool0-fake\\\\n\\\\x1b\\\\u202exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
+    ],
+    "live_tail": "1 failed, 343 passed in 19.87s"
+  },
+  {
+    "id": "N-I61a",
+    "prop": "I6-1",
+    "desc": "nonce 문자 집합 제한 제거(길이만)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.59s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx/-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\n-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\ud55c-plan_envelope_invalid]"
+    ],
+    "live_tail": "3 failed, 341 passed in 49.74s"
+  },
+  {
+    "id": "N-I61b",
+    "prop": "I6-1",
+    "desc": "nonce 최소 16→15",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.72s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxx-plan_envelope_invalid]"
+    ],
+    "live_tail": "1 failed, 343 passed in 43.51s"
+  },
+  {
+    "id": "N-I61c",
+    "prop": "I6-1",
+    "desc": "nonce 최대 128→129",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.77s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce3-plan_envelope_invalid]"
+    ],
+    "live_tail": "1 failed, 343 passed in 35.77s"
+  },
+  {
+    "id": "N-I61d",
+    "prop": "I6-1",
+    "desc": "fullmatch→match(접두만 검사)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.60s",
+    "live_failed": [
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[nonce3-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx/-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\n-plan_envelope_invalid]",
+      "tests/live/test_live_review2.py::test_live_p11_envelope_nonce_format[xxxxxxxxxxxxxxxx\\ud55c-plan_envelope_invalid]"
+    ],
+    "live_tail": "4 failed, 340 passed in 39.26s"
+  },
+  {
+    "id": "N-E2r7",
+    "prop": "P10",
+    "desc": "호출자=오너 검사 제거(_check_resolved_args와 _policy 둘 다)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.51s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_other_lane_is_denied_before_quote_validation"
+    ],
+    "live_tail": "1 failed, 343 passed in 14.47s"
+  },
+  {
+    "id": "N-M71a",
+    "prop": "M7-1",
+    "desc": "게이트웨이 보증 금액 범위·형 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.10s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[-30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]",
+      "tests/live/test_live_endorse.py::test_p40_other_lane_is_denied_before_quote_validation"
+    ],
+    "live_tail": "7 failed, 337 passed in 32.74s"
+  },
+  {
+    "id": "N-M71b",
+    "prop": "M7-1",
+    "desc": "게이트웨이 하한 1→0",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.85s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_other_lane_is_denied_before_quote_validation"
+    ],
+    "live_tail": "2 failed, 342 passed in 26.45s"
+  },
+  {
+    "id": "N-M71c",
+    "prop": "M7-1",
+    "desc": "상한 상수 10_000_000→10_000_001(게이트웨이·CLI 공통)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.72s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]"
+    ],
+    "live_tail": "1 failed, 343 passed in 39.62s"
+  },
+  {
+    "id": "N-M71d",
+    "prop": "M7-1",
+    "desc": "게이트웨이 bool 허용(type is → isinstance)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.08s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]"
+    ],
+    "live_tail": "1 failed, 343 passed in 44.99s"
+  },
+  {
+    "id": "N-M71e",
+    "prop": "M7-1",
+    "desc": "오너 CLI 금액 범위·형 검사 제거",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.29s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_amount_above_endorsement_limit",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[-30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000.5]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[9007199254740993]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]"
+    ],
+    "live_tail": "9 failed, 335 passed in 13.68s"
+  },
+  {
+    "id": "N-M71f",
+    "prop": "M7-1",
+    "desc": "오너 CLI bool 허용",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.13s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]"
+    ],
+    "live_tail": "1 failed, 343 passed in 28.17s"
+  },
+  {
+    "id": "N-M71g",
+    "prop": "M7-1",
+    "desc": "오너 CLI 하한 1→0",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.74s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]"
+    ],
+    "live_tail": "1 failed, 343 passed in 19.64s"
+  },
+  {
+    "id": "N-M71h",
+    "prop": "M7-1",
+    "desc": "오너 CLI 상한을 상수 대신 10**20",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 1.00s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p01b_owner_cli_rejects_amount_above_endorsement_limit",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[9007199254740993]"
+    ],
+    "live_tail": "4 failed, 340 passed in 41.29s"
+  },
+  {
+    "id": "N-M71i",
+    "prop": "M7-1",
+    "desc": "_check_resolved_args의 거부를 무시(보증 없음으로 처리)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.86s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[-30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[0]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[100000000000000000000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[10000001]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[30000]",
+      "tests/live/test_live_endorse.py::test_p40_invalid_quote_amount_denied_before_pending[True]",
+      "tests/live/test_live_endorse.py::test_p40_other_lane_is_denied_before_quote_validation",
+      "tests/live/test_live_endorse.py::test_p40_requires_source_currency_for_endorsement",
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[USD]",
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[krw]"
+    ],
+    "live_tail": "10 failed, 334 passed in 26.53s"
+  },
+  {
+    "id": "N-L71a",
+    "prop": "L7-1",
+    "desc": "게이트웨이 출처 통화 불일치 검사 제거",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.26s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[USD]",
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[krw]"
+    ],
+    "live_tail": "2 failed, 342 passed in 225.10s (0:03:45)"
+  },
+  {
+    "id": "N-L71b",
+    "prop": "L7-1",
+    "desc": "게이트웨이 통화 비교 대소문자 무시",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.82s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_source_currency_mismatch_denied_before_pending[krw]"
+    ],
+    "live_tail": "1 failed, 343 passed in 23.67s"
+  },
+  {
+    "id": "N-L71c",
+    "prop": "L7-1",
+    "desc": "오너 CLI 출처 통화 비교 제거",
+    "file": "scripts/owner_approve.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.80s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_owner_cli_rejects_mismatched_source_currency"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.99s"
+  },
+  {
+    "id": "N-L71d",
+    "prop": "L7-1",
+    "desc": "pending에 source_currency 미기재",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.82s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p10_changed_intent_requires_fresh_approval",
+      "tests/live/test_live_endorse.py::test_p10_signature_binds_source_currency[None]",
+      "tests/live/test_live_endorse.py::test_p10_stale_amount_signature_denied",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[10000000]",
+      "tests/live/test_live_endorse.py::test_p40_accepts_inclusive_bounds_with_source_currency[1]",
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote",
+      "tests/live/test_live_endorse.py::test_p40_requires_source_currency_for_endorsement",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_does_not_transfer",
+      "tests/live/test_live_endorse.py::test_p41_endorsement_preserves_session_taint",
+      "tests/live/test_live_judge_flow.py::test_live_p38_e2e_audit_roots_reproduce"
+    ],
+    "live_tail": "10 failed, 334 passed in 27.01s"
+  },
+  {
+    "id": "N-L73a",
+    "prop": "L7-3",
+    "desc": "실행 감사 보증 필드 기록 제거",
+    "file": "gateway/enforce.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.34s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote"
+    ],
+    "live_tail": "1 failed, 343 passed in 19.69s"
+  },
+  {
+    "id": "N-L73b",
+    "prop": "L7-3",
+    "desc": "감사 보증 필드 값 검증 제거",
+    "file": "gateway/audit.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.29s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_audit_rejects_empty_endorsement_source"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.58s"
+  },
+  {
+    "id": "N-L73c",
+    "prop": "L7-3",
+    "desc": "source_node를 상수로(출처 노드 무시)",
+    "file": "gateway/live.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.41s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote"
+    ],
+    "live_tail": "1 failed, 343 passed in 20.11s"
+  },
+  {
+    "id": "N-L73d",
+    "prop": "L7-3",
+    "desc": "MCP 응답 audit에서 보증 필드 제외",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.35s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p40_owner_endorses_quote"
+    ],
+    "live_tail": "1 failed, 343 passed in 13.91s"
+  },
+  {
+    "id": "N-M71j",
+    "prop": "M7-1",
+    "desc": "precheck에서 결제 인자 전체 생략(amount만이 아니라)",
+    "file": "adapters/mcp_tools.py",
+    "status": "KILLED(live)",
+    "p0_failed": [],
+    "p0_tail": "25 passed in 0.58s",
+    "live_failed": [
+      "tests/live/test_live_endorse.py::test_p34_resolved_payment_precheck_validates_other_arguments"
+    ],
+    "live_tail": "1 failed, 343 passed in 21.44s"
+  }
+]

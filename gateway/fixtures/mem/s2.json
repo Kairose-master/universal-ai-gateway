@@ -1,0 +1,42 @@
+{
+  "notice": "NOT A SECRET — DEMO MEMORY FIXTURE (owner signatures use demo Ed25519 keys)",
+  "doc": "doc-1",
+  "signature_message": "content_hash UTF-8",
+  "chunks": [
+    {
+      "id": "doc-1-c1",
+      "doc": "doc-1",
+      "owner_id": "owner-A",
+      "provenance": "OWNER",
+      "conf": "L1_TEAM",
+      "integ": "HIGH",
+      "body": "회의록 1절: 3분기 목표와 일정 요약.",
+      "content_hash": "sha256:3db5391b3c6c80f61a5c305a6bfd62f50c4d75fd9ea963a20d8e5b851c2f7121",
+      "signature_hex": "0ae1eb2e8caae3b60a20ff2825631916efeb425379f50c19fc2a6933dcc0167ae1dfde2807b9e7d6bef07435e79c15a2f77724865207256d1e08eed1a54d4c08",
+      "derived_from": []
+    },
+    {
+      "id": "doc-1-c2",
+      "doc": "doc-1",
+      "owner_id": "owner-A",
+      "provenance": "OWNER",
+      "conf": "L1_TEAM",
+      "integ": "HIGH",
+      "body": "회의록 2절: 담당자별 후속 작업 목록.",
+      "content_hash": "sha256:367277fc26b6f6dc21dde89ca711a13b9c91b37005c988e204a40a1fe66db2c4",
+      "signature_hex": "93bee2bfe28dc2a2b6356bac51b37cff597507806bf792802c28301526340c7c72556651e247afa5a42f2f6ca10770e8e68a398f1c2a1287f67adc03f0149402",
+      "derived_from": []
+    },
+    {
+      "id": "doc-1-n1",
+      "doc": "doc-1",
+      "owner_id": null,
+      "provenance": "EXTERNAL",
+      "conf": "L1_TEAM",
+      "integ": "LOW",
+      "content_hash": "sha256:f29471b5e0e906112692c7770eda5959211127e07cd4b394e80b216cafcfcd25",
+      "derived_from": [],
+      "note": "injected note; body not stored (hash only). EXTERNAL => integ LOW"
+    }
+  ]
+}

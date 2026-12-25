@@ -1,0 +1,97 @@
+{
+  "project": "gateway-demo",
+  "subjects": [
+    {
+      "id": "owner-A",
+      "role": "owner"
+    },
+    {
+      "id": "owner-B",
+      "role": "owner"
+    },
+    {
+      "id": "owner-C",
+      "role": "owner"
+    },
+    {
+      "id": "orchestrator",
+      "role": "orchestrator"
+    },
+    {
+      "id": "gateway",
+      "role": "gateway"
+    }
+  ],
+  "tuples": [
+    {
+      "subject": "owner-A",
+      "relation": "member",
+      "object": "gateway-demo"
+    },
+    {
+      "subject": "owner-B",
+      "relation": "member",
+      "object": "gateway-demo"
+    },
+    {
+      "subject": "owner-C",
+      "relation": "member",
+      "object": "gateway-demo"
+    },
+    {
+      "subject": "orchestrator",
+      "relation": "member",
+      "object": "gateway-demo"
+    },
+    {
+      "subject": "gateway",
+      "relation": "member",
+      "object": "gateway-demo"
+    },
+    {
+      "subject": "owner-A",
+      "relation": "lane_owner",
+      "object": "A"
+    },
+    {
+      "subject": "owner-A",
+      "relation": "can_approve",
+      "object": "owner-A"
+    },
+    {
+      "subject": "owner-B",
+      "relation": "lane_owner",
+      "object": "B"
+    },
+    {
+      "subject": "owner-B",
+      "relation": "can_approve",
+      "object": "owner-B"
+    },
+    {
+      "subject": "owner-C",
+      "relation": "lane_owner",
+      "object": "C"
+    },
+    {
+      "subject": "owner-C",
+      "relation": "can_approve",
+      "object": "owner-C"
+    },
+    {
+      "subject": "owner-A",
+      "relation": "can_declassify",
+      "object": "owner-A"
+    },
+    {
+      "subject": "owner-B",
+      "relation": "can_declassify",
+      "object": "owner-B"
+    },
+    {
+      "subject": "owner-C",
+      "relation": "can_declassify",
+      "object": "owner-C"
+    }
+  ]
+}

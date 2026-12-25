@@ -1,0 +1,141 @@
+{
+  "version": "bf-ir/0.1",
+  "process": {
+    "id": "LIVE_xor_low.v1",
+    "name": "LIVE_xor_low.v1"
+  },
+  "roles": [
+    {
+      "key": "A",
+      "label": "A",
+      "binding": "static"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ok",
+      "type": "bool"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S",
+      "kind": "startEvent",
+      "out": [
+        "F1"
+      ]
+    },
+    {
+      "id": "QUOTE",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.browser.act",
+      "risk_tier": "T0",
+      "args": {
+        "url": "mock://merchant/quote"
+      },
+      "result": {
+        "variable": "ok"
+      },
+      "taskId": 1,
+      "name": "QUOTE",
+      "label": "QUOTE",
+      "inputs": [],
+      "in": [
+        "F1"
+      ],
+      "out": [
+        "F2"
+      ]
+    },
+    {
+      "id": "X",
+      "kind": "xorSplit",
+      "in": [
+        "F2"
+      ],
+      "branches": [
+        {
+          "flow": "F3",
+          "cond": "ok"
+        }
+      ],
+      "default": "F4"
+    },
+    {
+      "id": "PAY",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.payment.create",
+      "risk_tier": "T2",
+      "args": {
+        "amount": 30000,
+        "currency": "KRW",
+        "payee": "mock-merchant-01"
+      },
+      "taskId": 2,
+      "name": "PAY",
+      "label": "PAY",
+      "inputs": [],
+      "in": [
+        "F3"
+      ],
+      "out": [
+        "F5"
+      ]
+    },
+    {
+      "id": "E1",
+      "kind": "endEvent",
+      "in": [
+        "F5"
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "endEvent",
+      "in": [
+        "F4"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "F1",
+      "from": "S",
+      "to": "QUOTE",
+      "bit": 0
+    },
+    {
+      "id": "F2",
+      "from": "QUOTE",
+      "to": "X",
+      "bit": 1
+    },
+    {
+      "id": "F3",
+      "from": "X",
+      "to": "PAY",
+      "bit": 2,
+      "cond": "ok"
+    },
+    {
+      "id": "F4",
+      "from": "X",
+      "to": "E2",
+      "bit": 3,
+      "default": true
+    },
+    {
+      "id": "F5",
+      "from": "PAY",
+      "to": "E1",
+      "bit": 4
+    }
+  ],
+  "silent": [
+    "X",
+    "E1",
+    "E2"
+  ]
+}

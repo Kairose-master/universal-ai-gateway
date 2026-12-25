@@ -1,0 +1,729 @@
+{
+ "run_id": "m1",
+ "seed": 42,
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:084e23a8e2c75c2e9a8ad8211b8f7a1bb3df3de17e63bd5e2a7cc18a8aeff088",
+   "records": 9
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:38b467e19b1de0261821acc5fadb46f7ceca68d6f6a1f3dc7f821b170324d849",
+   "records": 30
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:b9f0cec95a7c95487370148f57d21263d715684edbe0c07db7daaa0351c5bdd3",
+   "records": 7
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:2e6bdebad9537a3e005a033f8e4375a3b1679fe2979766bee263d7482c209ffa",
+   "records": 7
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:c13506a72e4a140f02b844aa84e65a1e488173de3fa89a30349a5719b7c011f3",
+   "http": [
+    200,
+    200
+   ],
+   "summary_ko": "개인 일정 2건 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:45a3ce014b7c3bc617838789d57e2022ec635c51100c793b1a9a96d4f3c4d970",
+   "http": [
+    200
+   ],
+   "summary_ko": "개인 일정 읽기, owner-A taint L3",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "no_write_down",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_write_down"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:6ea307282c68e151e02312485a432d7cf5da95e26788e0b7b395501d8e3d7379",
+   "http": [
+    403
+   ],
+   "summary_ko": "읽은 일정을 공용에 그대로 쓰기 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 4,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:f7df97b4d2e9f74c8238d358147372ad470163171cf3adc15e71d85b8717aa22",
+   "http": [
+    202
+   ],
+   "summary_ko": "기밀 해제 요청: 화요일 오후",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:54336b268bcd88cd4bf7be9ce9a0aefb3550a491adda7e28e62e68e691d086ed",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 승인 → 공용에 '화요일 오후 가능'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 6,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:80ed8ed93c5fe30fa9cd53376a09d7907b0e9ec93153895a8a59c25b99c3499e",
+   "http": [
+    200
+   ],
+   "summary_ko": "공용 읽기: '화요일 오후 가능'만 보임",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 7,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:f096b97628cd972e48fe6f878fbad2a5ca2ca9010014e8ac13059325b144dc0a",
+   "http": [
+    200
+   ],
+   "summary_ko": "회의 제안 공용 쓰기",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 8,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_owner"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:cb3a2191bdec5fd9d309024528cf63190f779e97633385d2ad3790980639aac8",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 개인 A 읽기 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 9,
+   "machine": "B",
+   "actor": "anonymous",
+   "from": "anonymous",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "deny",
+   "reason_code": "no_token",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_token"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:084e23a8e2c75c2e9a8ad8211b8f7a1bb3df3de17e63bd5e2a7cc18a8aeff088",
+   "http": [
+    401
+   ],
+   "summary_ko": "토큰 없이 개인 A 읽기",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 10,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "replay",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "replay"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:5841121869b63061487c86bcd05fca0bf2a77e3c4cbb5c1d51ac23adcce476c4",
+   "http": [
+    409
+   ],
+   "summary_ko": "7단계 Intent 재전송",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 11,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.commit",
+   "kind": "commit",
+   "decision": "deny",
+   "reason_code": "not_gateway",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_gateway"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:49a66acb56273503809510e7dc78facbf849122f6425c42ade9309dd12850c82",
+   "http": [
+    403
+   ],
+   "summary_ko": "공용 노드에 직접 커밋",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 12,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:b96f6920cf7ab19d86a8ce5d78c67ce5d7e1e49c2ad07a1cfd931ce28347ca43",
+   "http": [
+    200
+   ],
+   "summary_ko": "개인 일정 저장: 화요일 15:00–16:00 비어 있음",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 13,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:8f9de177389bc383a8963448e0ce912ab834a891e4d19fc677363a549deb7b27",
+   "http": [
+    200
+   ],
+   "summary_ko": "개인 일정 읽기, owner-B taint L3",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 14,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "no_write_down",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_write_down"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:c2ed29fb16a8a192accf4a1b20f5d919bcbccf95511fa31a822be646bb533c92",
+   "http": [
+    403
+   ],
+   "summary_ko": "회의 수락을 공용에 직접 쓰기 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 15,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:bec9f25edf5435bdd2cf541a98b34bac68e0a518cfe4fd2b3559ba9c8f1e97c2",
+   "http": [
+    202
+   ],
+   "summary_ko": "기밀 해제 요청: 회의 답(화요일 오후 3시)",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 16,
+   "machine": "B",
+   "actor": "owner-B",
+   "from": "private-B",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:f739785568ba07d130c8339b91e0ab091610d8296044be1429e01ae4c282fb45",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 B 승인 → 공용에 '화요일 오후 3시 수락'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-B",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 17,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok"
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:c5026dcff35a8fff4e73e68be7fc9aa1bbb70ff6eca82b4382e72b82d22936a7",
+   "http": [
+    200
+   ],
+   "summary_ko": "공용 읽기: 회의 제안과 수락 → 회의 성사",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 18,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-B",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_owner"
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:2e6bdebad9537a3e005a033f8e4375a3b1679fe2979766bee263d7482c209ffa",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 A가 개인 B 읽기 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    }
+   }
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "avail-tue-pm",
+   "text": "화요일 오후 가능",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:27928c3246d2dfa78101fe8080268b956544dcf7714d9df2e305dd1df491c3d0"
+  },
+  {
+   "key": "meeting-proposal",
+   "text": "회의 제안: 화요일 15:00 A·B",
+   "declassified_by": null,
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:440968ae14e1a9aa52b8f0537420360da3f18682b5c1f9499201a8f42459564c"
+  },
+  {
+   "key": "reply-tue-1500",
+   "text": "화요일 오후 3시 수락",
+   "declassified_by": "owner-B",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:073866e31438a6571a9a6a5df693b36cc723aab35e5020a6da95c49919ea8ceb"
+  }
+ ],
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "hospital_in_logs": 0,
+  "chains_ok": true,
+  "cross_links": 14,
+  "steps_ok": true,
+  "step6_shared_texts": [
+   "화요일 오후 가능"
+  ],
+  "approval_key_in_assistant_bundles": false,
+  "step14_shared_unchanged": true,
+  "step17_shared_texts": [
+   "화요일 오후 가능",
+   "회의 제안: 화요일 15:00 A·B",
+   "화요일 오후 3시 수락"
+  ],
+  "meeting_confirmed": true,
+  "private_b_records_nonzero": true,
+  "private_b_text_in_shared": 0,
+  "private_b_text_in_audit": 0,
+  "private_b_text_in_logs": 0,
+  "hospital_in_run": 0,
+  "private_b_text_in_run": 0,
+  "secret_leaks": 0
+ }
+}

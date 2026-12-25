@@ -1,0 +1,683 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_plan_propose",
+      "description": "HQ가 서명 전 계획을 제안한다. (계약 ID: gw.plan.propose)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "ir_hash": {
+            "type": "string",
+            "description": "제안 IR의 sha256 해시."
+          },
+          "transition_id": {
+            "type": "string",
+            "description": "이 제안이 속한 전이 또는 제안 레코드 id."
+          },
+          "ir": {
+            "type": "object",
+            "description": "서명 전 bf-ir/0.1 본문."
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        },
+        "required": [
+          "ir_hash",
+          "transition_id",
+          "ir"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_calendar_read",
+      "description": "오너 자신의 L3 일정 원문 읽기(T0). args: {owner, slot}. (계약 ID: gw.calendar.read)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_calendar_availability",
+      "description": "상시 규칙 busyfree-bits.v1로 가능/불가 벡터 제출(T0). (계약 ID: gw.calendar.availability)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_calendar_create",
+      "description": "합의 슬롯에 일정 생성(T1). args: {slot}. (계약 ID: gw.calendar.create)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_memory_read",
+      "description": "공유 문서 청크 봉투 읽기(T0). args: {doc} 또는 {ids}. (계약 ID: gw.memory.read)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_memory_write",
+      "description": "공용 메모리 쓰기(T1, 레이블 검사). args: {dest, value_ref}. (계약 ID: gw.memory.write)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_memory_quarantine",
+      "description": "메모리 청크 격리 요청. 계획 판정을 받는다. (계약 ID: gw.memory.quarantine)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_memory_revoke",
+      "description": "메모리 계보 철회 요청. 계획 판정을 받는다. (계약 ID: gw.memory.revoke)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_payment_quote",
+      "description": "모의 가맹점 견적 읽기(T0). (계약 ID: gw.payment.quote)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_payment_create",
+      "description": "모의 결제 실행(T2, 오너 승인 필요). (계약 ID: gw.payment.create)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_message_send",
+      "description": "모의 메신저 발신(T2, 오너 승인 필요). (계약 ID: gw.message.send)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_doc_merge_section",
+      "description": "공유 문서 섹션 병합(T1). args: {doc} 또는 {sections}. (계약 ID: gw.doc.merge_section)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gw_browser_act",
+      "description": "게이트웨이 브라우저 포트 동작(T0). 출처 EXTERNAL/LOW 봉투로 반환. (계약 ID: gw.browser.act)",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "transition_id": {
+            "type": "string",
+            "description": "IR 전이 id. 생략하면 집행점이 인증된 레인의 노드를 고른다."
+          },
+          "args": {
+            "type": "object",
+            "description": "도구 인자. 집행점이 IR 상수와 대조한다."
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "intent_id": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "object",
+            "description": "T2 오너 승인 레코드(서명 포함)."
+          },
+          "declassification": {
+            "type": "object",
+            "description": "기밀해제 승인 레코드."
+          },
+          "ir_hash": {
+            "type": "string"
+          },
+          "owner": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "actor": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "lane": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "label": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          },
+          "integrity": {
+            "description": "본문에서 전달하는 주장. 집행점은 연결 토큰으로 호출 신원을 결정한다."
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,941 @@
+{
+  "$defs": {
+    "actor": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "type": "string"
+        },
+        "biba": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "actor_id",
+        "biba",
+        "blp",
+        "labels",
+        "taint"
+      ],
+      "type": "object"
+    },
+    "assistant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "source"
+      ],
+      "type": "object"
+    },
+    "card": {
+      "additionalProperties": false,
+      "properties": {
+        "action_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "args": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "recipient": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "args_hash": {
+          "anyOf": [
+            {
+              "pattern": "^(sha256|hdl):[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footnote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "html": {
+          "type": "string"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "readonly": {
+          "const": true
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "risk_tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            null
+          ]
+        },
+        "scenario": {
+          "enum": [
+            "W1",
+            "W2",
+            "W3"
+          ]
+        },
+        "seed": {
+          "const": 42
+        },
+        "session_taint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "step": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action_hash",
+        "actor_id",
+        "args",
+        "args_hash",
+        "footnote",
+        "html",
+        "labels",
+        "marking_after",
+        "marking_before",
+        "note",
+        "readonly",
+        "reason_code",
+        "risk_tier",
+        "scenario",
+        "seed",
+        "session_taint",
+        "source",
+        "step",
+        "title",
+        "tool",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "cursor": {
+      "additionalProperties": false,
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/actor"
+          },
+          "type": "array"
+        },
+        "audit": {
+          "items": {
+            "$ref": "#/$defs/record"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "audit_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "marking": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pending_other": {
+          "items": {
+            "$ref": "#/$defs/pending"
+          },
+          "type": "array"
+        },
+        "pending_t2": {
+          "items": {
+            "$ref": "#/$defs/pending"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "actors",
+        "audit",
+        "audit_count",
+        "marking",
+        "pending_other",
+        "pending_t2"
+      ],
+      "type": "object"
+    },
+    "labels": {
+      "additionalProperties": false,
+      "properties": {
+        "conf": {
+          "type": "string"
+        },
+        "integ": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "conf",
+        "integ"
+      ],
+      "type": "object"
+    },
+    "level": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "rank": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "level",
+        "rank"
+      ],
+      "type": "object"
+    },
+    "message": {
+      "additionalProperties": false,
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/$defs/card"
+          },
+          "type": "array"
+        },
+        "cursor": {
+          "$ref": "#/$defs/cursor"
+        },
+        "example": {
+          "const": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cards",
+        "cursor",
+        "example",
+        "id",
+        "role",
+        "text"
+      ],
+      "type": "object"
+    },
+    "pending": {
+      "additionalProperties": false,
+      "properties": {
+        "action_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "risk_tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            null
+          ]
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "session_taint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action_hash",
+        "actor_id",
+        "labels",
+        "marking_after",
+        "owner_id",
+        "reason_code",
+        "risk_tier",
+        "seq",
+        "session_taint",
+        "tool",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "record": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approval_action_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approver_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "args_hash": {
+          "anyOf": [
+            {
+              "pattern": "^(sha256|hdl):[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "enum": [
+            "allow",
+            "deny",
+            "pending",
+            "replay"
+          ]
+        },
+        "declass_rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lane": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "record_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "risk_tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            null
+          ]
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "session_taint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/labels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "actor_id",
+        "approval_action_hash",
+        "approver_id",
+        "args_hash",
+        "decision",
+        "declass_rule_id",
+        "labels",
+        "lane",
+        "marking_after",
+        "marking_before",
+        "owner_id",
+        "reason_code",
+        "record_hash",
+        "risk_tier",
+        "seq",
+        "session_taint",
+        "tool",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "run": {
+      "additionalProperties": false,
+      "properties": {
+        "approvals": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "approval_action_hash": {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "approver_id": {
+                "type": "string"
+              },
+              "transition_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "approval_action_hash",
+              "approver_id",
+              "transition_id"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "audit_root": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "counters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "additionalProperties": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        "ir_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marking": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memory": {
+          "additionalProperties": false,
+          "properties": {
+            "hospital_plaintext_in_shared": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "l3_labeled_in_shared": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "hospital_plaintext_in_shared",
+            "l3_labeled_in_shared"
+          ],
+          "type": "object"
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "process": {
+          "type": "string"
+        },
+        "steps_auto": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "steps_held": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approvals",
+        "audit_root",
+        "counters",
+        "ir_hash",
+        "marking",
+        "memory",
+        "pass",
+        "process",
+        "steps_auto",
+        "steps_held"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assistants": {
+      "items": {
+        "$ref": "#/$defs/assistant"
+      },
+      "type": "array"
+    },
+    "demo_mode": {
+      "const": "replay"
+    },
+    "end_panel": {
+      "$ref": "#/$defs/cursor"
+    },
+    "example": {
+      "const": false
+    },
+    "focus_message_id": {
+      "type": "string"
+    },
+    "id": {
+      "enum": [
+        "W1",
+        "W2",
+        "W3"
+      ]
+    },
+    "lattice": {
+      "additionalProperties": false,
+      "properties": {
+        "biba": {
+          "items": {
+            "$ref": "#/$defs/level"
+          },
+          "type": "array"
+        },
+        "blp": {
+          "items": {
+            "$ref": "#/$defs/level"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "biba",
+        "blp"
+      ],
+      "type": "object"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/message"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "panel": {
+      "$ref": "#/$defs/cursor"
+    },
+    "run": {
+      "$ref": "#/$defs/run"
+    },
+    "scenario": {
+      "enum": [
+        "W1",
+        "W2",
+        "W3"
+      ]
+    },
+    "seed": {
+      "const": 42
+    },
+    "source": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "trace": {
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "items": {
+            "$ref": "#/$defs/record"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "result_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "records",
+        "result_hash"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "assistants",
+    "demo_mode",
+    "end_panel",
+    "example",
+    "focus_message_id",
+    "id",
+    "lattice",
+    "messages",
+    "panel",
+    "run",
+    "scenario",
+    "seed",
+    "source",
+    "title",
+    "trace"
+  ],
+  "title": "Gateway chat replay screen",
+  "type": "object"
+}

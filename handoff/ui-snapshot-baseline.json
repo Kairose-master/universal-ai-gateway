@@ -1,0 +1,75 @@
+{
+  "algorithm": "ahash-8x8",
+  "screens": {
+    "audit-dark": {
+      "hash": "bfbeb020363280f2",
+      "height": 810,
+      "width": 1440
+    },
+    "audit-light": {
+      "hash": "41414fcfc9cd7f0d",
+      "height": 810,
+      "width": 1440
+    },
+    "chat-dark": {
+      "hash": "e3823302bbfa83a3",
+      "height": 810,
+      "width": 1440
+    },
+    "chat-light": {
+      "hash": "1d7fdcfd4d057c1c",
+      "height": 810,
+      "width": 1440
+    },
+    "harness-dark": {
+      "hash": "3e20003f3f000000",
+      "height": 810,
+      "width": 1440
+    },
+    "harness-light": {
+      "hash": "ffdfffc0c0cfcfcf",
+      "height": 810,
+      "width": 1440
+    },
+    "mesh-dark": {
+      "hash": "f8e2272232030380",
+      "height": 810,
+      "width": 1440
+    },
+    "mesh-light": {
+      "hash": "079dfd9dc1c0fc7f",
+      "height": 810,
+      "width": 1440
+    },
+    "plaza-dark": {
+      "hash": "203c3c3c3c3c3c3c",
+      "height": 810,
+      "width": 1440
+    },
+    "plaza-light": {
+      "hash": "dfc3c3c3c3c3c3c3",
+      "height": 810,
+      "width": 1440
+    },
+    "status-dark": {
+      "hash": "c0fefefe7e000000",
+      "height": 810,
+      "width": 1440
+    },
+    "status-light": {
+      "hash": "c0fefefe7e000000",
+      "height": 810,
+      "width": 1440
+    },
+    "x402-dark": {
+      "hash": "607e7e7e7e7e7040",
+      "height": 810,
+      "width": 1440
+    },
+    "x402-light": {
+      "hash": "607e7e7e7e7e7040",
+      "height": 810,
+      "width": 1440
+    }
+  }
+}

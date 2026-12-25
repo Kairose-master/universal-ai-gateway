@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="/static/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게이트웨이 채팅</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/harness-shell.css">
+  <link rel="stylesheet" href="/static/harness-stream.css">
+  <link rel="stylesheet" href="/static/harness-verdict.css">
+  <link rel="stylesheet" href="/static/harness-panel.css">
+  <link rel="stylesheet" href="/static/harness-composer.css">
+  <link rel="stylesheet" href="/static/mobile.css">
+  <link rel="stylesheet" href="/static/a11y.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="게이트웨이 탐색">
+      <div class="sidebar-head">
+        <p class="product"><span class="product-mark" aria-hidden="true">G</span><span class="rail-label">게이트웨이 채팅</span></p>
+        <button type="button" class="ghost only-narrow" id="close-sidebar" aria-label="메뉴 닫기">닫기</button>
+      </div>
+      <button type="button" class="primary shell-action" id="new-chat" aria-label="새 대화"><span class="shell-icon icon-add" aria-hidden="true"></span><span class="rail-label">새 대화</span></button>
+      <nav class="shell-nav" id="shell-nav" aria-label="주 메뉴">
+        <button type="button" class="shell-action" id="nav-chat" aria-controls="conversation-history" aria-current="page" aria-label="대화" aria-keyshortcuts="Alt+K" title="대화 검색 (Alt+K)"><span class="shell-icon icon-chat" aria-hidden="true"></span><span class="rail-label">대화</span></button>
+        <a class="shell-action" id="nav-plaza" href="/plaza/" aria-label="광장"><span class="shell-icon icon-plaza" aria-hidden="true"></span><span class="rail-label">광장</span></a>
+        <a class="shell-action" id="nav-audit" href="/plaza/#audit" aria-label="감사"><span class="shell-icon icon-audit" aria-hidden="true"></span><span class="rail-label">감사</span></a>
+      </nav>
+      <p id="plaza-unavailable" class="rail-label" hidden>이 출처에서 하네스 광장을 열 수 없습니다.</p>
+      <div class="sidebar-scroll">
+        <section class="side-block" id="conversation-history" aria-labelledby="conv-label">
+          <h2 id="conv-label">대화 기록</h2>
+          <ul class="conv-list" id="conv-list"></ul>
+        </section>
+        <section class="side-block" aria-labelledby="assistant-label">
+          <h2 id="assistant-label">연결된 AI 비서</h2>
+          <ul class="assistant-list" id="assistant-list"></ul>
+        </section>
+      </div>
+      <div class="sidebar-foot">
+        <button type="button" class="ghost shell-action" id="theme" aria-label="테마 전환"></button>
+        <p id="shell-connection" class="shell-connection"><span class="connection-dot" aria-hidden="true"></span><span class="rail-label">상태 확인 중</span></p>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <main class="thread">
+      <header class="thread-bar">
+        <button type="button" class="ghost" id="open-sidebar" aria-controls="sidebar" aria-keyshortcuts="Alt+\" aria-label="메뉴 열기"><span class="shell-icon icon-menu" aria-hidden="true"></span></button>
+        <span class="header-assistant" id="header-assistant" hidden></span>
+        <div class="thread-title">
+          <h1 id="thread-title">대화</h1>
+        </div>
+        <div class="bar-actions">
+          <a class="ghost" id="export-transcript" href="/transcript.md">내보내기</a>
+          <a class="mesh-link" href="/mesh/">메모리 지도</a>
+          <button type="button" class="ghost" id="toggle-panel" aria-expanded="true" aria-controls="panel">세션 접기</button>
+          <button type="button" class="ghost only-narrow" id="open-panel" aria-controls="panel">세션</button>
+        </div>
+      </header>
+      <nav class="workflow-tabs" id="workflow-tabs" aria-label="재생 워크플로" hidden></nav>
+      <details class="thread-details">
+        <summary>세부</summary>
+        <dl class="roots" id="thread-roots"></dl>
+        <p id="thread-meta"></p>
+      </details>
+      <!-- relay-errors -->
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <template id="empty-state">
+        <section data-empty-state aria-label="대화 시작 안내">
+          <p>아직 대화가 없습니다.</p>
+          <p class="empty-line" data-empty-state-guide>시나리오를 선택해 대화를 시작하세요.</p>
+          <div data-empty-state-scenarios></div>
+        </section>
+      </template>
+      <div id="chat-error" role="alert"></div>
+      <section id="demo-error" class="demo-error" role="alert"></section>
+      <button type="button" id="jump-latest" class="jump-latest" hidden>맨 아래로</button>
+      <div class="composer" id="composer">
+        <label class="sr" for="draft">메시지</label>
+        <textarea id="draft" rows="1" placeholder="메시지"></textarea>
+        <button type="button" id="send-draft">보내기</button>
+      </div>
+    </main>
+    <aside class="panel" id="panel" aria-label="세션">
+      <div class="panel-head">
+        <h2>세션</h2>
+        <button type="button" class="ghost only-narrow" id="close-panel">닫기</button>
+        <button type="button" class="ghost" id="show-end">런 종료</button>
+      </div>
+      <a class="ghost shell-action panel-plaza-link" id="panel-plaza-link" href="/plaza/">하네스 광장 열기</a>
+      <div id="panel-body"></div>
+    </aside>
+    <footer class="statusbar" id="statusbar" aria-label="상태 표시줄"></footer>
+  </div>
+  <div id="shortcut-help" class="shortcut-help" hidden role="dialog" aria-modal="true" aria-labelledby="shortcut-help-title">
+    <div class="shortcut-card">
+      <h2 id="shortcut-help-title">단축키</h2>
+      <ul>
+        <li><kbd>?</kbd> 단축키 도움말을 연다. 열린 상태에서는 닫는다.</li>
+        <li><kbd>Esc</kbd> 단축키 도움말을 닫는다.</li>
+        <li><kbd>Esc</kbd> 좁은 화면에서 열린 대화 목록이나 세션 패널을 닫는다.</li>
+        <li><kbd>Enter</kbd> 메시지 입력란에서 메시지를 보낸다.</li>
+        <li><kbd>Shift</kbd>+<kbd>Enter</kbd> 메시지 입력란에서 줄을 바꾼다.</li>
+        <li><kbd>Enter</kbd> 또는 <kbd>Space</kbd> 도구 호출 요약에서 펼치고 접는다.</li>
+      </ul>
+      <button type="button" class="ghost" id="close-shortcut-help">닫기</button>
+    </div>
+  </div>
+  <script src="/static/empty_state.js" defer></script>
+  <script src="/static/conversation_list.js" defer></script>
+  <script src="/static/error_banner.js" defer></script>
+  <script src="/static/markdown.js" defer></script>
+  <script src="/static/verdict.js" defer></script>
+  <script src="/static/app.js" defer></script>
+  <script src="/static/harness-shell.js" defer></script>
+  <script src="/static/harness-stream.js" defer></script>
+  <script src="/static/harness-panel.js" defer></script>
+  <script src="/static/harness-composer.js" defer></script>
+  <script src="/static/a11y.js" defer></script>
+  <script src="/static/shell.js" defer></script>
+</body>
+</html>

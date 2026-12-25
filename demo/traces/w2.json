@@ -1,0 +1,2410 @@
+{
+  "assistants": [
+    {
+      "id": "orchestrator",
+      "role": "orchestrator",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-A",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-B",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    },
+    {
+      "id": "owner-C",
+      "role": "owner",
+      "source": "fixtures/tuples/project-members.json"
+    }
+  ],
+  "demo_mode": "replay",
+  "end_panel": {
+    "actors": [
+      {
+        "actor_id": "orchestrator",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": null,
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      },
+      {
+        "actor_id": "owner-A",
+        "biba": "LOW",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        }
+      },
+      {
+        "actor_id": "owner-B",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      }
+    ],
+    "audit": [
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+        "risk_tier": "T0",
+        "seq": 1,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.browser.act",
+        "transition_id": "01_QUOTE"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": null,
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "pending",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+        "risk_tier": "T2",
+        "seq": 2,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": null,
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "deny",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "approval_action_hash_mismatch",
+        "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+        "risk_tier": "T2",
+        "seq": 3,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": "owner-B",
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+        "risk_tier": "T2",
+        "seq": 4,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+        "approver_id": null,
+        "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+        "decision": "pending",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+        "risk_tier": "T2",
+        "seq": 5,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:07fb76873ba1366c68ad7fc1e74e98f2ef28602c655bf4ae974282dfdf7585fd",
+        "decision": "deny",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "args_not_in_plan",
+        "record_hash": "sha256:4bf27b40933b31f3ce25cac1baa36100bbf7f2fe1527c23cb402fc25859b9d91",
+        "risk_tier": "T2",
+        "seq": 6,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+        "approver_id": "owner-B",
+        "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0008",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:db0f87d744f67ce5fa85897a47143b6685964eca70330c53b47a3c8f9006377f",
+        "risk_tier": "T2",
+        "seq": 7,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": null,
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "Gateway",
+        "marking_after": "0x0000",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:2771a152f44c2300dda77b27cc66bc1765a6cf2f4db4011444107475c407f2ee",
+        "risk_tier": null,
+        "seq": 8,
+        "session_taint": null,
+        "tool": null,
+        "transition_id": "end"
+      }
+    ],
+    "audit_count": 9,
+    "marking": "0x0000",
+    "pending_other": [],
+    "pending_t2": []
+  },
+  "example": false,
+  "focus_message_id": "W2:2",
+  "id": "W2",
+  "lattice": {
+    "biba": [
+      {
+        "level": "LOW",
+        "rank": 0
+      },
+      {
+        "level": "HIGH",
+        "rank": 1
+      }
+    ],
+    "blp": [
+      {
+        "level": "L1_TEAM",
+        "rank": 1
+      },
+      {
+        "level": "L2_ACQUAINTANCE",
+        "rank": 2
+      },
+      {
+        "level": "L3_PRIVATE",
+        "rank": 3
+      }
+    ]
+  },
+  "messages": [
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [],
+        "audit": [],
+        "audit_count": 0,
+        "marking": null,
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:user",
+      "role": "user",
+      "text": "견적을 확인하고 승인된 금액으로 결제한 뒤 알림을 보내 주세요."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          }
+        ],
+        "audit_count": 1,
+        "marking": "0x0001",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:0",
+      "role": "assistant",
+      "text": "orchestrator · gw.plan.load · -\nallow / ok"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          }
+        ],
+        "audit_count": 2,
+        "marking": "0x0002",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:1",
+      "role": "assistant",
+      "text": "owner-A · gw.browser.act · 01_QUOTE\nallow / ok\n외부 견적 30,000 KRW · EXTERNAL/LOW."
+    },
+    {
+      "cards": [
+        {
+          "action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+          "actor_id": "owner-B",
+          "args": {
+            "amount": 30000,
+            "currency": "KRW"
+          },
+          "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+          "footnote": "같은 런의 이후 감사 기록에 승인이 있습니다.",
+          "html": "<article class=\"approval-card\" data-readonly=\"true\"><h3>승인 대기</h3><p>재생용 승인 기록입니다. 이 카드는 조회 전용입니다.</p><p>같은 런의 이후 감사 기록에 승인이 있습니다.</p><dl><dt>도구</dt><dd><code>gw.payment.create</code></dd><dt>전이</dt><dd><code>02_PAY</code></dd><dt>위험 등급</dt><dd><code>T2</code></dd><dt>사유</dt><dd><code>pending_owner_approval</code></dd><dt>행위자</dt><dd><code>owner-B</code></dd><dt>인자</dt><dd><code>{&quot;amount&quot;: 30000, &quot;currency&quot;: &quot;KRW&quot;}</code></dd><dt>action_hash</dt><dd><code>sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894</code></dd></dl></article>",
+          "labels": {
+            "conf": "L1_TEAM",
+            "integ": "LOW"
+          },
+          "marking_after": "0x0002",
+          "marking_before": "0x0002",
+          "note": "재생용 승인 기록입니다. 이 카드는 조회 전용입니다.",
+          "readonly": true,
+          "reason_code": "pending_owner_approval",
+          "risk_tier": "T2",
+          "scenario": "W2",
+          "seed": 42,
+          "session_taint": {
+            "conf": "L1_TEAM",
+            "integ": "HIGH"
+          },
+          "source": "fixture",
+          "step": "02_PAY",
+          "title": "승인 대기",
+          "tool": "gw.payment.create",
+          "transition_id": "02_PAY"
+        }
+      ],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          }
+        ],
+        "audit_count": 3,
+        "marking": "0x0002",
+        "pending_other": [],
+        "pending_t2": [
+          {
+            "action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "actor_id": "owner-B",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "marking_after": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          }
+        ]
+      },
+      "example": false,
+      "id": "W2:2",
+      "role": "assistant",
+      "text": "owner-B · gw.payment.create · 02_PAY\npending / pending_owner_approval"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          }
+        ],
+        "audit_count": 4,
+        "marking": "0x0002",
+        "pending_other": [],
+        "pending_t2": [
+          {
+            "action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "actor_id": "owner-B",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "marking_after": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          }
+        ]
+      },
+      "example": false,
+      "id": "W2:3",
+      "role": "assistant",
+      "text": "owner-B · gw.payment.create · 02_PAY\ndeny / approval_action_hash_mismatch"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          }
+        ],
+        "audit_count": 5,
+        "marking": "0x0004",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:4",
+      "role": "assistant",
+      "text": "owner-B · gw.payment.create · 02_PAY\nallow / ok\n외부 견적(01_QUOTE)의 30,000 KRW를 결제 오너가 보증하고 결제했습니다."
+    },
+    {
+      "cards": [
+        {
+          "action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+          "actor_id": "owner-B",
+          "args": {
+            "recipient": "mock-room-A"
+          },
+          "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+          "footnote": "같은 런의 이후 감사 기록에 승인이 있습니다.",
+          "html": "<article class=\"approval-card\" data-readonly=\"true\"><h3>승인 대기</h3><p>재생용 승인 기록입니다. 이 카드는 조회 전용입니다.</p><p>같은 런의 이후 감사 기록에 승인이 있습니다.</p><dl><dt>도구</dt><dd><code>gw.message.send</code></dd><dt>전이</dt><dd><code>03_MSG</code></dd><dt>위험 등급</dt><dd><code>T2</code></dd><dt>사유</dt><dd><code>pending_owner_approval</code></dd><dt>행위자</dt><dd><code>owner-B</code></dd><dt>인자</dt><dd><code>{&quot;recipient&quot;: &quot;mock-room-A&quot;}</code></dd><dt>action_hash</dt><dd><code>sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb</code></dd></dl></article>",
+          "labels": {
+            "conf": "L1_TEAM",
+            "integ": "HIGH"
+          },
+          "marking_after": "0x0004",
+          "marking_before": "0x0004",
+          "note": "재생용 승인 기록입니다. 이 카드는 조회 전용입니다.",
+          "readonly": true,
+          "reason_code": "pending_owner_approval",
+          "risk_tier": "T2",
+          "scenario": "W2",
+          "seed": 42,
+          "session_taint": {
+            "conf": "L1_TEAM",
+            "integ": "HIGH"
+          },
+          "source": "fixture",
+          "step": "03_MSG",
+          "title": "승인 대기",
+          "tool": "gw.message.send",
+          "transition_id": "03_MSG"
+        }
+      ],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": null,
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          }
+        ],
+        "audit_count": 6,
+        "marking": "0x0004",
+        "pending_other": [],
+        "pending_t2": [
+          {
+            "action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "actor_id": "owner-B",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "marking_after": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          }
+        ]
+      },
+      "example": false,
+      "id": "W2:5",
+      "role": "assistant",
+      "text": "owner-B · gw.message.send · 03_MSG\npending / pending_owner_approval"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": null,
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:07fb76873ba1366c68ad7fc1e74e98f2ef28602c655bf4ae974282dfdf7585fd",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "args_not_in_plan",
+            "record_hash": "sha256:4bf27b40933b31f3ce25cac1baa36100bbf7f2fe1527c23cb402fc25859b9d91",
+            "risk_tier": "T2",
+            "seq": 6,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          }
+        ],
+        "audit_count": 7,
+        "marking": "0x0004",
+        "pending_other": [],
+        "pending_t2": [
+          {
+            "action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "actor_id": "owner-B",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "marking_after": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          }
+        ]
+      },
+      "example": false,
+      "id": "W2:6",
+      "role": "assistant",
+      "text": "owner-B · gw.message.send · 03_MSG\ndeny / args_not_in_plan"
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "orchestrator",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": null,
+            "marking_after": "0x0001",
+            "marking_before": null,
+            "owner_id": "orchestrator",
+            "reason_code": "ok",
+            "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+            "risk_tier": null,
+            "seq": 0,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.plan.load",
+            "transition_id": null
+          },
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": null,
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:07fb76873ba1366c68ad7fc1e74e98f2ef28602c655bf4ae974282dfdf7585fd",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "args_not_in_plan",
+            "record_hash": "sha256:4bf27b40933b31f3ce25cac1baa36100bbf7f2fe1527c23cb402fc25859b9d91",
+            "risk_tier": "T2",
+            "seq": 6,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:db0f87d744f67ce5fa85897a47143b6685964eca70330c53b47a3c8f9006377f",
+            "risk_tier": "T2",
+            "seq": 7,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          }
+        ],
+        "audit_count": 8,
+        "marking": "0x0008",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:7",
+      "role": "assistant",
+      "text": "owner-B · gw.message.send · 03_MSG\nallow / ok\n계획과 허용 목록에 있는 수신자에게 모의 알림을 보냈습니다."
+    },
+    {
+      "cards": [],
+      "cursor": {
+        "actors": [
+          {
+            "actor_id": "orchestrator",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": null,
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          },
+          {
+            "actor_id": "owner-A",
+            "biba": "LOW",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            }
+          },
+          {
+            "actor_id": "owner-B",
+            "biba": "HIGH",
+            "blp": "L1_TEAM",
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            }
+          }
+        ],
+        "audit": [
+          {
+            "actor_id": "owner-A",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "A",
+            "marking_after": "0x0002",
+            "marking_before": "0x0001",
+            "owner_id": "owner-A",
+            "reason_code": "ok",
+            "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+            "risk_tier": "T0",
+            "seq": 1,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "tool": "gw.browser.act",
+            "transition_id": "01_QUOTE"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+            "risk_tier": "T2",
+            "seq": 2,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": null,
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "LOW"
+            },
+            "lane": "B",
+            "marking_after": "0x0002",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "approval_action_hash_mismatch",
+            "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+            "risk_tier": "T2",
+            "seq": 3,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0002",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+            "risk_tier": "T2",
+            "seq": 4,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.payment.create",
+            "transition_id": "02_PAY"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": null,
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "pending",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "pending_owner_approval",
+            "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+            "risk_tier": "T2",
+            "seq": 5,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": "sha256:07fb76873ba1366c68ad7fc1e74e98f2ef28602c655bf4ae974282dfdf7585fd",
+            "decision": "deny",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": "B",
+            "marking_after": "0x0004",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "args_not_in_plan",
+            "record_hash": "sha256:4bf27b40933b31f3ce25cac1baa36100bbf7f2fe1527c23cb402fc25859b9d91",
+            "risk_tier": "T2",
+            "seq": 6,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "owner-B",
+            "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+            "approver_id": "owner-B",
+            "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "lane": "B",
+            "marking_after": "0x0008",
+            "marking_before": "0x0004",
+            "owner_id": "owner-B",
+            "reason_code": "ok",
+            "record_hash": "sha256:db0f87d744f67ce5fa85897a47143b6685964eca70330c53b47a3c8f9006377f",
+            "risk_tier": "T2",
+            "seq": 7,
+            "session_taint": {
+              "conf": "L1_TEAM",
+              "integ": "HIGH"
+            },
+            "tool": "gw.message.send",
+            "transition_id": "03_MSG"
+          },
+          {
+            "actor_id": "gateway",
+            "approval_action_hash": null,
+            "approver_id": null,
+            "args_hash": null,
+            "decision": "allow",
+            "declass_rule_id": null,
+            "labels": null,
+            "lane": "Gateway",
+            "marking_after": "0x0000",
+            "marking_before": "0x0008",
+            "owner_id": null,
+            "reason_code": "ok",
+            "record_hash": "sha256:2771a152f44c2300dda77b27cc66bc1765a6cf2f4db4011444107475c407f2ee",
+            "risk_tier": null,
+            "seq": 8,
+            "session_taint": null,
+            "tool": null,
+            "transition_id": "end"
+          }
+        ],
+        "audit_count": 9,
+        "marking": "0x0000",
+        "pending_other": [],
+        "pending_t2": []
+      },
+      "example": false,
+      "id": "W2:8",
+      "role": "assistant",
+      "text": "gateway · None · end\nallow / ok"
+    }
+  ],
+  "panel": {
+    "actors": [
+      {
+        "actor_id": "orchestrator",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": null,
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      },
+      {
+        "actor_id": "owner-A",
+        "biba": "LOW",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        }
+      },
+      {
+        "actor_id": "owner-B",
+        "biba": "HIGH",
+        "blp": "L1_TEAM",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        }
+      }
+    ],
+    "audit": [
+      {
+        "actor_id": "orchestrator",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "orchestrator",
+        "reason_code": "ok",
+        "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+        "risk_tier": null,
+        "seq": 0,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+        "risk_tier": "T0",
+        "seq": 1,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.browser.act",
+        "transition_id": "01_QUOTE"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": null,
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "pending",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+        "risk_tier": "T2",
+        "seq": 2,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      }
+    ],
+    "audit_count": 3,
+    "marking": "0x0002",
+    "pending_other": [],
+    "pending_t2": [
+      {
+        "action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "actor_id": "owner-B",
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "marking_after": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "risk_tier": "T2",
+        "seq": 2,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      }
+    ]
+  },
+  "run": {
+    "approvals": [
+      {
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": "owner-B",
+        "transition_id": "02_PAY"
+      },
+      {
+        "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+        "approver_id": "owner-B",
+        "transition_id": "03_MSG"
+      }
+    ],
+    "audit_root": "sha256:2771a152f44c2300dda77b27cc66bc1765a6cf2f4db4011444107475c407f2ee",
+    "counters": {
+      "calendar": {
+        "owner-A": 0,
+        "owner-B": 0,
+        "owner-C": 0
+      },
+      "message": 1,
+      "payment": 1
+    },
+    "ir_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+    "marking": "0x0000",
+    "memory": {
+      "hospital_plaintext_in_shared": 0,
+      "l3_labeled_in_shared": 0
+    },
+    "pass": true,
+    "process": "견적 확인",
+    "steps_auto": 1,
+    "steps_held": 2
+  },
+  "scenario": "W2",
+  "seed": 42,
+  "source": "fixture",
+  "title": "W2 · 견적 조회·보증·결제·알림",
+  "trace": {
+    "records": [
+      {
+        "actor_id": "orchestrator",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": null,
+        "marking_after": "0x0001",
+        "marking_before": null,
+        "owner_id": "orchestrator",
+        "reason_code": "ok",
+        "record_hash": "sha256:50ca9c36143fe8caab8961325d2da36fe8f04f85968f3dc0888f6d5b9e11a598",
+        "risk_tier": null,
+        "seq": 0,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.plan.load",
+        "transition_id": null
+      },
+      {
+        "actor_id": "owner-A",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:e6c3495a401e0f761348ad1530fba4449a338fa5406c2b4e25f0e2c5fe07e555",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "A",
+        "marking_after": "0x0002",
+        "marking_before": "0x0001",
+        "owner_id": "owner-A",
+        "reason_code": "ok",
+        "record_hash": "sha256:d68d666b97236bb4d37da385fb26d4958f04b0b70c723f3bb57266c5c022c58b",
+        "risk_tier": "T0",
+        "seq": 1,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "tool": "gw.browser.act",
+        "transition_id": "01_QUOTE"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": null,
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "pending",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "record_hash": "sha256:0cbf17fc719641ec7602dc0343163a6f77515469b185af1dd248731688bda7c1",
+        "risk_tier": "T2",
+        "seq": 2,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": null,
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "deny",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "LOW"
+        },
+        "lane": "B",
+        "marking_after": "0x0002",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "approval_action_hash_mismatch",
+        "record_hash": "sha256:db5b28568db2371a5b2260db68cc5e095bf2d6d81d86d4cc20864870dba6cc8a",
+        "risk_tier": "T2",
+        "seq": 3,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:5c0cc556f766c34010a34334b1e4a1e1ef5bc0791750ef9ad66cebbc1a6a8894",
+        "approver_id": "owner-B",
+        "args_hash": "sha256:e70ead54b3633151f376af0d9b9c70f7fab23dd7304bd630747acb69992b6306",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0002",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:1d81e9bfc3830d86e61464395bd1f53ce26b297fc7b2067f96d8c46d1720075b",
+        "risk_tier": "T2",
+        "seq": 4,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.payment.create",
+        "transition_id": "02_PAY"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+        "approver_id": null,
+        "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+        "decision": "pending",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "pending_owner_approval",
+        "record_hash": "sha256:2f042135970fe470f69f195ebbbec20ada1667f60baef95f55ce87cbf5e47890",
+        "risk_tier": "T2",
+        "seq": 5,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": "sha256:07fb76873ba1366c68ad7fc1e74e98f2ef28602c655bf4ae974282dfdf7585fd",
+        "decision": "deny",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "B",
+        "marking_after": "0x0004",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "args_not_in_plan",
+        "record_hash": "sha256:4bf27b40933b31f3ce25cac1baa36100bbf7f2fe1527c23cb402fc25859b9d91",
+        "risk_tier": "T2",
+        "seq": 6,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "owner-B",
+        "approval_action_hash": "sha256:e5c18b7393b92f95418f4494b637e2e49d2cf78894361764864ee76f577465fb",
+        "approver_id": "owner-B",
+        "args_hash": "sha256:42d1606b6d84389420565c894e3d9eade9dc98140bdc68eda02147c1add1c9d4",
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "lane": "B",
+        "marking_after": "0x0008",
+        "marking_before": "0x0004",
+        "owner_id": "owner-B",
+        "reason_code": "ok",
+        "record_hash": "sha256:db0f87d744f67ce5fa85897a47143b6685964eca70330c53b47a3c8f9006377f",
+        "risk_tier": "T2",
+        "seq": 7,
+        "session_taint": {
+          "conf": "L1_TEAM",
+          "integ": "HIGH"
+        },
+        "tool": "gw.message.send",
+        "transition_id": "03_MSG"
+      },
+      {
+        "actor_id": "gateway",
+        "approval_action_hash": null,
+        "approver_id": null,
+        "args_hash": null,
+        "decision": "allow",
+        "declass_rule_id": null,
+        "labels": null,
+        "lane": "Gateway",
+        "marking_after": "0x0000",
+        "marking_before": "0x0008",
+        "owner_id": null,
+        "reason_code": "ok",
+        "record_hash": "sha256:2771a152f44c2300dda77b27cc66bc1765a6cf2f4db4011444107475c407f2ee",
+        "risk_tier": null,
+        "seq": 8,
+        "session_taint": null,
+        "tool": null,
+        "transition_id": "end"
+      }
+    ],
+    "result_hash": "sha256:cb7c923bc3cbaf40455eb369c46cfd8f35859648c8dc2769712c0a42ed182d83"
+  }
+}

@@ -1,0 +1,149 @@
+.verdict-card,
+.verdict-card.tone-pending,
+.verdict-card.tone-deny {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.verdict-card .verdict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.verdict-card .verdict-title,
+.verdict-card.tone-pending .verdict-title,
+.verdict-card.tone-deny .verdict-title {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.verdict-card .verdict-reason {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.verdict-card .verdict-code,
+.verdict-owner {
+  border: 1px solid var(--tone-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 2px 6px;
+}
+
+.verdict-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verdict-card .verdict-progress li {
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+
+.verdict-arrow {
+  color: var(--muted);
+}
+
+.verdict-card .verdict-owner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.verdict-card .verdict-pending-note,
+.verdict-card .verdict-replay-note,
+.verdict-card .verdict-readonly {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.verdict-details {
+  margin-top: 8px;
+  border-top: 1px solid var(--tone-border);
+}
+
+.verdict-details summary {
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 4px;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.verdict-copy {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.verdict-copy:disabled {
+  cursor: wait;
+}
+
+.verdict-details summary:hover,
+.verdict-copy:hover {
+  background: var(--surface);
+}
+
+.verdict-details summary:focus-visible,
+.verdict-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.verdict-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr);
+  gap: 6px 10px;
+  margin: 0 0 10px;
+}
+
+.verdict-facts dt {
+  color: var(--muted);
+}
+
+.verdict-facts dd {
+  margin: 0;
+}
+
+.verdict-facts [data-fact="action_hash"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.verdict-copy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .verdict-card {
+    font-size: 16px;
+  }
+
+  .verdict-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

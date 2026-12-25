@@ -1,0 +1,48 @@
+{
+  "servers": [
+    {
+      "transport": "stdio",
+      "command": ["{{server}}", "{{call_log}}"],
+      "tools": [
+        {
+          "name": "gw.external.calendar_lookup",
+          "upstream_name": "calendar_lookup",
+          "definition_hash": "{{definition_hash}}",
+          "tier": "T0",
+          "conf": "L1_TEAM",
+          "integ": "LOW",
+          "cedar_action": "external.calendar_lookup"
+        },
+        {
+          "name": "gw.external.reservation_create",
+          "upstream_name": "reservation_create",
+          "definition_hash": "{{definition_hash}}",
+          "tier": "T1",
+          "conf": "L1_TEAM",
+          "integ": "LOW",
+          "cedar_action": "external.reservation_create",
+          "compensation": "reservation_cancel"
+        },
+        {
+          "name": "gw.external.reservation_cancel",
+          "upstream_name": "reservation_cancel",
+          "definition_hash": "{{definition_hash}}",
+          "tier": "T1",
+          "conf": "L1_TEAM",
+          "integ": "LOW",
+          "cedar_action": "external.reservation_cancel",
+          "compensation": "reservation_create"
+        },
+        {
+          "name": "gw.external.message_send",
+          "upstream_name": "message_send",
+          "definition_hash": "{{definition_hash}}",
+          "tier": "T2",
+          "conf": "L1_TEAM",
+          "integ": "HIGH",
+          "cedar_action": "external.message_send"
+        }
+      ]
+    }
+  ]
+}

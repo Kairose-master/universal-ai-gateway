@@ -1,0 +1,59 @@
+# Python / tools
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Public demo keys under fixtures/keys/ are committed. Private keys live outside this repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+credentials.json
+secrets/
+*.secret
+*private_key*
+*.key
+!fixtures/keys/
+!fixtures/keys/**
+
+# Editor / OS / agent caches
+.DS_Store
+*.log
+.idea/
+.vscode/
+.claude/
+.codex/
+.cursor/
+
+# Proposal evidence logs (keep; other *.log stay ignored)
+!docs/evidence/
+!docs/evidence/**
+!docs/evidence/*.log
+
+# Local LIVE judge credentials and state
+live-judge*/

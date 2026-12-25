@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메모리 지도</title>
+  <link rel="stylesheet" href="/memory_map.css">
+  <script src="/memory_map.js" defer></script>
+  <link rel="stylesheet" href="/replay.css"><script src="/replay.js" defer></script>
+</head>
+<body>
+  <button id="mesh-menu" type="button" aria-controls="mesh-sidebar" aria-expanded="false">메뉴</button>
+  <dialog id="mesh-sidebar" aria-label="서비스 메뉴">
+    <div class="sidebar-heading">
+      <strong>메모리 지도</strong>
+      <button id="mesh-sidebar-toggle" type="button" aria-label="사이드바 접기" aria-expanded="true">☰</button>
+    </div>
+    <nav aria-label="서비스">
+      <a href="/chat/" title="대화"><span aria-hidden="true">▤</span><span>대화</span></a>
+      <a href="/plaza/" title="광장"><span aria-hidden="true">◇</span><span>광장</span></a>
+      <a href="/plaza/#audit" title="감사"><span aria-hidden="true">≡</span><span>감사</span></a>
+    </nav>
+    <button id="mesh-theme" type="button" aria-label="라이트 테마" aria-pressed="false" title="테마 전환">◐ <span>라이트 테마</span></button>
+  </dialog>
+  <main id="app">
+    <p role="status">상태를 불러오는 중…</p>
+  </main>
+  <section id="mesh-replay" aria-labelledby="replay-title" hidden>
+    <h1 id="replay-title">광장 이벤트 재생</h1>
+    <nav class="controls" aria-label="이벤트 재생 조작">
+      <button type="button" data-action="restart" disabled>처음으로</button>
+      <button type="button" data-action="previous" aria-keyshortcuts="ArrowLeft" disabled>한 단계 뒤로</button>
+      <button type="button" data-action="play" aria-keyshortcuts="Space" disabled>재생</button>
+      <button type="button" data-action="pause" aria-keyshortcuts="Space" disabled>일시정지</button>
+      <button type="button" data-action="next" aria-keyshortcuts="ArrowRight" disabled>한 단계 앞으로</button>
+      <div class="replay-speeds" role="group" aria-label="재생 속도">
+        <button type="button" data-speed="1" aria-pressed="true" disabled>1배</button>
+        <button type="button" data-speed="2" aria-pressed="false" disabled>2배</button>
+        <button type="button" data-speed="4" aria-pressed="false" disabled>4배</button>
+      </div>
+    </nav>
+    <output role="status">재생 기록을 불러오는 중…</output>
+    <div class="columns trio"></div>
+  </section>
+  <footer id="mesh-status" aria-label="실행 상태">기록 없음</footer>
+</body>
+</html>

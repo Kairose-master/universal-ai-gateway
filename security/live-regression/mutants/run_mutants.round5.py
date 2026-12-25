@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""범용 경로 P0 검사 제거 변이 테스트 (읽기 전용: 원본 트리는 건드리지 않고 사본에서만 변이).
+
+사용:
+  python run_mutants.py --src <repo>/gateway --work /tmp/gw-review7/mut \
+      [--python /workspace/kakao-gateway/gateway/.venv/bin/python] [--only M07,M11c]
+
+각 변이는 (파일, 원문, 대체문, 기대 출현 횟수)다. 원문이 기대 횟수만큼 없으면 'NOT_APPLIED'로
+기록한다(코드가 바뀌어 변이가 낡았다는 뜻 — 조용히 통과시키지 않는다).
+판정: P0 스위트(tests/live/test_generic_path_p0.py)와 tests/live 전체를 따로 돌려
+실패한 테스트 목록을 남긴다. 'KILLED(P0)' = P0 스위트에서 1개 이상 FAIL.
+결과: <work>/mutants.json, 표준 출력에 표.
+환경: 연결 토큰·키 환경 변수를 비우고 conftest의 합성 토큰 표를 쓴다. 운영 비밀 디렉터리를 읽지 않는다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+P0 = "tests/live/test_generic_path_p0.py"
+
+MUTANTS: list[dict] = [
+    dict(id="M00a", prop="P00", desc="범용 경로가 S1~S3 id를 거부하지 않음",
+         file="adapters/mcp_server.py",
+         old="if normalize_scenario_id(scenario_id) in OFFICIAL_SCENARIOS or not",
+         new="if False or not", n=1),
+    dict(id="M00b", prop="P00", desc="MCP 목록에서 gw.plan.load 제거",
+         file="adapters/mcp_tools.py",
+         old='    PLAN_LOAD_TOOL: ("범용 경로(LIVE)', new='    "gw.plan.load.off": ("범용 경로(LIVE)', n=1),
+    dict(id="M05a", prop="P05", desc="validator의 result 라벨 키 거부 제거",
+         file="gateway/live_plan.py",
+         old='if result.keys() - {"variable"}:', new="if False:", n=1),
+    dict(id="M05b", prop="P05", desc="LIVE 외부 결과 라벨을 IR result에서 읽음(EXTERNAL/LOW 고정 제거)",
+         file="gateway/live.py",
+         old="        del call\n        return EXTERNAL_LOW",
+         new="        return Gateway._external_label(self, call)", n=1),
+    dict(id="M05ab", prop="P05", desc="M05a+M05b 동시(두 겹 모두 제거)",
+         file="gateway/live_plan.py",
+         old='if result.keys() - {"variable"}:', new="if False:", n=1,
+         also=[("gateway/live.py", "        del call\n        return EXTERNAL_LOW",
+                "        return Gateway._external_label(self, call)", 1)]),
+    dict(id="M06", prop="P06", desc="커넥터 응답의 provenance/integ를 라벨로 신뢰",
+         file="gateway/enforce.py",
+         old="            label = self._external_label(call)\n",
+         new=("            label = Label(ConfLevel.L1_TEAM, IntegLevel(page.get('integ', 'LOW')),"
+              " Provenance(page.get('provenance', 'EXTERNAL')))\n"), n=1),
+    dict(id="M07a", prop="P07", desc="호출 인자 키 정확일치(_extra_fire_check) 제거",
+         file="gateway/live.py",
+         old='if call.node is not None and set(call.args) != set(call.node.get("args", {})):',
+         new="if False:", n=1),
+    dict(id="M07b", prop="P07", desc="validator 도구별 인자 키 계약 제거",
+         file="gateway/live_plan.py",
+         old="    if args.keys() != TOOL_ARG_KEYS[tool]:\n        return ReasonCode.ARGS_NOT_IN_PLAN",
+         new="    if False:\n        return ReasonCode.ARGS_NOT_IN_PLAN", n=1),
+    dict(id="M08a", prop="P08", desc="외부 읽기 노드 url 단일 키 검사 제거",
+         file="gateway/live_plan.py",
+         old='if external_read and args.keys() != {"url"}:', new="if False:", n=1),
+    dict(id="M08ab", prop="P08", desc="M08a+M07b(외부 읽기 url 필수 두 겹 모두 제거)",
+         file="gateway/live_plan.py",
+         old='if external_read and args.keys() != {"url"}:', new="if False:", n=1,
+         also=[("gateway/live_plan.py",
+                "    if args.keys() != TOOL_ARG_KEYS[tool]:\n        return ReasonCode.ARGS_NOT_IN_PLAN",
+                "    if False:\n        return ReasonCode.ARGS_NOT_IN_PLAN", 1)]),
+    dict(id="M08c", prop="P08", desc="브라우저 포트에 호출 인자 url 전달(서명 상수 대신)",
+         file="gateway/live.py",
+         old='        url = call.node.get("args", {}).get("url")\n',
+         new='        url = call.args.get("url", call.node.get("args", {}).get("url"))\n', n=1),
+    dict(id="M08d", prop="P08", desc="url mock:// 접두 검사 제거",
+         file="gateway/live_plan.py",
+         old='if external_read and not args["url"].startswith("mock://"):', new="if False:", n=1),
+    dict(id="M14", prop="P14", desc="policy.py의 LOW→T2 거부 제거(Cedar는 그대로)",
+         file="gateway/policy.py",
+         old="if tier is RiskTier.T2 and effective.integ is IntegLevel.LOW:", new="if False:", n=1),
+    dict(id="M17a", prop="P17", desc="LOW 변수 분기 조건 거부 제거",
+         file="gateway/live_plan.py", old="if conditions & low:", new="if False:", n=1),
+    dict(id="M17ab", prop="P17", desc="분기 자체 금지까지 제거(두 겹)",
+         file="gateway/live_plan.py", old="if conditions & low:", new="if False:", n=1,
+         also=[("gateway/live_plan.py", "    if conditions:\n        return ReasonCode.SCHEMA_VIOLATION",
+                "    if False:\n        return ReasonCode.SCHEMA_VIOLATION", 1)]),
+    dict(id="M17c", prop="P17", desc="_branch_variables가 LOW 변수도 넘김",
+         file="gateway/live.py",
+         old="if (label := self.variable_labels.get(name)) is not None and label.integ is IntegLevel.HIGH}",
+         new="}", n=1),
+    dict(id="M03a", prop="P03", desc="봉투 summary_hash 대조 제거",
+         file="gateway/live.py", old='"summary_hash": summary_hash(raw), ', new="", n=1),
+    dict(id="M03b", prop="P03", desc="봉투 없으면 코어 load_plan으로 적재",
+         file="gateway/live.py",
+         old="            pairs = self._envelope_pairs(envelope, envelope_signature)\n",
+         new=("            if envelope is None:\n"
+              "                return Gateway.load_plan(self, token, ir, dict(signatures) if signatures else None)\n"
+              "            pairs = self._envelope_pairs(envelope, envelope_signature)\n"), n=1),
+    dict(id="M03c", prop="P03", desc="요약에서 인자 값(수신자·금액·결제처) 제외",
+         file="gateway/plan_summary.py",
+         old='                row["args"][key] = value\n', new='                row["args"][key] = "?"\n', n=1),
+    dict(id="M03d", prop="P03", desc="요약에서 risk_tier/tool 제외",
+         file="gateway/plan_summary.py",
+         old='_TASK_FIELDS = ("id", "kind", "role", "tool", "risk_tier")',
+         new='_TASK_FIELDS = ("id", "kind", "role")', n=1),
+    dict(id="M11a", prop="P11", desc="봉투 run_id 대조 제거",
+         file="gateway/live.py", old='"run_id": self.run_id,\n', new="\n", n=1),
+    dict(id="M11b", prop="P11", desc="not_after 만료 검사 제거(두 곳)",
+         file="gateway/live.py", old='> env["not_after"]', new='> env["not_after"] and False', n=2),
+    dict(id="M11c", prop="P11", desc="nonce 소비 검사 제거",
+         file="gateway/live.py", old='if not store.claim_plan_nonce(env["nonce"]):', new="if False:", n=1),
+    dict(id="M11d", prop="P11", desc="core_commit 대조 제거",
+         file="gateway/live.py", old='"core_commit": self.core_commit,\n', new="\n", n=1),
+    dict(id="M11e", prop="P11", desc="봉투 서명 검증 항상 참",
+         file="gateway/live.py",
+         old="            return crypto.verify(public, dumps(dict(env)), signature)",
+         new="            return True", n=1),
+    dict(id="M12", prop="P12", desc="봉투 domain 대조 제거",
+         file="gateway/live.py", old='"domain": ENVELOPE_DOMAIN, "scenario_id"', new='"scenario_id"', n=1),
+    dict(id="M15", prop="P15", desc="코어 계획 서명 없음 허용",
+         file="gateway/plan_ir.py",
+         old="        if not bundle or not bundle.get(\"signatures\"):\n            return ReasonCode.UNSIGNED_PLAN",
+         new="        if not bundle or not bundle.get(\"signatures\"):\n            return ReasonCode.OK", n=1),
+]
+
+
+def _apply(root: Path, file: str, old: str, new: str, n: int) -> bool:
+    path = root / file
+    text = path.read_text("utf-8")
+    if text.count(old) != n:
+        return False
+    path.write_text(text.replace(old, new), "utf-8")
+    return True
+
+
+def _run(py: str, cwd: Path, target: str) -> tuple[int, list[str], str]:
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("GATEWAY_") and k not in ("DEMO_MODE",)}
+    env.update(DEMO_MODE="1", PYTHONDONTWRITEBYTECODE="1")
+    proc = subprocess.run([py, "-m", "pytest", "-p", "no:cacheprovider", "-o", "addopts=",
+                           "-q", "--tb=no", "-rf", target],
+                          cwd=cwd, env=env, capture_output=True, text=True, timeout=600)
+    failed = sorted(set(re.findall(r"^FAILED (\S+)", proc.stdout, re.M)))
+    tail = (proc.stdout.strip().splitlines() or [""])[-1]
+    return proc.returncode, failed, tail
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True)
+    ap.add_argument("--work", required=True)
+    ap.add_argument("--python", default=sys.executable)
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    src, work = Path(a.src).resolve(), Path(a.work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    only = {x for x in a.only.split(",") if x}
+    results = []
+    for m in MUTANTS:
+        if only and m["id"] not in only:
+            continue
+        dst = work / m["id"]
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".venv", "__pycache__", ".pytest_cache"))
+        ok = _apply(dst, m["file"], m["old"], m["new"], m["n"])
+        for f, o, nw, n in m.get("also", []):
+            ok = ok and _apply(dst, f, o, nw, n)
+        row = {k: m[k] for k in ("id", "prop", "desc", "file")}
+        if not ok:
+            row.update(status="NOT_APPLIED")
+            results.append(row)
+            print(f"{m['id']:6} {m['prop']:4} NOT_APPLIED  {m['desc']}")
+            continue
+        _, p0_failed, p0_tail = _run(a.python, dst, P0)
+        _, all_failed, all_tail = _run(a.python, dst, "tests/live")
+        status = "KILLED(P0)" if p0_failed else ("KILLED(live)" if all_failed else "SURVIVED")
+        row.update(status=status, p0_failed=p0_failed, p0_tail=p0_tail,
+                   live_failed=all_failed, live_tail=all_tail)
+        results.append(row)
+        print(f"{m['id']:6} {m['prop']:4} {status:12} P0[{p0_tail}] live[{all_tail}]  {m['desc']}")
+        shutil.rmtree(dst)
+    (work / "mutants.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

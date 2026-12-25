@@ -1,0 +1,41 @@
+# 빌드 컨텍스트에 런타임 입력을 포함한다.
+*
+!pyproject.toml
+!gateway/
+!adapters/
+!fixtures/
+!policies/
+!scripts/
+scripts/*
+!scripts/endpoint_watch.py
+!scripts/mcp_http_smoke.py
+!scripts/smoke_container.sh
+
+# 소스와 픽스처에서 가상환경, 캐시, Git 메타데이터를 제외한다.
+**/.venv
+**/venv
+**/env
+**/ENV
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.git
+
+# 비밀 파일과 로컬 설정을 제외한다. 데모 키는 JSON 픽스처로 포함한다.
+**/.env
+**/.env.*
+**/.netrc
+**/.pypirc
+**/.npmrc
+**/.ssh
+**/*.pem
+**/*.p12
+**/*.pfx
+**/id_rsa*
+**/id_ed25519*
+**/credentials.json
+**/secrets
+**/*.secret
+**/*.key

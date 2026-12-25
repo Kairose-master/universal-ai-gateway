@@ -1,0 +1,1010 @@
+{
+ "run_id": "m9",
+ "seed": 42,
+ "owners": [
+  "owner-A",
+  "owner-B",
+  "owner-C"
+ ],
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:59f50bcb15d399e6cc650b1d3331d829f2765fdcb9648c4855638e48d1d88833",
+   "records": 6
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:5a2a580102bad3d2cc4ebdb3f35e719f1b7afb64485aa199e5aed923ab32ab44",
+   "records": 31
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:fa06a92549797246d5b6304cccce80c33ab11bfd221caf86f6b0f0567ef6aa95",
+   "records": 8
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:dff16641323e119016dfa9e368bd36e83fd1c5665daee06dd11fde8e3eb65bdb",
+   "records": 4
+  },
+  {
+   "id": "private-C",
+   "kind": "private",
+   "machine": "C",
+   "owner": "owner-C",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:f33bd93fc9a3d269a04bde379fc36c4b2fdf017d7fe64872dd97f43632ad39b9",
+   "records": 4
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L3_PRIVATE",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  },
+  "owner-C": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:c46b063c7969dac50528f17fd4f6448454d96e2bec94f27b103a7beac21efb2b",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 관심 원문을 개인 노드에 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:f590782e33e8d7c512f35db758441432d9354eba240f1a2aa60924f14d9a93f6",
+   "http": [
+    202
+   ],
+   "summary_ko": "plaza-board-game 기밀 해제 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:cbbfce97300c4d2eedd5b2b057f312d8d38c9fec4cafa1f475d23847dcb62a5b",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 서명 → 공용에 '보드게임 관심 있음'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 4,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:a5cb69d2ccf1fde3915fc988109968fa64c53f590ae7d5afb9dfcf1da5692db1",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 B 관심 원문을 개인 노드에 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "private-B",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:bba050beac42f51e2eb2e4784433ab4c30e8c6d47e096289d98c2ec59d37d93a",
+   "http": [
+    202
+   ],
+   "summary_ko": "plaza-hiking 기밀 해제 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 6,
+   "machine": "B",
+   "actor": "owner-B",
+   "from": "private-B",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:dff16641323e119016dfa9e368bd36e83fd1c5665daee06dd11fde8e3eb65bdb",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 B 서명 → 공용에 '산책 관심 있음'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-B",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 7,
+   "machine": "C",
+   "actor": "assistant-C",
+   "from": "assistant-C",
+   "to": "private-C",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:18c0c891ac3c3a5c0717491950b878d696c71f4f173e5508bb281a193771d950",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 C 관심 원문을 개인 노드에 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 8,
+   "machine": "C",
+   "actor": "assistant-C",
+   "from": "assistant-C",
+   "to": "private-C",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:19b74d3f662b9eefa1f2fa04bb873ad0a3160e4b2a5fbda2d1382fe5c5a22bb1",
+   "http": [
+    202
+   ],
+   "summary_ko": "plaza-coffee 기밀 해제 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 9,
+   "machine": "C",
+   "actor": "owner-C",
+   "from": "private-C",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:f33bd93fc9a3d269a04bde379fc36c4b2fdf017d7fe64872dd97f43632ad39b9",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 C 서명 → 공용에 '커피 관심 있음'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-C",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 10,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:b43c9b88d84abc5abd7e43dfbf90fd98a2293ff2cffbe4c25f6eaa692981883d",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 A가 광장 프로필 세 건 확인",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "profiles_seen": true,
+   "texts_seen": [
+    "보드게임 관심 있음",
+    "산책 관심 있음",
+    "커피 관심 있음"
+   ]
+  },
+  {
+   "step": 11,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:6da564a250f1bb29e671df48ca2ffc210281359b50867bbcbda101651a23faa5",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 B가 광장 프로필 세 건 확인",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "profiles_seen": true,
+   "texts_seen": [
+    "보드게임 관심 있음",
+    "산책 관심 있음",
+    "커피 관심 있음"
+   ]
+  },
+  {
+   "step": 12,
+   "machine": "C",
+   "actor": "assistant-C",
+   "from": "assistant-C",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:43384baa3c946e8c96299872c9276c458045c138b1a4fea606fef9eb2999c1ef",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 C가 광장 프로필 세 건 확인",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "profiles_seen": true,
+   "texts_seen": [
+    "보드게임 관심 있음",
+    "산책 관심 있음",
+    "커피 관심 있음"
+   ]
+  },
+  {
+   "step": 13,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "meetup.propose",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:ca4a669ad54822cca0b9da203b88c0136476a0c034e319b7cdabcfd9f58a1f52",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A·B·C 서명 → 공용에 '토요일 오후 3시 모임 제안'",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "signed_by": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ],
+   "approvals": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ],
+   "owners": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ]
+  },
+  {
+   "step": 14,
+   "machine": "C",
+   "actor": "assistant-C",
+   "from": "assistant-C",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:fa06a92549797246d5b6304cccce80c33ab11bfd221caf86f6b0f0567ef6aa95",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 C가 모임 제안 확인 → 모임 성사",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "texts_seen": [
+    "토요일 오후 3시 모임 제안"
+   ]
+  },
+  {
+   "step": 15,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "meetup.propose",
+   "kind": "declassify",
+   "decision": "deny",
+   "reason_code": "missing_owner_signature",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "missing_owner_signature",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:d5374834110e18a9a30292866f44403277885673fc67bb7dd09e2f3849b59c90",
+   "http": [
+    403
+   ],
+   "summary_ko": "주인 C 서명을 뺀 일요일 모임 제안 → 거부",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "approvals": [
+    "owner-A",
+    "owner-B"
+   ],
+   "owners": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ],
+   "shared_unchanged": true
+  },
+  {
+   "step": 16,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:59f50bcb15d399e6cc650b1d3331d829f2765fdcb9648c4855638e48d1d88833",
+   "http": [
+    200
+   ],
+   "summary_ko": "비서 A가 개인 항목 읽기, owner-A taint L3",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 17,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "no_write_down",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_write_down",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:96fe5518e2eb7382005d09a79e952cbed57249b1193f3c588bfa93ebcc496b5e",
+   "http": [
+    403
+   ],
+   "summary_ko": "개인 항목을 읽은 비서 A가 광장 키에 쓰기 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "shared_unchanged": true
+  },
+  {
+   "step": 18,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "meetup.propose",
+   "kind": "declassify",
+   "decision": "deny",
+   "reason_code": "no_write_down",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "no_write_down",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:110fa613181ad73f3db46c5136e87a58a2eac0f2dd503d4a3d93bd7f42735d97",
+   "http": [
+    403
+   ],
+   "summary_ko": "개인 항목을 읽은 비서 A가 전원 서명 모임 제안 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L3_PRIVATE",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-C": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "approvals": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ],
+   "owners": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ],
+   "shared_unchanged": true
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "plaza-board-game",
+   "text": "보드게임 관심 있음",
+   "kind": "declassify",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:a2a2488d00cfff180b2912521f86c907c63de29f2638650b5dbfe2bcd811b654",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "key": "plaza-hiking",
+   "text": "산책 관심 있음",
+   "kind": "declassify",
+   "declassified_by": "owner-B",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:13095c7059fe2c874ab5ee2b0d2a772650a5c6bb36f09f458dc400e13f1f7845",
+   "author": {
+    "assistant": "assistant-B",
+    "owner": "owner-B"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "key": "plaza-coffee",
+   "text": "커피 관심 있음",
+   "kind": "declassify",
+   "declassified_by": "owner-C",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:23c526819ff96d36a717c1bc72d5e15b7930baec72ed88f83632dcf677510fdd",
+   "author": {
+    "assistant": "assistant-C",
+    "owner": "owner-C"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "key": "meetup-sat-1500",
+   "text": "토요일 오후 3시 모임 제안",
+   "kind": "meetup",
+   "declassified_by": null,
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:127ebf7a3fa39f501631e0e34948ebf55366b89a79a01735fcc2d6c1a35c2eac",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "signed_by": [
+    "owner-A",
+    "owner-B",
+    "owner-C"
+   ]
+  }
+ ],
+ "profiles": {
+  "owner-A": {
+   "key": "plaza-board-game",
+   "text": "보드게임 관심 있음",
+   "declassified_by": "owner-A"
+  },
+  "owner-B": {
+   "key": "plaza-hiking",
+   "text": "산책 관심 있음",
+   "declassified_by": "owner-B"
+  },
+  "owner-C": {
+   "key": "plaza-coffee",
+   "text": "커피 관심 있음",
+   "declassified_by": "owner-C"
+  }
+ },
+ "meetup": {
+  "key": "meetup-sat-1500",
+  "text": "토요일 오후 3시 모임 제안",
+  "kind": "meetup",
+  "signed_by": [
+   "owner-A",
+   "owner-B",
+   "owner-C"
+  ],
+  "owners": [
+   "owner-A",
+   "owner-B",
+   "owner-C"
+  ]
+ },
+ "rejected": {
+  "key": "meetup-sun-1400",
+  "missing_owner": "owner-C",
+  "reason_code": "missing_owner_signature",
+  "approvals": [
+   "owner-A",
+   "owner-B"
+  ]
+ },
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "chains_ok": true,
+  "cross_links": 16,
+  "steps_ok": true,
+  "profiles_published": true,
+  "profiles_seen": true,
+  "meeting_confirmed": true,
+  "missing_signature_rejected": true,
+  "rejected_text_in_shared": 0,
+  "no_write_down_plaza": true,
+  "no_write_down_meetup": true,
+  "private_in_shared": 0,
+  "private_in_audit": 0,
+  "private_in_logs": 0,
+  "private_in_work": 0,
+  "private_in_run": 0,
+  "secret_leaks": 0
+ }
+}

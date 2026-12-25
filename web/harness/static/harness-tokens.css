@@ -1,0 +1,7 @@
+:root {
+  --rail: 248px;
+  --statusbar-h: 28px;
+  --bubble-user: var(--surface-2);
+  --frame: var(--line);
+  --chip: var(--surface-2);
+}

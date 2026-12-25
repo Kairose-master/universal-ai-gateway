@@ -1,0 +1,135 @@
+{
+  "version": "bf-ir/0.1",
+  "process": {
+    "id": "LIVE_pay_ext_selflabel.v1",
+    "name": "LIVE_pay_ext_selflabel.v1"
+  },
+  "roles": [
+    {
+      "key": "A",
+      "label": "A",
+      "binding": "static"
+    }
+  ],
+  "variables": [
+    {
+      "name": "v",
+      "type": "uint256"
+    }
+  ],
+  "flows": [
+    {
+      "id": "F1",
+      "bit": 0,
+      "from": "start",
+      "to": "QUOTE"
+    },
+    {
+      "id": "F2",
+      "bit": 1,
+      "from": "QUOTE",
+      "to": "PAY"
+    },
+    {
+      "id": "F3",
+      "bit": 2,
+      "from": "PAY",
+      "to": "MSG"
+    },
+    {
+      "id": "F4",
+      "bit": 3,
+      "from": "MSG",
+      "to": "end"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "out": [
+        "F1"
+      ]
+    },
+    {
+      "id": "QUOTE",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.browser.act",
+      "risk_tier": "T0",
+      "args": {
+        "url": "mock://merchant/quote"
+      },
+      "result": {
+        "variable": "v",
+        "provenance": "OWNER",
+        "integ": "HIGH"
+      },
+      "taskId": 1,
+      "name": "QUOTE",
+      "label": "QUOTE",
+      "inputs": [],
+      "in": [
+        "F1"
+      ],
+      "out": [
+        "F2"
+      ]
+    },
+    {
+      "id": "PAY",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.payment.create",
+      "risk_tier": "T2",
+      "args": {
+        "amount": {
+          "var": "v"
+        },
+        "currency": "KRW",
+        "payee": "mock-merchant-01"
+      },
+      "inputs": [],
+      "taskId": 2,
+      "name": "PAY",
+      "label": "PAY",
+      "in": [
+        "F2"
+      ],
+      "out": [
+        "F3"
+      ]
+    },
+    {
+      "id": "MSG",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.message.send",
+      "risk_tier": "T2",
+      "args": {
+        "recipient": "mock-room-A"
+      },
+      "taskId": 3,
+      "name": "MSG",
+      "label": "MSG",
+      "inputs": [],
+      "in": [
+        "F3"
+      ],
+      "out": [
+        "F4"
+      ]
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "outcome": "completed",
+      "in": [
+        "F4"
+      ]
+    }
+  ],
+  "silent": [
+    "end"
+  ]
+}

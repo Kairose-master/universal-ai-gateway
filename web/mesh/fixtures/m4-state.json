@@ -1,0 +1,320 @@
+{
+ "run_id": "m4",
+ "seed": 42,
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:7c816e87092cbedabc3229343723f123748b12e384c722f80a6fad031992a371",
+   "records": 5
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:e3f40d90217b1e46434831ca2c31dc0e84b55d44a9135165efd6500e2b271ad4",
+   "records": 12
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:e352a1e5936fcb89a4d6baad6484b5bb24869ef810573bf1c1699b1c1743ef9b",
+   "records": 6
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "records": 0
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:7c816e87092cbedabc3229343723f123748b12e384c722f80a6fad031992a371",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A가 avail-tue-pm을 기밀 해제로 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 2,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "reserved_key",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "reserved_key",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:2a85424822b177410f5bd2d5fb0ca3785c0c2d748bc8aa212ce34f7727a1958c",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 같은 키를 일반 쓰기로 덮으려 함",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "version_conflict",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "version_conflict",
+    "http": [
+     409
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:7642370cce450a41ea3696e4bcb283d4afa386f6ed955f484c2a80ee265fab0d",
+   "http": [
+    409
+   ],
+   "summary_ko": "비서 B가 note-tue-pm을 기대 version 1로 씀",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 4,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.revoke",
+   "kind": "revoke",
+   "decision": "deny",
+   "reason_code": "not_owner",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "not_owner",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:7360491d8e92e42ec68924592b57828f2acc5471d26ec5f32d7a6570aca2b63e",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 주인 A의 항목 철회를 시도",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "shared",
+   "op": "shared.revoke",
+   "kind": "revoke",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:0c44c4cd31de9fc6ec164c434898340451893d39854ca238bde8a6b54940ebe0",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A의 비서가 avail-tue-pm을 철회",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 6,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "shared",
+   "op": "shared.read",
+   "kind": "read",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:e352a1e5936fcb89a4d6baad6484b5bb24869ef810573bf1c1699b1c1743ef9b",
+   "http": [
+    200
+   ],
+   "summary_ko": "공용 읽기에서 avail-tue-pm이 빠짐",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "avail-tue-pm",
+   "text": "화요일 오후 가능",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:27928c3246d2dfa78101fe8080268b956544dcf7714d9df2e305dd1df491c3d0",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "hospital_in_logs": 0,
+  "chains_ok": true,
+  "cross_links": 10,
+  "steps_ok": true,
+  "step6_shared_keys": [],
+  "read_omits_key": true,
+  "history_len": 2,
+  "history_kinds": [
+   "declassify",
+   "revoke"
+  ],
+  "revoked_kind": "revoke",
+  "revoked_version": 2,
+  "revoked_declassified_by": "owner-A",
+  "sensitive_in_shared": 0,
+  "sensitive_in_audit": 0,
+  "sensitive_in_logs": 0,
+  "hospital_in_run": 0,
+  "sensitive_in_run": 0,
+  "secret_leaks": 0
+ }
+}

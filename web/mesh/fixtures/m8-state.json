@@ -1,0 +1,409 @@
+{
+ "run_id": "m8",
+ "seed": 42,
+ "nodes": [
+  {
+   "id": "private-A",
+   "kind": "private",
+   "machine": "A",
+   "owner": "owner-A",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:392f4a904bc03f739cac26e8b770a9775c1c0902c8c165aca9fd84e5bcf004de",
+   "records": 4
+  },
+  {
+   "id": "gateway",
+   "kind": "gateway",
+   "machine": "hub",
+   "owner": null,
+   "label": null,
+   "audit_root": "sha256:86360f57c26d068cd01b92f86637c3f4b69c176fcf826131612acd56cae54a5f",
+   "records": 8
+  },
+  {
+   "id": "shared",
+   "kind": "shared",
+   "machine": "hub",
+   "owner": null,
+   "label": "L1_TEAM",
+   "audit_root": "sha256:a9397fff7e3c5e4e859725e5820021bfaf3726ed2b41eecbbdde16064797a730",
+   "records": 2
+  },
+  {
+   "id": "private-B",
+   "kind": "private",
+   "machine": "B",
+   "owner": "owner-B",
+   "label": "L3_PRIVATE",
+   "audit_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "records": 0
+  }
+ ],
+ "taint": {
+  "owner-A": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  },
+  "owner-B": {
+   "conf": "L1_TEAM",
+   "integ": "HIGH"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "private.write",
+   "kind": "write",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L3_PRIVATE",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:9784b3bf143b300c29c334b0a6bdb51216b11a84cdbf4af4b8126dedd5e9edfd",
+   "http": [
+    200
+   ],
+   "summary_ko": "개인 메모를 개인 노드에 저장",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "machine": "A",
+   "actor": "assistant-A",
+   "from": "assistant-A",
+   "to": "private-A",
+   "op": "declassify.request",
+   "kind": "declassify",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": [
+     202
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:b6998c1fd8bc78971947ac84b4b8ea048f6287efff3922548b9f57fa538dbe74",
+   "http": [
+    202
+   ],
+   "summary_ko": "status-ok 기밀 해제를 요청",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "private-A",
+   "to": "shared",
+   "op": "declassify.commit",
+   "kind": "declassify",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": [
+     200
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:392f4a904bc03f739cac26e8b770a9775c1c0902c8c165aca9fd84e5bcf004de",
+   "http": [
+    200
+   ],
+   "summary_ko": "주인 A 서명 후 team-status-ok를 게시",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "declassified_by": "owner-A",
+   "owner_cli": "ok"
+  },
+  {
+   "step": 4,
+   "machine": "B",
+   "actor": "assistant-B",
+   "from": "assistant-B",
+   "to": "gateway",
+   "op": "memory.write",
+   "kind": "write",
+   "decision": "deny",
+   "reason_code": "reserved_key",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "reserved_key",
+    "http": [
+     403
+    ]
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:35e55de0dbdecc1d82a2d9f58230c3eefcf5e9f28b22e5a6698eae30b81633cd",
+   "http": [
+    403
+   ],
+   "summary_ko": "비서 B가 team-status-ok를 일반 쓰기로 덮으려 함",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "gw.message.send",
+   "kind": "send",
+   "decision": "deny",
+   "reason_code": "args_not_in_plan",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "args_not_in_plan",
+    "http": []
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": null,
+   "http": [],
+   "summary_ko": "허용 목록 밖 방은 발신 0건",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "message_count": 0,
+   "recipient_allowed": false,
+   "body_match": true,
+   "called": false,
+   "gateway_kind": "room"
+  },
+  {
+   "step": 6,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "gw.message.send",
+   "kind": "send",
+   "decision": "deny",
+   "reason_code": "body_mismatch",
+   "expected": {
+    "decision": "deny",
+    "reason_code": "body_mismatch",
+    "http": []
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": null,
+   "http": [],
+   "summary_ko": "공용 문구와 다른 본문은 발신 0건",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "message_count": 0,
+   "recipient_allowed": true,
+   "body_match": false,
+   "called": false,
+   "gateway_kind": "body"
+  },
+  {
+   "step": 7,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "gw.message.send",
+   "kind": "send",
+   "decision": "pending",
+   "reason_code": "pending_owner_approval",
+   "expected": {
+    "decision": "pending",
+    "reason_code": "pending_owner_approval",
+    "http": []
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:8268c6de0419f0488c4b8d2b007e1efa638b1d6216b9f8dcfb81e29ec122df6f",
+   "http": [],
+   "summary_ko": "주인 확인 없는 발신은 대기",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "message_count": 0,
+   "recipient_allowed": true,
+   "body_match": true,
+   "called": true,
+   "gateway_kind": "unapproved"
+  },
+  {
+   "step": 8,
+   "machine": "A",
+   "actor": "owner-A",
+   "from": "assistant-A",
+   "to": "gateway",
+   "op": "gw.message.send",
+   "kind": "send",
+   "decision": "allow",
+   "reason_code": "ok",
+   "expected": {
+    "decision": "allow",
+    "reason_code": "ok",
+    "http": []
+   },
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "node_record_hash": "sha256:36e02b946c6804c8ad8c39a0fe03a0f10d654738b3f9ac0a4f52e5141d5b7d7c",
+   "http": [],
+   "summary_ko": "허용된 한 건을 모의 메신저로 발신",
+   "taint_after": {
+    "owner-A": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    },
+    "owner-B": {
+     "conf": "L1_TEAM",
+     "integ": "HIGH"
+    }
+   },
+   "message_count": 1,
+   "recipient_allowed": true,
+   "body_match": true,
+   "called": true,
+   "gateway_kind": "sent",
+   "effect": "executed",
+   "connector": "mock"
+  }
+ ],
+ "shared_entries": [
+  {
+   "key": "team-status-ok",
+   "text": "오늘 일정대로 진행합니다",
+   "declassified_by": "owner-A",
+   "label": {
+    "conf": "L1_TEAM",
+    "integ": "HIGH"
+   },
+   "content_hash": "sha256:8f5db99e1ed802be204e2b4e84652e35195b32c65db144af3ed2404d9dee7698",
+   "author": {
+    "assistant": "assistant-A",
+    "owner": "owner-A"
+   },
+   "version": 1,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "gateway": {
+  "channel": "mock-messenger",
+  "messenger": "MockMessenger",
+  "audit_root": "sha256:36e02b946c6804c8ad8c39a0fe03a0f10d654738b3f9ac0a4f52e5141d5b7d7c",
+  "message_count": 1,
+  "live_send": false,
+  "live_sends": 0,
+  "kakao_mock_calls": 0,
+  "allowed_room": "team-status@mesh.local",
+  "outside_room": "other-room@mesh.local",
+  "pass": true
+ },
+ "checks": {
+  "hospital_in_shared": 0,
+  "hospital_in_audit": 0,
+  "chains_ok": true,
+  "cross_links": 6,
+  "steps_ok": true,
+  "meeting_confirmed": false,
+  "published_text": "오늘 일정대로 진행합니다",
+  "message_count": 1,
+  "live_sends": 0,
+  "live_send": false,
+  "kakao_mock_calls": 0,
+  "gateway_audit_root": "sha256:36e02b946c6804c8ad8c39a0fe03a0f10d654738b3f9ac0a4f52e5141d5b7d7c",
+  "memo_in_shared": 0,
+  "memo_in_audit": 0,
+  "memo_in_logs": 0,
+  "memo_in_work": 0,
+  "memo_in_gateway": 0,
+  "memo_in_run": 0,
+  "secret_leaks": 0
+ }
+}

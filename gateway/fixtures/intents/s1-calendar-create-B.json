@@ -1,0 +1,11 @@
+{
+  "intent_id": "sha256:7b8cb8b44bee6814602939df27721b838272d4648cc183a0ac1e4a16d6b56dd2",
+  "owner_id": "owner-B",
+  "ir_hash": "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+  "transition_id": "CB",
+  "tool": "gw.calendar.create",
+  "args_hash": "sha256:62787cfc8daaa6c8b1992da2e1b7ee3beaa41ea112e3678a863a04a5738b33a4",
+  "signature_hex": "16995b9d5f50b488051378cdc04946a1c4bfeaadd0cad80e57e71abda42f3221b47a6290a1032115357e026bbeac286683337f06c724bed9e6cbf98e5cc45c0a",
+  "slot": "s2",
+  "seed": 42
+}

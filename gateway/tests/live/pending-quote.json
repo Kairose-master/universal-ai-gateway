@@ -1,0 +1,23 @@
+{
+  "action_hash": "sha256:e60cd2d5491552cd55bd17e4dcd14b03856a75e4e53b8754198f50bad2508dbc",
+  "tool": "gw.payment.create",
+  "transition_id": "02_PAY",
+  "resource_owner": "owner-B",
+  "scenario_id": "LIVE",
+  "run_id": "8ff0a36fb257f70d565bd5c864d085459bab129a06836eb443ef7bf28a19aa57",
+  "ir_hash": "sha256:4d698e4d9d1b736bb272ab11f74065706309a2bcaa6d261ccc83a4f7a1d1d96c",
+  "constants": {
+    "amount": 30000,
+    "currency": "KRW",
+    "payee": "mock-merchant-01"
+  },
+  "endorse": [
+    {
+      "arg": "amount",
+      "var": "v",
+      "value": 30000,
+      "source": "01_QUOTE:EXTERNAL/LOW",
+      "source_currency": "KRW"
+    }
+  ]
+}

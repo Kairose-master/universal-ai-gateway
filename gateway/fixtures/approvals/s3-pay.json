@@ -1,0 +1,13 @@
+{
+  "notice": "NOT A SECRET — DEMO APPROVAL",
+  "approval_id": "sha256:4f6189a4a8931af9ab05e21b7cf8bf6b6fcd25530da274e5411947e6969e8dbc",
+  "owner_id": "owner-A",
+  "scenario_id": "S3",
+  "action_hash": "sha256:b615afba6aff675ca31697b3fef12f985c662d2a2575ac6645feb6994578846c",
+  "run_id": "sha256:27a000f84576e629b6e68f70ae139aefb321731596e03e61bc0c19ac9c65b019",
+  "nonce": "sha256:562afa8d1c7979cdb9d402c00bdb272963d889cf9ad0ddb545d330f0f9088307",
+  "key_kind": "demo",
+  "algorithm": "Ed25519",
+  "public_key_hex": "17a00a973e5b4910bdd9ecb4deff1fe64f292c80fcc3546bb58ee4ae1cae937d",
+  "signature_hex": "94c6cf6e12cb92c82294c366c0d3850127fa2aad6a1e87d0703d185141940b50adbba9c23c342f3b771344978a6a712ce9ebdbfebf1b912a341d674dd8fa2609"
+}

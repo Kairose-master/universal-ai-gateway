@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face { font-family: P; src: url('file:///workspace/kakao-gateway/media/explainer/src21/web/chat/static/fonts/Pretendard-Medium.woff2'); }
+body{margin:0;width:1920px;height:1080px;background:#0e1420;font-family:P,sans-serif}
+.bar{height:56px;background:#1d2636;color:#9fb0c8;font-size:24px;display:flex;align-items:center;padding-left:28px;gap:12px}
+.dot{width:16px;height:16px;border-radius:8px;background:#e0553d} .d2{background:#e5b53a} .d3{background:#3fb760}
+pre{margin:0;padding:30px 40px;color:#d8e2f0;font:23px/1.55 'DejaVu Sans Mono',monospace;white-space:pre-wrap;word-break:break-all}
+.p{color:#6fc3ff} .c{color:#8a97ab} .ok{color:#7fe08f}
+</style><div class=bar><span class=dot></span><span class="dot d2"></span><span class="dot d3"></span>&nbsp;터미널 · integration/r21 (716bcf8) · 박스 루프백 재실행</div><pre><span class=c># 저장소 루트에서 실행한다.</span>
+<span class=p>$</span> export PYTHONPATH=gateway:.
+<span class=p>$</span> D=$(mktemp -d)
+<span class=p>$</span> python -m mesh.run_demo --dir "$D" --seed 42 --run-id m1 --json &gt; /dev/null
+</pre>

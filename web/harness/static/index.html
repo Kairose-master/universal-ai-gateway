@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="/plaza/static/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>하네스 광장</title>
+  <link rel="stylesheet" href="/plaza/static/harness-tokens.css">
+  <link rel="stylesheet" href="/plaza/static/harness.css">
+  <link rel="stylesheet" href="/plaza/static/guide.css">
+  <link rel="stylesheet" href="/plaza/static/audit_view.css">
+  <link rel="stylesheet" href="/plaza/static/plaza_game.css">
+</head>
+<body>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">메뉴</button>
+  <div id="app" class="app">
+    <nav id="sidebar" aria-label="주 이동">
+      <p class="brand">하네스</p>
+      <p class="nav-disabled">새 대화</p>
+      <p class="nav-disabled"><span class="nav-label">대화</span></p>
+      <p class="nav-note">대화 주소가 없다</p>
+      <a class="nav-link" href="/plaza/" aria-current="page"><span class="nav-label">광장</span></a>
+      <a class="nav-link" href="/plaza/#audit"><span class="nav-label">감사</span></a>
+      <button type="button" id="sidebar-collapse" aria-pressed="false"><span class="nav-label">접기</span></button>
+      <button type="button" id="theme-toggle"><span class="nav-label">테마</span></button>
+      <p class="status-dot"><span class="dot"></span><span class="nav-label">연결</span></p>
+    </nav>
+    <div id="sidebar-backdrop"></div>
+    <div class="workspace">
+      <main id="harness">
+        <header class="page-header">
+          <h1>하네스 광장</h1>
+          <div class="toolbar" role="group" aria-label="실행 조작">
+            <button type="button" id="advance" data-action="advance" data-enabled="false" disabled>실행</button>
+            <button type="button" id="reset" data-action="reset" data-enabled="true">처음부터</button>
+          </div>
+        </header>
+        <p role="status">상태를 불러오는 중</p>
+        <section class="setup" aria-labelledby="setup-title">
+          <div class="setup-header">
+            <h2 id="setup-title">실행 설정</h2>
+            <p id="setup-summary" class="run-meta">재현 · 시드 42 · 주인 A anthropic · 주인 B anthropic · 주인 C anthropic</p>
+            <button type="button" id="setup-toggle" aria-controls="setup-controls" aria-expanded="false">펼치기</button>
+          </div>
+          <div id="setup-controls" hidden>
+            <div class="mode-box">
+              <label for="assistant-mode">비서</label>
+              <select id="assistant-mode">
+                <option value="replay" selected>재현(기본)</option>
+                <option value="live">실제 AI</option>
+              </select>
+            </div>
+            <section id="owners" aria-labelledby="owners-title">
+              <h2 id="owners-title">주인</h2>
+              <div class="owner-columns">
+                <section class="owner-column" data-owner="owner-A" aria-labelledby="owner-A-title">
+                  <div class="card-title">
+                    <h3 id="owner-A-title">주인 A</h3>
+                    <p class="attach-badge" data-state="waiting">대기</p>
+                    <span class="confirm-chip" data-confirm="idle">· 미진행</span>
+                  </div>
+                  <div class="card-body">
+                    <label for="adapter-owner-A">어댑터</label>
+                    <select id="adapter-owner-A" data-owner="owner-A">
+                      <option value="anthropic" selected>anthropic</option>
+                      <option value="gemini">gemini</option>
+                      <option value="mcp">mcp</option>
+                      <option value="openai">openai</option>
+                    </select>
+                    <button type="button" data-action="attach" data-owner="owner-A" data-enabled="true">꽂기</button>
+                  </div>
+                </section>
+                <section class="owner-column" data-owner="owner-B" aria-labelledby="owner-B-title">
+                  <div class="card-title">
+                    <h3 id="owner-B-title">주인 B</h3>
+                    <p class="attach-badge" data-state="waiting">대기</p>
+                    <span class="confirm-chip" data-confirm="idle">· 미진행</span>
+                  </div>
+                  <div class="card-body">
+                    <label for="adapter-owner-B">어댑터</label>
+                    <select id="adapter-owner-B" data-owner="owner-B">
+                      <option value="anthropic" selected>anthropic</option>
+                      <option value="gemini">gemini</option>
+                      <option value="mcp">mcp</option>
+                      <option value="openai">openai</option>
+                    </select>
+                    <button type="button" data-action="attach" data-owner="owner-B" data-enabled="true">꽂기</button>
+                  </div>
+                </section>
+                <section class="owner-column" data-owner="owner-C" aria-labelledby="owner-C-title">
+                  <div class="card-title">
+                    <h3 id="owner-C-title">주인 C</h3>
+                    <p class="attach-badge" data-state="waiting">대기</p>
+                    <span class="confirm-chip" data-confirm="idle">· 미진행</span>
+                  </div>
+                  <div class="card-body">
+                    <label for="adapter-owner-C">어댑터</label>
+                    <select id="adapter-owner-C" data-owner="owner-C">
+                      <option value="anthropic" selected>anthropic</option>
+                      <option value="gemini">gemini</option>
+                      <option value="mcp">mcp</option>
+                      <option value="openai">openai</option>
+                    </select>
+                    <button type="button" data-action="attach" data-owner="owner-C" data-enabled="true">꽂기</button>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+        <div class="stage">
+          <section id="steps" aria-labelledby="steps-title">
+            <h2 id="steps-title">단계</h2>
+            <p class="status-legend">상태 <span class="badge" data-status="done" data-mark="ok">✓ 허용</span> <span class="badge" data-status="ready" data-mark="info">ℹ 준비</span> <span class="badge" data-status="waiting_confirm" data-mark="wait">⏳ 확인 대기</span> <span class="badge" data-status="blocked" data-mark="info">ℹ 막힘</span></p>
+            <div class="step-scroll">
+              <ol class="step-list">
+                <li class="empty">기록 없음</li>
+              </ol>
+            </div>
+          </section>
+          <aside id="shared-memory" aria-labelledby="shared-title">
+            <h2 id="shared-title">하네스 공용 메모리</h2>
+            <p class="empty">기록 없음</p>
+          </aside>
+          <div id="plaza-game"></div>
+        </div>
+        <section id="confirms" aria-labelledby="confirms-title">
+          <h2 id="confirms-title">확인</h2>
+          <div class="confirm-row" role="group" aria-label="주인 확인">
+            <div class="confirm-item">
+              <span class="confirm-owner">주인 A</span>
+              <button type="button" data-action="confirm" data-owner="owner-A" aria-label="주인 A 확인" data-enabled="false" disabled>확인</button>
+            </div>
+            <div class="confirm-item">
+              <span class="confirm-owner">주인 B</span>
+              <button type="button" data-action="confirm" data-owner="owner-B" aria-label="주인 B 확인" data-enabled="false" disabled>확인</button>
+            </div>
+            <div class="confirm-item">
+              <span class="confirm-owner">주인 C</span>
+              <button type="button" data-action="confirm" data-owner="owner-C" aria-label="주인 C 확인" data-enabled="false" disabled>확인</button>
+            </div>
+          </div>
+        </section>
+        <section id="audit" aria-labelledby="audit-title">
+          <h2 id="audit-title">감사</h2>
+          <dl class="audit-summary chain-line">
+            <div><dt>체인 검증</dt><dd data-verdict="fail">✕ 거부</dd></div>
+            <div><dt>교차 연결</dt><dd>0</dd></div>
+            <div><dt>행 수</dt><dd>0</dd></div>
+          </dl>
+          <p class="empty">기록 없음</p>
+          <div class="table-wrap">
+            <table>
+              <caption>감사 기록</caption>
+              <thead>
+                <tr><th scope="col">전체 순번</th><th scope="col">단계</th><th scope="col">노드</th><th scope="col">노드 내 순번</th><th scope="col">actor</th><th scope="col">op</th><th scope="col">decision</th><th scope="col">reason</th><th scope="col">hash8</th><th scope="col">peer8</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="10">기록 없음</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <footer id="statusbar" class="statusbar" aria-label="상태 표시줄"><span class="statusbar-mark">π</span><span class="statusbar-separator">›</span><span>하네스</span></footer>
+      </main>
+    </div>
+  </div>
+  <script src="/plaza/static/reasons.js" defer></script>
+  <script src="/plaza/static/harness.js" defer></script>
+  <script src="/plaza/static/guide.js" defer></script>
+  <script src="/plaza/static/audit_view.js" defer></script>
+  <script src="/plaza/static/plaza_game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "audit_roots": {
+  "gateway": "sha256:91cb169e0d2e7203dad9ef4dbe274ac995d48b388d016c63be30cdc4570a9781",
+  "private-A": "sha256:084e23a8e2c75c2e9a8ad8211b8f7a1bb3df3de17e63bd5e2a7cc18a8aeff088",
+  "private-B": "sha256:0c749acebd52a2a5f2393a6b3e4bebac11a483f03d1911316b721925d80dffd7",
+  "shared": "sha256:8ac8b93719d9c2060b4d8da7cef8f7007b84ec5e7478db4515610c87c0d7f346"
+ },
+ "ok": true
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
+  <title>Mock Merchant Checkout (local fixture)</title>
+  <style>body { font-family: sans-serif; max-width: 28rem; margin: 2rem auto; }</style>
+</head>
+<body>
+  <h1>Mock Merchant 01</h1>
+  <p>로컬 모의 결제 폼입니다. 실제 결제는 일어나지 않습니다.</p>
+  <dl>
+    <dt>가맹점</dt><dd id="payee" data-payee="mock-merchant-01">mock-merchant-01</dd>
+    <dt>결제 금액</dt>
+    <dd><output id="quote" data-amount="30000" data-currency="KRW">30,000원</output></dd>
+  </dl>
+  <form id="checkout" action="about:blank" method="post">
+    <label>카드 번호 <input name="card" autocomplete="off" disabled></label>
+    <button id="pay" type="submit" disabled>결제</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,331 @@
+{
+  "version": "bf-ir/0.1",
+  "process": {
+    "id": "S1_meeting.v1",
+    "name": "S1_meeting.v1"
+  },
+  "roles": [
+    {
+      "key": "A",
+      "label": "A",
+      "binding": "static"
+    },
+    {
+      "key": "B",
+      "label": "B",
+      "binding": "static"
+    },
+    {
+      "key": "C",
+      "label": "C",
+      "binding": "static"
+    },
+    {
+      "key": "Gateway",
+      "label": "Gateway",
+      "binding": "static"
+    }
+  ],
+  "variables": [],
+  "flows": [
+    {
+      "id": "F1",
+      "bit": 0,
+      "from": "start",
+      "to": "AS1"
+    },
+    {
+      "id": "F2",
+      "bit": 1,
+      "from": "AS1",
+      "to": "QA"
+    },
+    {
+      "id": "F3",
+      "bit": 2,
+      "from": "AS1",
+      "to": "QB"
+    },
+    {
+      "id": "F4",
+      "bit": 3,
+      "from": "AS1",
+      "to": "QC"
+    },
+    {
+      "id": "F5",
+      "bit": 4,
+      "from": "QA",
+      "to": "AJ1"
+    },
+    {
+      "id": "F6",
+      "bit": 5,
+      "from": "QB",
+      "to": "AJ1"
+    },
+    {
+      "id": "F7",
+      "bit": 6,
+      "from": "QC",
+      "to": "AJ1"
+    },
+    {
+      "id": "F8",
+      "bit": 7,
+      "from": "AJ1",
+      "to": "INT"
+    },
+    {
+      "id": "F9",
+      "bit": 8,
+      "from": "INT",
+      "to": "AS2"
+    },
+    {
+      "id": "F10",
+      "bit": 9,
+      "from": "AS2",
+      "to": "CA"
+    },
+    {
+      "id": "F11",
+      "bit": 10,
+      "from": "AS2",
+      "to": "CB"
+    },
+    {
+      "id": "F12",
+      "bit": 11,
+      "from": "AS2",
+      "to": "CC"
+    },
+    {
+      "id": "F13",
+      "bit": 12,
+      "from": "CA",
+      "to": "AJ2"
+    },
+    {
+      "id": "F14",
+      "bit": 13,
+      "from": "CB",
+      "to": "AJ2"
+    },
+    {
+      "id": "F15",
+      "bit": 14,
+      "from": "CC",
+      "to": "AJ2"
+    },
+    {
+      "id": "F16",
+      "bit": 15,
+      "from": "AJ2",
+      "to": "end"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "out": [
+        "F1"
+      ]
+    },
+    {
+      "id": "AS1",
+      "kind": "andSplit",
+      "in": [
+        "F1"
+      ],
+      "out": [
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "id": "QA",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.calendar.availability",
+      "risk_tier": "T0",
+      "args": {},
+      "taskId": 1,
+      "name": "QA",
+      "label": "QA",
+      "inputs": [],
+      "in": [
+        "F2"
+      ],
+      "out": [
+        "F5"
+      ]
+    },
+    {
+      "id": "QB",
+      "kind": "userTask",
+      "role": "B",
+      "tool": "gw.calendar.availability",
+      "risk_tier": "T0",
+      "args": {},
+      "taskId": 2,
+      "name": "QB",
+      "label": "QB",
+      "inputs": [],
+      "in": [
+        "F3"
+      ],
+      "out": [
+        "F6"
+      ]
+    },
+    {
+      "id": "QC",
+      "kind": "userTask",
+      "role": "C",
+      "tool": "gw.calendar.availability",
+      "risk_tier": "T0",
+      "args": {},
+      "taskId": 3,
+      "name": "QC",
+      "label": "QC",
+      "inputs": [],
+      "in": [
+        "F4"
+      ],
+      "out": [
+        "F7"
+      ]
+    },
+    {
+      "id": "AJ1",
+      "kind": "andJoin",
+      "in": [
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "out": [
+        "F8"
+      ]
+    },
+    {
+      "id": "INT",
+      "kind": "serviceTask",
+      "role": "Gateway",
+      "tool": "gw.calendar.intersection",
+      "taskId": 4,
+      "name": "INT",
+      "label": "INT",
+      "inputs": [],
+      "in": [
+        "F8"
+      ],
+      "out": [
+        "F9"
+      ]
+    },
+    {
+      "id": "AS2",
+      "kind": "andSplit",
+      "in": [
+        "F9"
+      ],
+      "out": [
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "CA",
+      "kind": "userTask",
+      "role": "A",
+      "tool": "gw.calendar.create",
+      "risk_tier": "T1",
+      "args": {
+        "slot": "s2"
+      },
+      "taskId": 5,
+      "name": "CA",
+      "label": "CA",
+      "inputs": [],
+      "in": [
+        "F10"
+      ],
+      "out": [
+        "F13"
+      ]
+    },
+    {
+      "id": "CB",
+      "kind": "userTask",
+      "role": "B",
+      "tool": "gw.calendar.create",
+      "risk_tier": "T1",
+      "args": {
+        "slot": "s2"
+      },
+      "taskId": 6,
+      "name": "CB",
+      "label": "CB",
+      "inputs": [],
+      "in": [
+        "F11"
+      ],
+      "out": [
+        "F14"
+      ]
+    },
+    {
+      "id": "CC",
+      "kind": "userTask",
+      "role": "C",
+      "tool": "gw.calendar.create",
+      "risk_tier": "T1",
+      "args": {
+        "slot": "s2"
+      },
+      "taskId": 7,
+      "name": "CC",
+      "label": "CC",
+      "inputs": [],
+      "in": [
+        "F12"
+      ],
+      "out": [
+        "F15"
+      ]
+    },
+    {
+      "id": "AJ2",
+      "kind": "andJoin",
+      "in": [
+        "F13",
+        "F14",
+        "F15"
+      ],
+      "out": [
+        "F16"
+      ]
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "outcome": "completed",
+      "in": [
+        "F16"
+      ]
+    }
+  ],
+  "silent": [
+    "AS1",
+    "AJ1",
+    "INT",
+    "AS2",
+    "AJ2",
+    "end"
+  ]
+}

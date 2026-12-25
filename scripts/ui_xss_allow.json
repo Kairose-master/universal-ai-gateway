@@ -1,0 +1,92 @@
+[
+  {
+    "file": "web/chat/static/app.js",
+    "pattern": "href",
+    "code": "link.href = \"/mesh/\";",
+    "reason": "같은 출처의 고정 메시 경로를 사용한다."
+  },
+  {
+    "file": "web/chat/static/conversation_list.js",
+    "pattern": "href",
+    "code": "link.href = \"/static/harness-composer.css\";",
+    "reason": "스타일 링크에 같은 출처의 고정 CSS 경로를 사용한다."
+  },
+  {
+    "file": "web/chat/static/conversation_list.js",
+    "pattern": "src",
+    "code": "script.src = \"/static/harness-composer.js\";",
+    "reason": "스크립트에 같은 출처의 고정 JS 경로를 사용한다."
+  },
+  {
+    "file": "web/harness/static/audit_view.js",
+    "pattern": "innerHTML",
+    "code": "node.innerHTML = renderPanel(model, ui.selected);",
+    "reason": "감사 행의 문자열은 esc로 이스케이프한다. 순번과 건수는 정수이고 선택과 판정에 따른 마크업은 고정 분기에서 만든다."
+  },
+  {
+    "file": "web/harness/static/guide.js",
+    "pattern": "innerHTML",
+    "code": "root.innerHTML = html;",
+    "reason": "안내 단계와 문구는 esc로 이스케이프한다. 버튼 문구와 안내 상태는 고정값에서 선택한다."
+  },
+  {
+    "file": "web/harness/static/harness.js",
+    "pattern": "innerHTML",
+    "code": "main.innerHTML = renderHarness(view);",
+    "reason": "응답 문자열은 esc 또는 plain으로 이스케이프하거나 제한된 식별자·해시 형식으로 검사한다. 숫자와 고정 열거값을 사용한다."
+  },
+  {
+    "file": "web/mesh/static/memory_map.js",
+    "pattern": "setAttribute(동적 이름)",
+    "code": "for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);",
+    "reason": "SVG 호출부는 속성 키를 리터럴로 지정한다. 사용자 표시 문구는 textContent로 넣고 마커는 내부 조각을 참조한다."
+  },
+  {
+    "file": "web/chat/static/app.js",
+    "pattern": "innerHTML",
+    "code": "template.innerHTML = memoryHtml;",
+    "reason": "서버가 만든 공용 메모리 패널 html이며 memory_panel.py가 값을 이스케이프한다(LIVE-P90)."
+  },
+  {
+    "file": "web/chat/static/shell.js",
+    "pattern": "href",
+    "code": "link.setAttribute(\"href\", paths[index]);",
+    "reason": "사이드바 링크 주소는 같은 문서 안의 고정 링크에서 읽어 다시 넣는다."
+  },
+  {
+    "file": "web/harness/static/plaza_game.js",
+    "pattern": "innerHTML",
+    "code": "node.innerHTML = `",
+    "reason": "고정 도형 템플릿이며 서버 값은 들어가지 않는다(기호와 주인 글자는 상수)."
+  },
+  {
+    "file": "web/harness/static/plaza_game.js",
+    "pattern": "innerHTML",
+    "code": "element.innerHTML = view;",
+    "reason": "고정 화면 틀 문자열이며 서버 값은 들어가지 않는다."
+  },
+  {
+    "file": "web/harness/static/plaza_game.js",
+    "pattern": "innerHTML",
+    "code": "ui.bubble.innerHTML = '<path/><rect x=\"-118\" y=\"-23\" width=\"236\" height=\"46\" rx=\"12\"/><text><tspan x=\"0\"/><tspan x=\"0\" y=\"16\"/></text>';",
+    "reason": "고정 SVG 조각이며 말풍선 문구는 textContent로 넣는다."
+  },
+  {
+    "file": "web/harness/static/plaza_game.js",
+    "pattern": "src",
+    "code": "script.src = new URL(name, scriptBase).href;",
+    "reason": "같은 출처의 고정 파일 이름을 현재 스크립트 주소 기준으로 만든다(name은 코드 안의 상수)."
+  },
+  {
+    "file": "web/chat/static/app.js",
+    "pattern": "href",
+    "code": "link.href = \"/static/cards.css\";",
+    "reason": "같은 출처의 고정 CSS 경로(/static/cards.css)를 쓴다."
+  },
+  {
+    "file": "web/chat/static/app.js",
+    "pattern": "src",
+    "code": "script.src = \"/static/reasons.js\";",
+    "reason": "같은 출처의 고정 스크립트 경로(/static/reasons.js)를 쓴다."
+  }
+]

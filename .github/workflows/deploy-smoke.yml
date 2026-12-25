@@ -1,0 +1,124 @@
+name: Builder container smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'deploy/**'
+      - 'docs/builder.md'
+      - '.github/workflows/deploy-smoke.yml'
+  pull_request:
+    paths:
+      - 'deploy/**'
+      - 'docs/builder.md'
+      - '.github/workflows/deploy-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build builder image
+        run: docker build -f deploy/Dockerfile -t kakao-gateway-builder:local .
+      - name: Check the default MCP surface
+        shell: bash
+        run: |
+          set +x
+          work_dir=$(mktemp -d)
+          container_id=
+          cleanup() {
+            if [[ -n "$container_id" ]]; then
+              docker rm -f "$container_id" >/dev/null
+            fi
+            rm -rf -- "$work_dir"
+          }
+          trap cleanup EXIT
+
+          python3 -B - "$work_dir/tokens.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from deploy.local_support import write_token_table
+
+          path = Path(sys.argv[1])
+          write_token_table(path)
+          for token in json.loads(path.read_text(encoding="utf-8")).values():
+              print(f"::add-mask::{token}")
+          PY
+          sudo chown 10001:10001 "$work_dir/tokens.json"
+          container_id=$(docker run -d -p 127.0.0.1:8765:8765 \
+            --mount "type=bind,src=$work_dir/tokens.json,dst=/run/gateway-tokens.json,readonly" \
+            -e GATEWAY_CONNECTION_TOKEN=/run/gateway-tokens.json \
+            kakao-gateway-builder:local)
+
+          base_url=http://127.0.0.1:8765
+          health_status=
+          for attempt in {1..30}; do
+            health_status=$(curl --silent --max-time 2 --output "$work_dir/health.json" \
+              --write-out '%{http_code}' "$base_url/healthz") || health_status=
+            if [[ "$health_status" == 200 ]]; then
+              break
+            fi
+            sleep 1
+          done
+          test "$health_status" = 200
+          python3 -c 'import json, sys; assert json.load(open(sys.argv[1]))["ok"] is True' "$work_dir/health.json"
+          test "$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' \
+            -H 'Content-Type: application/json' -d '{}' "$base_url/mcp")" = 401
+          test "$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' \
+            -H 'Content-Type: application/json' -d '{}' "$base_url/demo/run")" = 404
+          docker exec "$container_id" python deploy/endpoint_check.py \
+            --base http://127.0.0.1:8765 --surface mcp
+      - name: Check demo endpoints inside the builder container
+        shell: bash
+        run: |
+          set +x
+          work_dir=$(mktemp -d)
+          container_id=
+          cleanup() {
+            if [[ -n "$container_id" ]]; then
+              docker rm -f "$container_id" >/dev/null
+            fi
+            rm -rf -- "$work_dir"
+          }
+          trap cleanup EXIT
+
+          python3 -B - "$work_dir/tokens.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from deploy.local_support import write_token_table
+
+          path = Path(sys.argv[1])
+          write_token_table(path)
+          for token in json.loads(path.read_text(encoding="utf-8")).values():
+              print(f"::add-mask::{token}")
+          PY
+          sudo chown 10001:10001 "$work_dir/tokens.json"
+          container_id=$(docker run -d --network none \
+            --mount "type=bind,src=$work_dir/tokens.json,dst=/run/gateway-tokens.json,readonly" \
+            -e GATEWAY_CONNECTION_TOKEN=/run/gateway-tokens.json \
+            -e DEMO_MODE=1 -e BUILDER_SURFACE=demo \
+            kakao-gateway-builder:local)
+
+          ready=
+          for attempt in {1..30}; do
+            if docker exec "$container_id" python -c \
+              'from urllib.request import urlopen; urlopen("http://127.0.0.1:8765/healthz", timeout=2).close()' \
+              >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != 1 ]]; then
+            docker logs --tail 40 "$container_id" 2>&1 | sed 's/^/container: /'
+            exit 1
+          fi
+          docker exec "$container_id" python deploy/endpoint_check.py \
+            --base http://127.0.0.1:8765 --surface demo

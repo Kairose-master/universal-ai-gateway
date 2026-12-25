@@ -1,0 +1,155 @@
+{
+ "N-E1": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 5.97s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-E2": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 6.13s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-E6": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 6.17s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-E7a": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 4.91s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-E8c": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 4.23s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L61c": {
+  "applied": true,
+  "tail": "5 failed, 342 passed in 4.32s",
+  "failed": [
+   "tests/live/test_attacks10.py::test_l61_deep_non_ir_fields[browser.args]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L61g": {
+  "applied": true,
+  "tail": "6 failed, 341 passed in 4.47s",
+  "failed": [
+   "tests/live/test_attacks10.py::test_l61_owner_approve_entrypoints[100000]",
+   "tests/live/test_attacks10.py::test_l61_owner_approve_entrypoints[65]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-E2r7": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 4.30s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-M71c": {
+  "applied": true,
+  "tail": "6 failed, 341 passed in 4.27s",
+  "failed": [
+   "tests/live/test_attacks11.py::test_m71_owner_cli_boundary[10000001]",
+   "tests/live/test_attacks11.py::test_m71_runtime_boundary[10000001]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L71b": {
+  "applied": true,
+  "tail": "5 failed, 342 passed in 4.30s",
+  "failed": [
+   "tests/live/test_attacks11.py::test_l71_currency_variants['krw']",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L71c": {
+  "applied": true,
+  "tail": "6 failed, 341 passed in 4.79s",
+  "failed": [
+   "tests/live/test_attacks11.py::test_l71_cli_currency_forgery['USD']",
+   "tests/live/test_attacks11.py::test_l71_cli_currency_forgery['krw']",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L73b": {
+  "applied": true,
+  "tail": "8 failed, 339 passed in 4.76s",
+  "failed": [
+   "tests/live/test_attacks11.py::test_l73_audit_append_rejects_bad_endorsement[denied]",
+   "tests/live/test_attacks11.py::test_l73_audit_append_rejects_bad_endorsement[empty-src]",
+   "tests/live/test_attacks11.py::test_l73_audit_append_rejects_bad_endorsement[false]",
+   "tests/live/test_attacks11.py::test_l73_audit_append_rejects_bad_endorsement[msg]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-L73d": {
+  "applied": true,
+  "tail": "5 failed, 342 passed in 4.35s",
+  "failed": [
+   "tests/live/test_attacks11.py::test_l73_audit_fields",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ },
+ "N-M71j": {
+  "applied": true,
+  "tail": "4 failed, 343 passed in 4.36s",
+  "failed": [
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[30000]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[None]",
+   "tests/live/test_attacks9.py::test_e3_connector_typeerror_state[True]",
+   "tests/live/test_attacks9.py::test_e3_currency_confusion"
+  ]
+ }
+}

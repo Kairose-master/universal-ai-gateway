@@ -1,0 +1,31 @@
+{
+  "rule": {
+    "declass_rule_id": "busyfree-bits.v1",
+    "tool": "gw.calendar.availability",
+    "input_conf": "L3_PRIVATE",
+    "output_conf": "L1_TEAM",
+    "schema": "slots_bool4",
+    "ir_hashes": [
+      "sha256:936ffc7dc78ac7055f7f04f70a81f35c6f3e4c12ea615d78f3a0e890fe22ff16",
+      "sha256:7ad372bc3ee5960903967190af98ffda5fe621c29fb0bb32cf222e33383d7b32"
+    ]
+  },
+  "algorithm": "Ed25519",
+  "signatures": [
+    {
+      "owner_id": "owner-A",
+      "public_key_hex": "4e41ed4db257234d8b873af6182d3413362571cb4413d410c8ac0a63fb1e6b95",
+      "signature_hex": "0be6b437be0ebedf14c4dcc2d796a02b8c188f0f43efc800076c77a1df6b8acef2de7cfdddee0583ee91776f93b48ca205aaf0e80d9051f71bd723c1d1af2209"
+    },
+    {
+      "owner_id": "owner-B",
+      "public_key_hex": "e2bee26a2df22984f6a88d5ec9d611e203b4149f5845f8571801f08565d796c7",
+      "signature_hex": "b5b24ab55b7d79a2e4acf78d214e36915bee8c14538315096aa8973bb79f89def03e79fd64af2825b94d4c73b8c04fbc3bd5aa8eee28d9c3df0ec8a4d55d450d"
+    },
+    {
+      "owner_id": "owner-C",
+      "public_key_hex": "dd4f75c050a517eda8b1a5b7e0fe1e765f0f88191eb1a909842c86f9a6d01f69",
+      "signature_hex": "433f0dc16f8808f27a03338f8b05c8b9354899327f991f51f708d980acc251ede57209b8600fc2ef4eb34e57c3940484e9a06c0cfe82731395360902852f2d0e"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+title = "kakao-gateway custom rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "gateway-ed25519-private-key-hex"
+description = "Ed25519 private_key_hex in JSON or Python (64 hex, any case)"
+regex = '''(?i)private_key_hex["']?\s*[:=]\s*["'][0-9a-f]{64}["']'''
+tags = ["key", "ed25519"]
+
+[[rules]]
+id = "gateway-connection-token"
+description = "Gateway connection token literal"
+regex = '''tok_(?:[A-Za-z0-9_]{12,}|TEST_CANARY\b)'''
+tags = ["token"]
+
+[[rules.allowlists]]
+description = "Published masking canary"
+condition = "AND"
+regexes = ['''^tok_TEST_CANARY$''']
+paths = [
+    '''^(?:(?:/.*)?/|\./)?(?:gateway/)?gateway/(?:types|connectors)\.py$''',
+    '''^(?:(?:/.*)?/|\./)?(?:gateway/)?docs/(?:contract|properties|spec-claude|video-storyboard|reviews/code-review-[12])\.md$''',
+    '''^(?:(?:/.*)?/|\./)?qa/(?:repro-report-2026-12-01(?:-v2)?\.md|video-storyboard\.md|scripts/run_repro\.py)$''',
+    '''^(?:(?:/.*)?/|\./)?security/properties\.md$''',
+]
+
+[[rules.allowlists]]
+description = "Synthetic retired-token test values"
+condition = "AND"
+regexes = ['''^tok_synthetic_retired_(?:owner|canary)$''']
+paths = ['''^(?:(?:/.*)?/|\./)?(?:gateway/)?tests/test_key_registry_properties\.py$''']
+
+[allowlist]
+description = "Local caches and virtual environments; public mesh key names"
+# The regex matches only the shared-memory key names decision-tue-1500-a/b in mesh run fixtures.
+regexTarget = "match"
+regexes = ['''^key":\s*"decision-tue-1500-[ab]"$''']
+paths = [
+    '''(^|/)__pycache__/''',
+    '''\.pyc$''',
+    '''(^|/)\.pytest_cache/''',
+    '''(^|/)\.venv/''',
+]

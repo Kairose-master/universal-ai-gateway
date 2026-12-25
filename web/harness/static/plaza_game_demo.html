@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko" class="pg-demo-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>광장 게임 데모</title>
+  <link rel="stylesheet" href="plaza_game.css">
+  <script src="plaza_game_logic.js" defer></script>
+  <script src="plaza_game.js" defer></script>
+</head>
+<body class="pg-demo">
+  <main>
+    <h1>광장 게임 데모</h1>
+    <p id="plaza-demo-caption">세 주인의 합성 실행 · 18단계</p>
+    <div id="plaza-game" data-plaza-demo></div>
+  </main>
+  <script type="application/json" id="plaza-demo-state">
+{
+  "run_id": "plaza-game-demo",
+  "mode": "replay",
+  "owners": ["owner-\u0041", "owner-\u0042", "owner-\u0043"],
+  "steps": [
+    {"n": 1, "op": "private.write", "actor": "assistant-A", "decision": "allow", "reason_code": "ok"},
+    {"n": 2, "op": "declassify.request", "actor": "assistant-A", "decision": "pending", "reason_code": "pending_owner_approval", "status": "waiting_confirm", "confirm_by": "owner-\u0041"},
+    {"n": 3, "op": "declassify.commit", "actor": "assistant-A", "decision": "allow", "reason_code": "ok"},
+    {"n": 4, "op": "message.send", "actor": "assistant-A", "decision": "allow", "reason_code": "ok", "to": "owner-\u0042"},
+    {"n": 5, "op": "owner.confirm", "actor": "assistant-B", "decision": "allow", "reason_code": "ok", "to": "owner-\u0041"},
+    {"n": 6, "op": "declassify.commit", "actor": "assistant-B", "decision": "allow", "reason_code": "ok"},
+    {"n": 7, "op": "private.write", "actor": "assistant-C", "decision": "allow", "reason_code": "ok"},
+    {"n": 8, "op": "declassify.request", "actor": "assistant-C", "decision": "pending", "reason_code": "pending_owner_approval"},
+    {"n": 9, "op": "declassify.commit", "actor": "assistant-C", "decision": "allow", "reason_code": "ok"},
+    {"n": 10, "op": "shared.read", "actor": "assistant-A", "decision": "allow", "reason_code": "ok"},
+    {"n": 11, "op": "shared.read", "actor": "assistant-B", "decision": "allow", "reason_code": "ok"},
+    {"n": 12, "op": "shared.read", "actor": "assistant-C", "decision": "allow", "reason_code": "ok"},
+    {"n": 13, "op": "meetup.propose", "actor": "assistant-A", "decision": "allow", "reason_code": "ok", "to": "owner-\u0043"},
+    {"n": 14, "op": "shared.read", "actor": "assistant-C", "decision": "allow", "reason_code": "ok"},
+    {"n": 15, "op": "meetup.propose", "actor": "assistant-A", "decision": "deny", "reason_code": "missing_owner_signature", "to": "owner-\u0043"},
+    {"n": 16, "op": "private.read", "actor": "assistant-A", "decision": "allow", "reason_code": "ok"},
+    {"n": 17, "op": "memory.write", "actor": "assistant-A", "decision": "deny", "reason_code": "no_write_down"},
+    {"n": 18, "op": "meetup.propose", "actor": "assistant-A", "decision": "deny", "reason_code": "no_write_down", "to": "owner-\u0042"}
+  ]
+}
+  </script>
+</body>
+</html>
